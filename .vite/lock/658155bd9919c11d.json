@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "D:/Local Services Platform/Local Services Platform",
+  "configFile": null,
+  "mode": "development",
+  "pid": 9716,
+  "startTime": "win32:639318263549477490",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
