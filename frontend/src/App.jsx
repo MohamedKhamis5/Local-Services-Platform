@@ -1,5 +1,5 @@
 const App = () => {
-  return <div>App</div>;
+  return <div>App local service</div>;
 };
 
 export default App;
