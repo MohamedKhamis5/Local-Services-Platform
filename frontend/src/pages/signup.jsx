@@ -11,15 +11,15 @@ const Signup = () => {
     const formData = new FormData(e.target);
     const entries = Object.fromEntries(formData.entries());
     const Payload = {
-        fname:entries.fname
-        ,lname:entries.lname
-        ,phone:entries.phone
-        ,city:entries.city
-        ,email:entries.email
-        ,bdate:entries.bdate
-        ,password:entries.password
-        ,role:entries.role
-    }
+      fname: entries.fname,
+      lname: entries.lname,
+      phone: entries.phone,
+      city: entries.city,
+      email: entries.email,
+      bdate: entries.bdate,
+      password: entries.password,
+      role: entries.role,
+    };
     fetch("http://localhost:3000/api/user/register", {
       headers: {
         "Content-Type": "application/json",
@@ -30,7 +30,7 @@ const Signup = () => {
       try {
         const data = await response.json();
         if (response.ok) {
-          navigate('/login');
+          navigate("/login");
         } else {
           console.log(response);
         }
@@ -454,7 +454,6 @@ const Signup = () => {
                 className="block text-xs font-semibold text-slate-700 mb-1.5"
               >
                 تاريخ الميلاد{" "}
-                <span className="text-slate-400 font-normal">(اختياري)</span>
               </label>
               <div className="relative flex items-center">
                 <span className="absolute right-3.5 text-slate-400 pointer-events-none">
@@ -580,18 +579,39 @@ const Signup = () => {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   className="absolute left-3 text-slate-400 hover:text-slate-600 cursor-pointer"
-                  aria-label="إظهار أو إخفاء كلمة المرور"
+                  aria-label={
+                    showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
+                  }
                 >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
+                  {showPassword ? (
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  ) : (
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
                 </button>
               </div>
             </div>
@@ -629,25 +649,46 @@ const Signup = () => {
                   type="button"
                   onClick={() => setShowConfirmPassword((prev) => !prev)}
                   className="absolute left-3 text-slate-400 hover:text-slate-600 cursor-pointer"
-                  aria-label="إظهار أو إخفاء تأكيد كلمة المرور"
+                  aria-label={
+                    showConfirmPassword
+                      ? "إخفاء تأكيد كلمة المرور"
+                      : "إظهار تأكيد كلمة المرور"
+                  }
                 >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
+                  {showConfirmPassword ? (
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  ) : (
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
                 </button>
               </div>
             </div>
           </div>
 
-          
-        
           <input type="hidden" name="role" value={role} />
 
           <button
@@ -666,7 +707,6 @@ const Signup = () => {
               <polyline points="12 19 5 12 12 5" />
             </svg>
           </button>
-
         </form>
       </div>
     </div>
