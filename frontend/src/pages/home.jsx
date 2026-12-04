@@ -1,23 +1,9 @@
 import React from 'react'
 import {useState,useEffect} from 'react'
 
-function Home() {
-  const [logged,isLoggedIn]=useState(false);
+function Home({log,user}) {
   const [message,setMessage]=useState('');
-  const [user,setUser]=useState({});
-  useEffect(()=>{
-    fetch('http://localhost:3000/api/me',{credentials:'include'}).then(
-        async(response)=>{
-            const data = await response.json()
-            if(response.ok){
-                isLoggedIn(true);
-                setUser(data.user);
-            }else{
-                isLoggedIn(false);
-            }
-        }
-    )
-  },[])
+  
   const logoutHandler = async()=>{
     const response = await fetch('http://localhost:3000/api/user/logout',{credentials:'include'});
     const data = await response.json();
@@ -27,7 +13,7 @@ function Home() {
         setMessage(data.message);
     }
   }
-  if(logged){
+  if(log){
       return (
         <div className='p-5 flex flex-col'>
             You logged in Succefully

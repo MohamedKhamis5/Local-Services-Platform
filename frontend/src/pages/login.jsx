@@ -9,14 +9,16 @@ const Login = () => {
 
     const formData = new FormData(e.target);
     const entries = Object.fromEntries(formData.entries());
-    fetch("http://localhost:3000/api/user/login", {
+    fetch("http://localhost:3000/api/user/login", 
+      {
       headers: {
         "Content-Type": "application/json",
       },
       credentials: "include",
       method: "POST",
       body: JSON.stringify(entries),
-    }).then(async (response) => {
+    }
+  ).then(async (response) => {
       try {
         const data = await response.json();
         if (response.ok) {

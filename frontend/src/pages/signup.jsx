@@ -538,7 +538,7 @@ const Signup = () => {
                   id="address"
                   name="address"
                   type="text"
-                  placeholder="الشارع - رقم المبنى - الرمز البريدي"
+                  placeholder="الشارع - رقم المبنى - الرمز البريدي "
                   className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
                 />
               </div>
