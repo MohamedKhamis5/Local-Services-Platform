@@ -454,7 +454,6 @@ const Signup = () => {
                 className="block text-xs font-semibold text-slate-700 mb-1.5"
               >
                 تاريخ الميلاد{" "}
-                <span className="text-slate-400 font-normal">(اختياري)</span>
               </label>
               <div className="relative flex items-center">
                 <span className="absolute right-3.5 text-slate-400 pointer-events-none">
