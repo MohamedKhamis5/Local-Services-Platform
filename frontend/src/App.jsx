@@ -5,6 +5,7 @@ import Home from "./pages/home";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import { useState, useEffect, useCallback } from "react";
+import ControlPanalMain from "./components/tuffaha_components/control-panal/ControlPanalMain.jsx";
 
 const App = () => {
   const [log, isLoggedIn] = useState(false);
@@ -31,7 +32,7 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    checkAuth;
+    checkAuth();
   }, [checkAuth]);
 
   return (
@@ -44,6 +45,12 @@ const App = () => {
         />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login onLoginSuccess={checkAuth} />} />
+        <Route
+          path="/ControlPanalMain"
+          element={
+            <ControlPanalMain log={log} user={user} isLoggedIn={isLoggedIn} />
+          }
+        />
       </Routes>
       <Footer />
     </>
