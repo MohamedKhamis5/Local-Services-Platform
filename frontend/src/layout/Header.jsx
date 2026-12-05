@@ -51,7 +51,7 @@ function Header({ log, user }) {
           <span className="text-xl font-bold text-[#006B96]">مهارتي</span>
         </NavLink>
 
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
           {links.map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
@@ -105,7 +105,9 @@ function Header({ log, user }) {
               ) : (
                 <CgProfile size={24} className="text-slate-500" />
               )}
-              <span className="hidden sm:inline">{fullname}</span>
+              <span className="hidden sm:inline max-w-30 lg:max-w-none truncate">
+                {fullname}
+              </span>
             </div>
           ) : (
             <Link
@@ -120,7 +122,7 @@ function Header({ log, user }) {
             type="button"
             aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden inline-flex items-center justify-center p-1.5 text-slate-700 hover:text-[#006B96] cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center p-1.5 text-slate-700 hover:text-[#006B96] cursor-pointer"
           >
             {open ? <IoClose size={24} /> : <IoMenu size={24} />}
           </button>
@@ -128,7 +130,7 @@ function Header({ log, user }) {
       </div>
 
       {open && (
-        <nav className="md:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-col gap-2">
+        <nav className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-col gap-2">
           {links.map((link) => (
             <NavLink
               key={link.to}
@@ -139,7 +141,7 @@ function Header({ log, user }) {
               {link.label}
             </NavLink>
           ))}
-          <button type="button" className={`mt-2 w-full ${ctaClass}`}>
+          <button type="button" className={`md:hidden mt-2 w-full ${ctaClass}`}>
             {ctaLabel}
           </button>
         </nav>

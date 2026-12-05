@@ -1,6 +1,7 @@
 
 import {useState} from 'react'
 import Banner from '../components/home components/Banner';
+import ServicesSection from '../components/ServiceSection';
 
 function Home({log}) {
   const [message,setMessage]=useState('');
@@ -16,8 +17,9 @@ function Home({log}) {
   // }
   if(log){
       return (
-        <div className='p-5 flex flex-col'>
+        <div className='mb-1 flex flex-col items-center '>
           <Banner />
+          <ServicesSection />
             {/* You logged in Succefully
             
             <h1>
@@ -30,7 +32,7 @@ function Home({log}) {
   }else{
     return(
         <div>
-            {message?message:setMessage('')}
+            {message || ''}
             You are not logged in
         </div>
     )
