@@ -1,7 +1,7 @@
-import React from 'react'
-import {useState,useEffect} from 'react'
 
-function Home({log,user}) {
+import {useState} from 'react'
+
+function Home({log,user,isLoggedIn}) {
   const [message,setMessage]=useState('');
   
   const logoutHandler = async()=>{
@@ -9,7 +9,7 @@ function Home({log,user}) {
     const data = await response.json();
     if (response.ok){
         isLoggedIn(false);
-        setUser({})
+       
         setMessage(data.message);
     }
   }

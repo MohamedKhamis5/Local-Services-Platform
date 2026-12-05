@@ -1,0 +1,21 @@
+{
+  "name": "local-services-platform",
+  "version": "1.0.0",
+  "description": "DEPI Graduation Project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MohamedKhamis5/Local-Services-Platform.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MohamedKhamis5/Local-Services-Platform/issues"
+  },
+  "homepage": "https://github.com/MohamedKhamis5/Local-Services-Platform#readme"
+}
