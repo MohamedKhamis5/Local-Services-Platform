@@ -1,7 +1,5 @@
 const Bannar = () => {
-    return (
-        <></>
-    )
-}
+  return <></>;
+};
 
 export default Bannar;
