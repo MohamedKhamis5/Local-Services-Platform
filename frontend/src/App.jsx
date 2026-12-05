@@ -46,7 +46,7 @@ const App = () => {
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login onLoginSuccess={checkAuth} />} />
         <Route
-          path="/ControlPanalMain"
+          path="/dashboard"
           element={
             <ControlPanalMain log={log} user={user} isLoggedIn={isLoggedIn} />
           }
