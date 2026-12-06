@@ -2,6 +2,9 @@ import { Route, Routes } from "react-router-dom";
 import Login from "./pages/login";
 import Signup from "./pages/signup";
 import Home from "./pages/home";
+import AdminDashboard from "./pages/admindashboard";
+import AdminUsers from "./pages/adminusers";
+import AdminDisputes from "./pages/admindisputes";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import { useState, useEffect, useCallback } from "react";
@@ -9,6 +12,7 @@ import { useState, useEffect, useCallback } from "react";
 const App = () => {
   const [log, isLoggedIn] = useState(false);
   const [user, setUser] = useState({});
+  const adminRoutes = { overview: '/admin', users: '/admin/users', disputes: '/admin/disputes' };
 
   const checkAuth = useCallback(async () => {
     try {
@@ -31,7 +35,7 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    checkAuth;
+    checkAuth();
   }, [checkAuth]);
 
   return (
@@ -44,6 +48,9 @@ const App = () => {
         />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login onLoginSuccess={checkAuth} />} />
+        <Route path="/admin" element={<AdminDashboard log={log} user={user} routes={adminRoutes} />} />
+        <Route path="/admin/users" element={<AdminUsers log={log} user={user} routes={adminRoutes} />} />
+        <Route path="/admin/disputes" element={<AdminDisputes log={log} user={user} routes={adminRoutes} />} />
       </Routes>
       <Footer />
     </>
