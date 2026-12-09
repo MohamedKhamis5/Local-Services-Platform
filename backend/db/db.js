@@ -43,4 +43,49 @@ const Userschema = new mongoose.Schema({
 
 const userModel = mongoose.model('mahartyuser',Userschema);
 
-module.exports = {conn,userModel}
+
+const servicesSchema = new mongoose.Schema({
+    requesterId:{
+        type:String,
+        required:true
+    },
+    title:{
+        type:String,
+        required:true
+    },
+    category:{
+        required:true,
+        type:String,
+        enum:['plumbing','electricity','cooling','carpentry','paint','devices']
+    },
+    desription:{
+        type:String,
+        required:true
+    },
+    image:{
+        type:String,
+        required:true
+    },
+    budget:{
+        type:String,
+        required:true
+    },
+    date:{
+        type:Date,
+        required:true
+    },
+    time:{
+        type:String,
+        required:true
+    },
+    location:{
+        type:String,
+        required:true
+    },
+    isPublished:{
+        type:Boolean
+    }
+})
+
+const serviceModel = mongoose.model('Mahartyservices',servicesSchema)
+module.exports = {conn,userModel,serviceModel}

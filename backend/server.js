@@ -1,10 +1,12 @@
 const express=  require('express');
 const app = express();
-const {conn,userModel} = require('./db/db');
+const {conn,userModel,serviceModel} = require('./db/db');
 const bcrypt = require('bcryptjs');
 const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
+const multer = require('multer');
+const path = require('path')
 
 app.use(express.urlencoded());
 app.use(express.json());
@@ -14,7 +16,19 @@ app.use(cors({
     credentials:true
 }))
 
+const storage = multer.diskStorage({
+    destination:(req,file,cb)=>{
+        cb(null,'./uploads')
+    },
+    filename:(req,file,cb)=>{
+        cb(null,file.originalname+Date.now())
+    }
+})
 
+const upload = multer({
+    storage:storage,
+    limits:{fileSize:5*1024*1024}
+})
 
 app.post('/api/user/register',async(req,res)=>{
     const {fname,lname,phone,city,email,bdate,password,role} = req.body;
@@ -156,6 +170,71 @@ app.get('/api/user/logout',async(req,res)=>{
     })
     
 })
+
+//----HENA EL SERVICES--------------------------
+
+app.post('/api/services/post',upload.single('image'),async(req,res)=>{
+    const {requesterId,title,category,description,budget,date,time,location,isPublished} = req.body;
+    const file = req.file.path;
+    try{
+        const service = await serviceModel.create({
+            requesterId:requesterId,
+            title:title,
+            category:category,
+            description:description,
+            image:file,
+            budget:budget,
+            date:date,
+            time:time,
+            location:location,
+            isPublished:isPublished
+        })
+        res.status(200).json({
+            message:"Service Created Succefully",
+            service:service
+        })
+    }catch(err){
+        res.status(500).json({
+            message:"Error"+err.message
+        })
+    }
+})
+
+app.get('/api/services/get',async(req,res)=>{
+    try{
+        const services = await serviceModel.find();
+        res.status(200).json({
+            services:services
+        })
+    }catch(err){
+        res.status(500).json({
+            message:'error'+err.message
+        })
+    }
+})
+
+app.get('/api/services/getbyuser/:id',async(req,res)=>{
+    const id = req.params.id;
+    try{
+        
+        const services = await serviceModel.find({
+            requesterId:id,
+        });
+        if(services.services){
+            res.status(200).json({
+                message:'Success',
+                services:services
+            })
+        }else{
+            res.status(404).json({
+                message:'no data found for this user'
+            })
+        }
+    }catch(err){
+        console.log(err)
+    }
+})
+
 
 const run = async()=>{
     await conn();
