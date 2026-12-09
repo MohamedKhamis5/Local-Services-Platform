@@ -34,6 +34,7 @@ const App = () => {
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
+  console.log(isLoggedIn)
 
   return (
     <>
@@ -48,7 +49,7 @@ const App = () => {
         <Route
           path="/dashboard"
           element={
-            <ControlPanalMain log={log} user={user} isLoggedIn={isLoggedIn} />
+            <ControlPanalMain log={log} user={user} />
           }
         />
       </Routes>
