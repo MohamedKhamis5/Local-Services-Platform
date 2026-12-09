@@ -7,28 +7,23 @@ import Footer from "./layout/Footer";
 import { useState, useEffect, useCallback } from "react";
 import ControlPanalMain from "./components/tuffaha_components/control-panal/ControlPanalMain.jsx";
 
-// 1. دالة لجلب بيانات المستخدم فقط بدون تعديل الـ State
-const fetchCurrentUser = async () => {
-  const response = await fetch("http://localhost:3000/api/me", {
-    credentials: "include",
-  });
-  if (!response.ok) {
-    throw new Error("Unauthorized");
-  }
-  const data = await response.json();
-  return data.user;
-};
-
 const App = () => {
   const [log, isLoggedIn] = useState(false);
   const [user, setUser] = useState({});
 
-  // 2. تُستخدم عند نجاح تسجيل الدخول (Event Handler)
   const checkAuth = useCallback(async () => {
     try {
-      const userData = await fetchCurrentUser();
-      setUser(userData);
-      isLoggedIn(true);
+      const response = await fetch("http://localhost:3000/api/me", {
+        credentials: "include",
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setUser(data.user);
+        isLoggedIn(true);
+      } else {
+        setUser({});
+        isLoggedIn(false);
+      }
     } catch (err) {
       console.error(err);
       setUser({});
@@ -36,29 +31,9 @@ const App = () => {
     }
   }, []);
 
-  // 3. تحديث الـ State يتم هنا بشكل غير متزامن داخل then/catch
   useEffect(() => {
-    let ignore = false;
-
-    fetchCurrentUser()
-      .then((userData) => {
-        if (!ignore) {
-          setUser(userData);
-          isLoggedIn(true);
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-        if (!ignore) {
-          setUser({});
-          isLoggedIn(false);
-        }
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, []);
+    checkAuth();
+  }, [checkAuth]);
 
   return (
     <>
