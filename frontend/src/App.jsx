@@ -13,11 +13,7 @@ import ControlPanalMain from "./components/tuffaha_components/control-panal/Cont
 const App = () => {
   const [log, isLoggedIn] = useState(false);
   const [user, setUser] = useState({});
-  const adminRoutes = {
-    overview: "/admin",
-    users: "/admin/users",
-    disputes: "/admin/disputes",
-  };
+  const adminRoutes = { overview: '/admin', users: '/admin/users', disputes: '/admin/disputes' };
 
   const checkAuth = useCallback(async () => {
     try {
@@ -57,18 +53,9 @@ const App = () => {
           path="/dashboard"
           element={<ControlPanalMain log={log} user={user} />}
         />
-        <Route
-          path="/admin"
-          element={<AdminDashboard log={log} user={user} routes={adminRoutes} />}
-        />
-        <Route
-          path="/admin/users"
-          element={<AdminUsers log={log} user={user} routes={adminRoutes} />}
-        />
-        <Route
-          path="/admin/disputes"
-          element={<AdminDisputes log={log} user={user} routes={adminRoutes} />}
-        />
+        <Route path="/admin" element={<AdminDashboard log={log} user={user} routes={adminRoutes} />} />
+        <Route path="/admin/users" element={<AdminUsers log={log} user={user} routes={adminRoutes} />} />
+        <Route path="/admin/disputes" element={<AdminDisputes log={log} user={user} routes={adminRoutes} />} />
       </Routes>
       <Footer />
     </>
