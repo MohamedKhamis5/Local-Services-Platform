@@ -8,6 +8,7 @@ import AdminDisputes from "./pages/admindisputes";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import { useState, useEffect, useCallback } from "react";
+import ControlPanalMain from "./components/tuffaha_components/control-panal/ControlPanalMain.jsx";
 
 const App = () => {
   const [log, isLoggedIn] = useState(false);
@@ -48,6 +49,10 @@ const App = () => {
         />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login onLoginSuccess={checkAuth} />} />
+        <Route
+          path="/dashboard"
+          element={<ControlPanalMain log={log} user={user} />}
+        />
         <Route path="/admin" element={<AdminDashboard log={log} user={user} routes={adminRoutes} />} />
         <Route path="/admin/users" element={<AdminUsers log={log} user={user} routes={adminRoutes} />} />
         <Route path="/admin/disputes" element={<AdminDisputes log={log} user={user} routes={adminRoutes} />} />
