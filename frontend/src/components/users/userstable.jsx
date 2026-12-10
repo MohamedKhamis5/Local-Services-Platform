@@ -1,0 +1,256 @@
+import { useState } from "react";
+import {
+  LuCheck,LuChevronLeft,
+  LuChevronRight,LuCircleCheck,
+  LuCopy,LuEllipsisVertical,
+  LuEye,LuLock,
+  LuPause,LuX,
+}
+
+from "react-icons/lu";
+import { num } from "../dashboard/helpers.jsx";
+import { statusColor } from "./usersdata.js";
+
+const Badge = ({ type, text }) => {
+  return (
+    <span className={
+        "text-[10px] font-bold px-2 py-1 rounded-lg " +
+        (statusColor[type] || "bg-slate-100 text-slate-500")
+      }
+    >
+      {text}
+    </span>
+  );
+};
+
+const Row = ({
+  u,currency,
+  checked,onCheck,
+  open,setOpen,
+  onAct,onDetails,onCopy,
+}) => {
+  const acts =
+    u.kind === "pending"? ["approve", "reject"]: u.statusType === "red"? ["unban", "penalize"]: ["suspend", "penalize"];
+
+  const label = {
+    approve: "اعتماد",
+    reject: "رفض",
+    suspend: "إيقاف الحساب",
+    penalize: "تطبيق عقوبة",
+    unban: "فك الحظر",
+  };
+
+
+  const icon = {
+    approve: <LuCircleCheck />,
+    reject: <LuX />,
+    suspend: <LuPause />,
+    penalize: <LuLock />,
+    unban: <LuCheck />,
+  };
+
+  return (
+    <tr className="border-t border-slate-100 hover:bg-slate-50/60">
+      <td className="px-3 py-3">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={() => onCheck(u.id)}
+          className="cursor-pointer"
+        />
+      </td>
+
+      <td className="px-3 py-3">
+        <div className="flex items-center gap-2">
+          <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-extrabold">
+            {(u.name || "").trim().charAt(0)}
+          </div>
+
+          <div>
+            <div className="text-sm font-bold text-slate-800">{u.name}</div>
+            <div className="text-[11px] text-slate-400">{u.phone}</div>
+          </div>
+        </div>
+      </td>
+
+      <td className="px-3 py-3 text-xs text-slate-600">{u.roleText}</td>
+      <td className="px-3 py-3 text-xs text-slate-600">{u.job}</td>
+      <td className="px-3 py-3 text-xs text-slate-600">{u.area}</td>
+
+      <td className="px-3 py-3 text-xs font-bold text-slate-700">
+        {num(u.balance)} {currency}
+      </td>
+
+      <td className="px-3 py-3">
+        <Badge type={u.statusType} text={u.status} />
+      </td>
+
+      <td className="px-3 py-3 text-[11px] text-slate-400">{u.joined}</td>
+
+
+      <td className="px-3 py-3">
+        <div className="relative flex items-center gap-1">
+          <button
+            onClick={() => setOpen(open ? null : u.id)}
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
+          >
+            <LuEllipsisVertical />
+          </button>
+
+
+          {open && (
+            <div className="absolute left-0 top-9 z-20 card p-2 w-44 flex flex-col gap-1">
+              <button
+                onClick={() => {
+                  setOpen(null);
+                  onDetails(u);
+                }}
+                className="text-xs font-bold text-slate-700 px-2 py-2 rounded-lg hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+              >
+
+                <LuEye />
+                عرض الملف الكامل
+              </button>
+
+              {acts.map((a) => (
+                <button key={a} onClick={() => {
+                    setOpen(null);
+                    onAct(a, u);
+                  }}
+                  className="text-xs font-bold text-slate-700 px-2 py-2 rounded-lg hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                >
+                  {icon[a]} {label[a]}
+                </button>
+              ))}
+
+              <button onClick={() => {
+                  setOpen(null);
+                  onCopy(u);
+                }}
+                className="text-xs font-bold text-slate-700 px-2 py-2 rounded-lg hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+              >
+                <LuCopy />
+                نسخ رقم الجوال
+              </button>
+            </div>
+          )} 
+
+        </div> 
+
+      </td>
+    </tr>
+
+  );
+};
+
+const Table = ({
+  users,currency,total,
+  page,pages,perPage,
+  setPerPage,goPage,selected,
+  onCheck,onCheckAll, onAct,
+  onDetails,onCopy,
+}) => {
+  const [open, setOpen] = useState(null);
+
+  const every =
+    users.length > 0 && users.every((u) => selected.includes(u.id));
+
+  return (
+    <div className="card p-4 flex flex-col gap-3">
+      <div className="overflow-x-auto">
+        <table className="w-full text-right">
+          <thead>
+            <tr className="text-[11px] text-slate-400">
+              <th className="px-3 pb-2">
+                <input
+                  type="checkbox"
+                  checked={every}
+                  onChange={onCheckAll}
+                  className="cursor-pointer"
+                />
+              </th>
+
+              <th className="px-3 pb-2 font-normal">المستخدم</th>
+              <th className="px-3 pb-2 font-normal">الدور</th>
+              <th className="px-3 pb-2 font-normal">التخصص</th>
+              <th className="px-3 pb-2 font-normal">المنطقة</th>
+              <th className="px-3 pb-2 font-normal" >الرصيد</th>
+              <th className="px-3 pb-2 font-normal" >الحالة</th>
+              <th className="px-3 pb-2 font-normal" >تاريخ الانضمام</th>
+              <th className="px-3 pb-2 font-normal">إجراءات</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {users.map((u) => (
+              <Row key={u.id}
+                u={u}
+                currency={currency}
+                checked={selected.includes(u.id)}
+                onCheck={onCheck}
+                open={open === u.id}
+                setOpen={setOpen}
+                onAct={onAct}
+                onDetails={onDetails}
+                onCopy={onCopy}
+              />
+            ))}
+
+            {users.length === 0 && (
+              <tr>
+                <td colSpan="9" className="text-center text-sm text-slate-400 py-10">
+                  مفيش نتائج مطابقة للفلتر الحالي
+                </td>
+              </tr>
+            )}
+
+          </tbody>
+        </table>
+      </div>
+
+      <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div className="flex items-center gap-2 text-[11px] text-slate-500">
+          عرض
+
+          <select value={perPage}
+            onChange={(e) => setPerPage(Number(e.target.value))}
+            className="chip px-2 py-1 bg-transparent cursor-pointer">
+            <option value={5}>5</option>
+            <option value={10}>10</option>
+            <option value={20}>20</option>
+          </select>
+
+          من إجمالي {num(total)} حساب
+        </div>
+
+        <div className="flex items-center gap-1">
+          <button onClick={() => goPage(page - 1)}
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer">
+            <LuChevronRight />
+          </button>
+
+          {Array.from({ length: pages }).map((_, i) => (
+            <button key={i}
+              onClick={() => goPage(i + 1)}
+              className={
+                "w-8 h-8 rounded-lg text-xs font-bold cursor-pointer " +
+                (page === i + 1 ? "bg-sky-500 text-white": "hover:bg-slate-100 text-slate-600")
+              }
+            >
+              {i + 1}
+            </button>
+          ))}
+
+          <button onClick={() => goPage(page + 1)}
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer" >
+            <LuChevronLeft />
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  );
+};
+export default Table;
