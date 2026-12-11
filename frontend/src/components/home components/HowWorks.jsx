@@ -1,0 +1,56 @@
+import steps from "../../data/Steps";
+
+function HowWorks() {
+  return (
+    <section className="bg-[#F0F3FF] w-full px-4 py-16">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 text-center">
+          <span className="inline-block rounded-full bg-white px-4 py-1 text-sm font-medium text-blue-600 shadow-sm">
+            خطوات واضحة وبسيطة
+          </span>
+
+          <h2 className="mt-4 text-3xl font-bold text-slate-900 md:text-4xl">
+            كيف تعمل منصة مهارتي؟
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-2xl text-slate-600">
+            احصل على أفضل خدمة صيانة لمنزلك في ثلاث خطوات مدروسة ومضمونة
+            بالكامل.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {steps.map((step) => {
+            const Icon = step.icon;
+
+            return (
+              <div
+                key={step.id}
+                className="relative rounded-2xl bg-white p-8 text-center shadow-sm"
+              >
+                <span
+                  className={`absolute -top-3 right-1/2 flex h-7 w-7 translate-x-10 items-center justify-center rounded-full text-sm font-bold text-white ${step.badgeColor}`}
+                >
+                  {step.id}
+                </span>
+
+                <div
+                  className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full ${step.iconBg} ${step.iconColor}`}
+                >
+                  <Icon size={30} />
+                </div>
+
+                <h3 className="mb-3 text-xl font-bold text-slate-900">
+                  {step.title}
+                </h3>
+
+                <p className="leading-7 text-slate-600">{step.description}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+export default HowWorks;

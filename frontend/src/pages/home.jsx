@@ -2,9 +2,10 @@
 import {useState} from 'react'
 import Banner from '../components/home components/Banner';
 import ServicesSection from '../components/ServiceSection';
+import HowWorks from '../components/home components/HowWorks';
 
 function Home({log}) {
-  const [message,setMessage]=useState('');
+  const [message,]=useState('');
   
   // const logoutHandler = async()=>{
   //   const response = await fetch('http://localhost:3000/api/user/logout',{credentials:'include'});
@@ -20,6 +21,7 @@ function Home({log}) {
         <div className='mb-1 flex flex-col items-center '>
           <Banner />
           <ServicesSection />
+          <HowWorks />
             {/* You logged in Succefully
             
             <h1>

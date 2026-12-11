@@ -3,7 +3,7 @@ const ServiceCard = ({ logo, title, overview, count }) => {
     <div className="bg-white w-full h-full rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between text-right border border-slate-100">
       <div>
         <div className="w-16 h-16 rounded-2xl bg-[#e3ecff] flex items-center justify-center mb-5">
-          <img src={logo} alt={title} className="w-8 h-8 object-contain" />
+          <p className="text-2xl"> {logo}</p>
         </div>
 
         <h3 className="text-xl font-bold text-[#0f172a] mb-3">{title}</h3>
