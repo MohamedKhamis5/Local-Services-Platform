@@ -5,6 +5,8 @@ import Home from "./pages/home";
 import AdminDashboard from "./pages/admindashboard";
 import AdminUsers from "./pages/adminusers";
 import AdminDisputes from "./pages/admindisputes";
+import BrowseOrders from "./pages/browseorders";
+import SubmitQuote from "./pages/submitquote";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import { useState, useEffect, useCallback } from "react";
@@ -53,7 +55,15 @@ const App = () => {
           path="/dashboard"
           element={<ControlPanalMain log={log} user={user} />}
         />
-        <Route path="/admin" element={<AdminDashboard log={log} user={user} routes={adminRoutes} />} />
+        <Route
+          path="/browse-orders"
+          element={<BrowseOrders log={log} user={user} />}
+        />
+        <Route
+          path="/submit-quote/:id"
+          element={<SubmitQuote log={log} user={user} />}
+        />
+        <Route path="/admin"element={<AdminDashboard log={log} user={user} routes={adminRoutes} />} />
         <Route path="/admin/users" element={<AdminUsers log={log} user={user} routes={adminRoutes} />} />
         <Route path="/admin/disputes" element={<AdminDisputes log={log} user={user} routes={adminRoutes} />} />
       </Routes>
