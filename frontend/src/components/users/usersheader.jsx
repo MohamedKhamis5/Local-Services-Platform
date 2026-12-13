@@ -2,13 +2,13 @@ import {
   LuBan,LuBuilding2,LuClipboardList,
   LuDownload,LuSearch,LuShieldCheck,
   LuUserPlus,LuUsers,
-} 
+}
 from "react-icons/lu";
 
-import { num, StatTile } 
+import { num, StatTile }
 from "../dashboard/helpers.jsx";
 
-import { tabList } 
+import { tabList }
 from "./usersdata.js";
 
 const UsersHead = ({ onExport, onAdd, count }) => {

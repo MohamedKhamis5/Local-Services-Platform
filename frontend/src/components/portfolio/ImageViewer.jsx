@@ -1,0 +1,37 @@
+import { LuX } from "react-icons/lu";
+import ProjectImage from "./ProjectImage";
+
+// نافذة عرض صور المشروع بالحجم الكامل
+const ImageViewer = ({ project, onClose }) => {
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div
+        dir="rtl"
+        onClick={(e) => e.stopPropagation()}
+        className="bg-white rounded-3xl p-5 w-full max-w-4xl max-h-[90vh] overflow-y-auto"
+      >
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="font-bold text-[#111C2D]">{project.title}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"
+          >
+            <LuX />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {project.images.map((img, i) => (
+            <ProjectImage key={i} image={img} index={i} className="h-80" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ImageViewer;
