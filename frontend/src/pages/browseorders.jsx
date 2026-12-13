@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { LuCircleChevronDown } from "react-icons/lu";
 
@@ -10,9 +10,8 @@ import WalletCard from "../components/browse-orders/WalletCard";
 import ProStats from "../components/browse-orders/ProStats";
 import SupportCard from "../components/browse-orders/SupportCard";
 
-import orders, { tabs, categories, currency } from "../data/orders";
+import mockOrders, { tabs, categories, currency } from "../data/orders";
 
-// بيانات تجريبية للمحفظة والإحصائيات
 const wallet = {
   balance: 1450,
   weekEarnings: 3280,
@@ -37,7 +36,37 @@ const firstFilters = {
 
 const PAGE_SIZE = 3;
 
-// هل الطلب ده تبع التاب المختار؟
+const normalizeService = (s, idx) => {
+  const numericBudget = Number(String(s.budget || "").replace(/[^\d.]/g, "")) || 150;
+  const minutesAgo = s.createdAt
+    ? Math.max(1, Math.round((Date.now() - new Date(s.createdAt).getTime()) / 60000))
+    : (idx + 1) * 15;
+
+  return {
+    id: s._id,
+    _id: s._id,
+    title: s.title,
+    description: s.description,
+    category: s.category || "plumbing",
+    location: s.location || "غير محدد",
+    distance: Number((2.1 + (idx % 6) * 0.9).toFixed(1)),
+    budgetMin: Math.max(50, Math.round(numericBudget * 0.85)),
+    budgetMax: numericBudget,
+    urgent: Boolean(s.isUrgent),
+    minutesAgo,
+    clientName: "عميل مهارتي",
+    offersCount: 0,
+    images:
+      Array.isArray(s.images) && s.images.length > 0
+        ? s.images.map((img) =>
+            img.startsWith("http") ? img : `http://localhost:3000/${img.replace(/\\/g, "/")}`
+          )
+        : s.image
+        ? [`http://localhost:3000/${s.image.replace(/\\/g, "/")}`]
+        : [],
+  };
+};
+
 const matchTab = (order, tab) => {
   if (tab === "all") return true;
   if (tab === "urgent") return order.urgent;
@@ -46,10 +75,40 @@ const matchTab = (order, tab) => {
 };
 
 const BrowseOrders = ({ user }) => {
+  const [ordersList, setOrdersList] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState("all");
   const [filters, setFilters] = useState(firstFilters);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const navigate = useNavigate();
+
+  const fetchOpenServices = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("http://localhost:3000/api/services/get", {
+        credentials: "include",
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const openOnly = (data.services || []).filter(
+          (s) => s.isPublished !== false && (s.status || "open") === "open"
+        );
+        setOrdersList(
+          openOnly.length > 0 ? openOnly.map(normalizeService) : mockOrders
+        );
+      } else {
+        setOrdersList(mockOrders);
+      }
+    } catch {
+      setOrdersList(mockOrders);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchOpenServices();
+  }, []);
 
   const changeFilter = (key, value) => {
     setFilters({ ...filters, [key]: value });
@@ -65,21 +124,20 @@ const BrowseOrders = ({ user }) => {
     setTab("all");
     setFilters(firstFilters);
     setVisible(PAGE_SIZE);
+    fetchOpenServices();
   };
 
   const quote = (order) => {
-    navigate("/submit-quote/" + order.id);
+    navigate("/submit-quote/" + (order._id || order.id));
   };
 
-  // عدد الطلبات في كل تاب
   const counts = {};
   tabs.forEach((t) => {
-    counts[t.key] = orders.filter((o) => matchTab(o, t.key)).length;
+    counts[t.key] = ordersList.filter((o) => matchTab(o, t.key)).length;
   });
 
-  // الفلترة
   const word = filters.search.trim().toLowerCase();
-  const filtered = orders.filter((o) => {
+  const filtered = ordersList.filter((o) => {
     if (!matchTab(o, tab)) return false;
     if (filters.category !== "all" && o.category !== filters.category) return false;
     if (o.distance > filters.distance) return false;
@@ -88,7 +146,6 @@ const BrowseOrders = ({ user }) => {
     return text.includes(word);
   });
 
-  // الترتيب
   const sorted = [...filtered].sort((a, b) => {
     if (filters.sort === "budget") return b.budgetMax - a.budgetMax;
     if (filters.sort === "nearest") return a.distance - b.distance;
@@ -101,7 +158,7 @@ const BrowseOrders = ({ user }) => {
   return (
     <div dir="rtl" className="bg-[#F7F9FC] min-h-screen px-4 py-6">
       <div className="max-w-7xl mx-auto flex flex-col gap-5">
-        <WelcomeBar name={user?.fname || "أحمد منصور"} count={orders.length} />
+        <WelcomeBar name={user?.fname || "أحمد منصور"} count={ordersList.length} />
 
         <OrdersTabs tabs={tabs} active={tab} counts={counts} onChange={changeTab} />
 
@@ -114,18 +171,23 @@ const BrowseOrders = ({ user }) => {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5 items-start">
-          {/* قايمة الطلبات */}
           <div className="flex flex-col gap-5">
-            {shown.map((order) => (
-              <OrderCard
-                key={order.id}
-                order={order}
-                currency={currency}
-                onQuote={quote}
-              />
-            ))}
+            {loading ? (
+              <div className="bg-white rounded-3xl p-10 text-center text-slate-400 text-sm">
+                جاري تحميل الطلبات المتاحة...
+              </div>
+            ) : (
+              shown.map((order) => (
+                <OrderCard
+                  key={order._id || order.id}
+                  order={order}
+                  currency={currency}
+                  onQuote={quote}
+                />
+              ))
+            )}
 
-            {sorted.length === 0 && (
+            {!loading && sorted.length === 0 && (
               <div className="bg-white rounded-3xl p-10 text-center text-slate-500">
                 لا توجد طلبات تطابق البحث الحالي
               </div>
@@ -143,7 +205,6 @@ const BrowseOrders = ({ user }) => {
             )}
           </div>
 
-          {/* الجنب */}
           <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
             <WalletCard wallet={wallet} currency={currency} />
             <ProStats stats={proStats} />

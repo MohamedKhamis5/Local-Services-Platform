@@ -5,11 +5,22 @@ const Signup = () => {
   const [role, setRole] = useState("customer");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
-  const submitHandler = (e) => {
+
+  const submitHandler = async (e) => {
     e.preventDefault();
+    setError("");
+
     const formData = new FormData(e.target);
     const entries = Object.fromEntries(formData.entries());
+
+    if (entries.password !== entries.confirmPassword) {
+      setError("كلمة المرور وتأكيد كلمة المرور غير متطابقتين");
+      return;
+    }
+
     const Payload = {
       fname: entries.fname,
       lname: entries.lname,
@@ -20,24 +31,28 @@ const Signup = () => {
       password: entries.password,
       role: entries.role,
     };
-    fetch("http://localhost:3000/api/user/register", {
-      headers: {
-        "Content-Type": "application/json",
-      },
-      method: "POST",
-      body: JSON.stringify(Payload),
-    }).then(async (response) => {
-      try {
-        const data = await response.json();
-        if (response.ok) {
-          navigate("/login");
-        } else {
-          console.log(response);
-        }
-      } catch (err) {
-        console.log(err);
+
+    setSubmitting(true);
+    try {
+      const response = await fetch("http://localhost:3000/api/user/register", {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        method: "POST",
+        body: JSON.stringify(Payload),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        navigate("/login");
+      } else {
+        setError(data.message || "تعذر إنشاء الحساب، تأكد من البيانات");
       }
-    });
+    } catch (err) {
+      console.log(err);
+      setError("تعذر الاتصال بالسيرفر");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -691,11 +706,18 @@ const Signup = () => {
 
           <input type="hidden" name="role" value={role} />
 
+          {error && (
+            <p className="text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+              {error}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="w-full bg-[#b44d00] hover:bg-[#994100] text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
+            disabled={submitting}
+            className="w-full bg-[#b44d00] hover:bg-[#994100] disabled:opacity-60 text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
           >
-            <span>إنشاء الحساب</span>
+            <span>{submitting ? "جاري إنشاء الحساب..." : "إنشاء الحساب"}</span>
             <svg
               className="w-4 h-4"
               fill="none"
