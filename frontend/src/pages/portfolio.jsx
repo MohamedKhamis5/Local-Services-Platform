@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import PortfolioHero from "../components/portfolio/PortfolioHero";
 import UploadProject from "../components/portfolio/UploadProject";
@@ -9,11 +9,49 @@ import ExpertTips from "../components/portfolio/ExpertTips";
 
 import projectsData, { portfolioCategories } from "../data/portfolio";
 
+const STORAGE_KEY = "maharty_portfolio_projects";
+
 const Portfolio = () => {
-  const [projects, setProjects] = useState(projectsData);
+  const [projects, setProjects] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : projectsData;
+    } catch {
+      return projectsData;
+    }
+  });
   const [category, setCategory] = useState("all");
   const [view, setView] = useState("grid");
   const [viewing, setViewing] = useState(null); // المشروع اللي صوره مفتوحة
+
+  useEffect(() => {
+    fetch("http://localhost:3000/api/craftsman/portfolio", {
+      credentials: "include",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.projects) && data.projects.length > 0) {
+          setProjects(data.projects);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.projects));
+          } catch {}
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const syncProjects = (next) => {
+    setProjects(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {}
+    fetch("http://localhost:3000/api/craftsman/portfolio", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ projects: next }),
+    }).catch(() => {});
+  };
 
   const categoryName = (key) => {
     const c = portfolioCategories.find((x) => x.key === key);
@@ -71,7 +109,7 @@ const Portfolio = () => {
       images: images,
     };
 
-    setProjects([newProject, ...projects]);
+    syncProjects([newProject, ...projects]);
     setCategory("all");
     alert("تم نشر المشروع في المعرض");
   };
@@ -79,14 +117,15 @@ const Portfolio = () => {
   const edit = (project) => {
     const title = window.prompt("عنوان المشروع الجديد:", project.title);
     if (!title || !title.trim()) return;
-    setProjects(
+    syncProjects(
       projects.map((p) => (p.id === project.id ? { ...p, title: title } : p))
     );
   };
 
   const remove = (project) => {
-    if (!window.confirm("متأكد إنك عايز تحذف مشروع: " + project.title + "؟")) return;
-    setProjects(projects.filter((p) => p.id !== project.id));
+    if (!window.confirm("متأكد إنك عايز تحذف مشروع: " + project.title + "؟"))
+      return;
+    syncProjects(projects.filter((p) => p.id !== project.id));
   };
 
   const share = async () => {
@@ -115,7 +154,8 @@ const Portfolio = () => {
 
         <div
           className={
-            "grid gap-5 " + (view === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1")
+            "grid gap-5 " +
+            (view === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1")
           }
         >
           {shown.map((p) => (
@@ -139,7 +179,9 @@ const Portfolio = () => {
         <ExpertTips />
       </div>
 
-      {viewing && <ImageViewer project={viewing} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <ImageViewer project={viewing} onClose={() => setViewing(null)} />
+      )}
     </div>
   );
 };

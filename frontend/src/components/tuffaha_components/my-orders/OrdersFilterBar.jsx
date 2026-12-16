@@ -1,0 +1,118 @@
+import { LuSearch, LuLayoutGrid, LuList } from "react-icons/lu";
+
+const OrdersFilterBar = ({
+  activeTab,
+  setActiveTab,
+  counts,
+  searchQuery,
+  setSearchQuery,
+  sortBy,
+  setSortBy,
+  viewMode,
+  setViewMode,
+}) => {
+  const tabs = [
+    { key: "all", label: "جميع الطلبات", count: counts.all },
+    { key: "open", label: "مفتوح ويستقبل عروض", count: counts.open },
+    { key: "scheduled", label: "تم الاتفاق وتحديد فني", count: counts.scheduled },
+    { key: "in_progress", label: "قيد التنفيذ والزيارة", count: counts.in_progress },
+    { key: "completed", label: "مكتملة ومنفذة", count: counts.completed },
+    { key: "cancelled", label: "ملغاة", count: counts.cancelled },
+  ];
+
+  return (
+    <div dir="rtl" className="space-y-4 mb-6">
+      {/* شريط التابات */}
+      <div className="bg-white rounded-2xl border border-slate-100 p-2 shadow-2xs flex items-center gap-2 overflow-x-auto">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                isActive
+                  ? "bg-[#025988] text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                  isActive
+                    ? "bg-white/20 text-white"
+                    : tab.key === "open" && tab.count > 0
+                    ? "bg-orange-100 text-[#ff6b00]"
+                    : "bg-slate-100 text-slate-600"
+                }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* شريط البحث والترتيب وطريقة العرض */}
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        {/* حقل البحث */}
+        <div className="relative flex-1 max-w-xl">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="البحث برقم الطلب، الخدمة، أو الحي..."
+            className="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0284c7] transition"
+          />
+          <LuSearch className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none" />
+        </div>
+
+        {/* الترتيب وأزرار Grid / List */}
+        <div className="flex items-center justify-end gap-2.5">
+          <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            <span className="text-slate-400 whitespace-nowrap">الترتيب:</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="font-bold text-slate-700 bg-transparent focus:outline-none cursor-pointer"
+            >
+              <option value="newest">الأحدث أولاً</option>
+              <option value="oldest">الأقدم أولاً</option>
+              <option value="budget_high">الأعلى ميزانية</option>
+            </select>
+          </div>
+
+          <div className="flex items-center bg-white border border-slate-200 rounded-xl p-1">
+            <button
+              type="button"
+              aria-label="عرض شبكي"
+              onClick={() => setViewMode("grid")}
+              className={`p-1.5 rounded-lg transition cursor-pointer ${
+                viewMode === "grid"
+                  ? "bg-[#025988] text-white"
+                  : "text-slate-400 hover:text-slate-700"
+              }`}
+            >
+              <LuLayoutGrid className="text-base" />
+            </button>
+            <button
+              type="button"
+              aria-label="عرض قائمة"
+              onClick={() => setViewMode("list")}
+              className={`p-1.5 rounded-lg transition cursor-pointer ${
+                viewMode === "list"
+                  ? "bg-[#025988] text-white"
+                  : "text-slate-400 hover:text-slate-700"
+              }`}
+            >
+              <LuList className="text-base" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default OrdersFilterBar;

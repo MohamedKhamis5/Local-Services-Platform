@@ -11,63 +11,62 @@ import {
 import { FaStar } from "react-icons/fa";
 import Cards from "./Cards";
 
+const MainCards = ({ stats }) => {
+  const activeCount = stats?.activeCount ?? 0;
+  const completedCount = stats?.completedCount ?? 0;
+  const pendingOffersCount = stats?.pendingOffersCount ?? 0;
+  const lowestOfferPrice = stats?.lowestOfferPrice ?? 0;
+  const totalSpent = stats?.totalSpent ?? 0;
 
-
-
-// لسه الداتا مش مبروطه لحين الاكتمال كان معكم حسن تفاحه
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-
-
-
-const MainCards = () => {
   const cardsData = [
     {
       icon: <LuClipboardList />,
       iconBg: "bg-amber-50 text-amber-600",
-      badge: "تنبيه نشط",
+      badge: activeCount > 0 ? "تنبيه نشط" : "لا يوجد",
       badgeStyle: "bg-amber-50 text-amber-700",
       badgeDotColor: "bg-amber-500",
-      value: "3",
+      value: String(activeCount),
       title: "الطلبات المفتوحة والنشطة",
       footerIcon: <LuClock className="text-sky-600 text-sm" />,
-      footerText: "زيارة فحص مجدولة اليوم 4:30 م",
+      footerText: stats?.nextAppointmentText || "لا توجد زيارات مجدولة حالياً",
     },
     {
       icon: <LuCircleCheck />,
       iconBg: "bg-emerald-50 text-emerald-600",
       badge: (
         <>
-          <span>5.0</span>
+          <span>{stats?.avgRating ?? "5.0"}</span>
           <FaStar className="text-amber-400 text-xs" />
         </>
       ),
       badgeStyle: "bg-amber-50 text-amber-700",
-      value: "12",
-      unit: "100% نجاح",
+      value: String(completedCount),
+      unit: `${stats?.successRate ?? 100}% نجاح`,
       unitStyle: "text-xs font-bold text-emerald-600",
       title: "الأعمال والطلبات المكتملة",
       footerIcon: <LuShieldCheck className="text-emerald-600 text-sm" />,
       footerText: "مغطاة بالضمان الذهبي 30 يوماً",
     },
-    // بصمه
     {
       icon: <LuTag />,
       iconBg: "bg-sky-50 text-sky-500",
-      badge: "جديدة الآن",
+      badge: pendingOffersCount > 0 ? "جديدة الآن" : "محدث",
       badgeStyle: "bg-sky-50 text-sky-600",
       badgeDotColor: "bg-sky-500",
-      value: "5",
+      value: String(pendingOffersCount),
       title: "عروض الأسعار المعلقة",
       footerIcon: <LuEye className="text-sky-500 text-sm" />,
-      footerText: "أقل عرض يبدأ من 150 ج.م ",
+      footerText:
+        lowestOfferPrice > 0
+          ? `أقل عرض يبدأ من ${lowestOfferPrice} ج.م`
+          : "لا توجد عروض معلقة حالياً",
     },
     {
       icon: <LuWallet />,
       iconBg: "bg-violet-50 text-violet-600",
       badge: "محفظة مهارتي",
       badgeStyle: "bg-indigo-50 text-indigo-700",
-      value: "3,450",
+      value: totalSpent.toLocaleString(),
       unit: "ج.م",
       unitStyle: "text-sm font-medium text-slate-500",
       title: "إجمالي المصروفات على الصيانة",
@@ -75,7 +74,7 @@ const MainCards = () => {
       footerText: "دفع آمن معتمد ومفوتر ضريبياً",
     },
   ];
-//   بصمه
+
   return (
     <div
       dir="rtl"
@@ -87,49 +86,5 @@ const MainCards = () => {
     </div>
   );
 };
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
 
 export default MainCards;

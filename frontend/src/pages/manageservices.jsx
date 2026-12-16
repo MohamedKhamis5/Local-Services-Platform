@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import ServicesHeader from "../components/manage-services/ServicesHeader";
 import ServicesStats from "../components/manage-services/ServicesStats";
@@ -10,13 +10,51 @@ import ServiceFormModal from "../components/manage-services/ServiceFormModal";
 import fixedServices, { serviceCategories } from "../data/fixedServices";
 import { currency } from "../data/orders";
 
+const STORAGE_KEY = "maharty_fixed_services";
+
 const ManageServices = () => {
-  const [services, setServices] = useState(fixedServices);
+  const [services, setServices] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : fixedServices;
+    } catch {
+      return fixedServices;
+    }
+  });
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
   // null = النافذة مقفولة / "new" = إضافة / object = تعديل الخدمة دي
   const [editing, setEditing] = useState(null);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/api/craftsman/services", {
+      credentials: "include",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.services) && data.services.length > 0) {
+          setServices(data.services);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.services));
+          } catch {}
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const syncServices = (next) => {
+    setServices(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {}
+    fetch("http://localhost:3000/api/craftsman/services", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ services: next }),
+    }).catch(() => {});
+  };
 
   const categoryName = (key) => {
     const c = serviceCategories.find((x) => x.key === key);
@@ -47,27 +85,34 @@ const ManageServices = () => {
     if (status === "active" && !s.active) return false;
     if (status === "paused" && s.active) return false;
 
-    const text = (s.title + " " + s.description + " " + s.includes.join(" ")).toLowerCase();
+    const text = (
+      s.title +
+      " " +
+      s.description +
+      " " +
+      (s.includes || []).join(" ")
+    ).toLowerCase();
     return text.includes(word);
   });
 
   const toggle = (id) => {
-    setServices(
+    syncServices(
       services.map((s) => (s.id === id ? { ...s, active: !s.active } : s))
     );
   };
 
   const remove = (service) => {
-    if (!window.confirm("متأكد إنك عايز تحذف خدمة: " + service.title + "؟")) return;
-    setServices(services.filter((s) => s.id !== service.id));
+    if (!window.confirm("متأكد إنك عايز تحذف خدمة: " + service.title + "؟"))
+      return;
+    syncServices(services.filter((s) => s.id !== service.id));
   };
 
   const save = (form) => {
     if (editing === "new") {
       const newService = { ...form, id: Date.now(), bookings: 0, active: true };
-      setServices([newService, ...services]);
+      syncServices([newService, ...services]);
     } else {
-      setServices(services.map((s) => (s.id === form.id ? form : s)));
+      syncServices(services.map((s) => (s.id === form.id ? form : s)));
     }
     setEditing(null);
   };
@@ -79,7 +124,7 @@ const ManageServices = () => {
       alert("كل خدماتك عليها ضمان 30 يوما أو أكثر بالفعل 👌");
       return;
     }
-    setServices(
+    syncServices(
       services.map((s) => (s.warranty < 30 ? { ...s, warranty: 30 } : s))
     );
     alert("تم رفع الضمان إلى 30 يوما في " + count + " خدمة");
