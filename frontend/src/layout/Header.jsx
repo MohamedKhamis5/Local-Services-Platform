@@ -10,28 +10,45 @@ import {
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { CgProfile } from "react-icons/cg";
 
-const guestLinks = [
-  { to: "/", label: "الرئيسية" },
-  { to: "/services", label: "استكشاف الخدمات" },
-  { to: "/about", label: "عن مهارتي" },
-  { to: "/join", label: "انضم كمهني" },
-];
-
-const userLinks = [
-  { to: "/", label: "الرئيسية" },
-  { to: "/browse-orders", label: "تصفح الطلبات" },
-  { to: "/dashboard", label: "لوحة التحكم" },
-  { to: "/orders", label: "طلباتي" },
-  { to: "/services", label: "استكشاف الخدمات" },
-  { to: "/about", label: "عن مهارتي" },
-];
-
 function Header({ log, user }) {
   const [open, setOpen] = useState(false);
 
-  const links = log ? userLinks : guestLinks;
+  const links = (
+    !log
+      ? [
+          ["/", "الرئيسية"],
+          ["/login", "تسجيل الدخول"],
+          ["/signup", "إنشاء حساب"],
+        ]
+      : user.role === "customer"
+        ? [
+            ["/dashboard", "لوحة التحكم"],
+            ["/my-requests", "طلباتي"],
+            ["/create-request", "طلب خدمة جديدة"],
+            ["/profile", "حسابي"],
+          ]
+        : user.role === "provider"
+          ? [
+              ["/browse-orders", "تصفح الطلبات"],
+              ["/provider-setup", "حسابي"],
+              ["/manage-services", "خدماتي"],
+              ["/portfolio", "أعمالي"],
+            ]
+          : [
+              ["/admin", "الإدارة"],
+              ["/admin/users", "المستخدمون"],
+              ["/admin/disputes", "الشكاوى"],
+            ]
+  ).map(([to, label]) => ({ to, label }));
   const fullname = [user?.fname, user?.lname].filter(Boolean).join(" ");
-  const ctaLabel = log ? "طلب خدمة جديدة" : "طلب خدمة سريعة";
+  const ctaLabel = log ? "تسجيل الخروج" : "إنشاء حساب";
+  async function cta() {
+    if (log)
+      await fetch("http://localhost:3000/api/user/logout", {
+        credentials: "include",
+      }).catch(() => {});
+    window.location.assign(log ? "/" : "/signup");
+  }
   const ctaClass = `px-4 py-2 text-white font-semibold text-xs sm:text-sm rounded-2xl cursor-pointer transition-colors whitespace-nowrap ${
     log ? "bg-[#F97316] hover:bg-[#EA580C]" : "bg-[#00A8E8] hover:bg-[#0095CE]"
   }`;
@@ -44,10 +61,17 @@ function Header({ log, user }) {
     }`;
 
   return (
-    <header dir="rtl" className="w-full sticky top-0 z-50 bg-white border-b border-slate-200 " >
+    <header
+      dir="rtl"
+      className="w-full sticky top-0 z-50 bg-white border-b border-slate-200 "
+    >
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         <NavLink to="/" className="flex items-center gap-2 shrink-0">
-          <img src={logo} alt="مهارتي" className="w-16 h-16 mt-1 object-contain" />
+          <img
+            src={logo}
+            alt="مهارتي"
+            className="w-16 h-16 mt-1 object-contain"
+          />
           <span className="text-xl font-bold text-[#006B96]">مهارتي</span>
         </NavLink>
 
@@ -88,6 +112,7 @@ function Header({ log, user }) {
           </div>
 
           <button
+            onClick={cta}
             type="button"
             className={`hidden md:inline-flex items-center justify-center ${ctaClass}`}
           >
@@ -141,7 +166,11 @@ function Header({ log, user }) {
               {link.label}
             </NavLink>
           ))}
-          <button type="button" className={`md:hidden mt-2 w-full ${ctaClass}`}>
+          <button
+            onClick={cta}
+            type="button"
+            className={`md:hidden mt-2 w-full ${ctaClass}`}
+          >
             {ctaLabel}
           </button>
         </nav>

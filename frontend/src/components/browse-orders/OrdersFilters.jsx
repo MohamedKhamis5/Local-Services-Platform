@@ -1,7 +1,18 @@
-import { LuSearch, LuCrosshair, LuArrowUpDown, LuRefreshCw } from "react-icons/lu";
+import {
+  LuSearch,
+  LuCrosshair,
+  LuArrowUpDown,
+  LuRefreshCw,
+} from "react-icons/lu";
 
 // شريط البحث والفلاتر
-const OrdersFilters = ({ filters, categories, onChange, resultsCount, onRefresh }) => {
+const OrdersFilters = ({
+  filters,
+  categories,
+  onChange,
+  resultsCount,
+  onRefresh,
+}) => {
   const box = "flex items-center gap-2 bg-[#F0F3FF] rounded-xl px-4 py-3";
   const select = "bg-transparent outline-none w-full text-sm cursor-pointer";
 
@@ -39,9 +50,8 @@ const OrdersFilters = ({ filters, categories, onChange, resultsCount, onRefresh 
             onChange={(e) => onChange("distance", Number(e.target.value))}
             className={select}
           >
-            <option value={5}>نطاق حتى 5 كم</option>
-            <option value={10}>نطاق حتى 10 كم</option>
-            <option value={20}>نطاق حتى 20 كم</option>
+            <option value={5}>داخل مدينتي</option>
+            <option value={10}>كل المدن</option>
           </select>
         </div>
 
@@ -54,7 +64,7 @@ const OrdersFilters = ({ filters, categories, onChange, resultsCount, onRefresh 
           >
             <option value="newest">ترتيب: الأحدث نشرا أولا</option>
             <option value="budget">ترتيب: الميزانية الأعلى</option>
-            <option value="nearest">ترتيب: الأقرب مسافة</option>
+            <option value="nearest">ترتيب: مدينتي أولاً</option>
           </select>
         </div>
       </div>

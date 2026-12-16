@@ -1,0 +1,60 @@
+.market {
+  max-width: 1100px;
+  margin: auto;
+  padding: 3rem 5%;
+  min-height: 65vh;
+  color: #1e293b;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.market h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.market h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.market :is(article, aside, form) {
+  background: white;
+  padding: 1.6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  margin: 1rem 0;
+  box-shadow: 0 6px 20px #1e293b08;
+}
+.market :is(input, textarea, select, progress) {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.7rem;
+  margin: 0.4rem 0 1rem;
+  accent-color: #0ea5e9;
+}
+.market :is(button, a, span) {
+  display: inline-block;
+  margin: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.market button {
+  background: #f97316;
+  color: white;
+  cursor: pointer;
+}
+.market button.secondary {
+  background: #0ea5e9;
+}
+.market button:disabled {
+  opacity: 0.5;
+}
+.market :is(td, th) {
+  padding: 1rem;
+  min-width: 9rem;
+  border-bottom: 1px solid #e2e8f0;
+}

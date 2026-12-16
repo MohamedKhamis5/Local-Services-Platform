@@ -1,3 +1,4 @@
+import { Load } from "./Market";
 import { useState } from "react";
 import {
   LuCalendar,
@@ -6,10 +7,7 @@ import {
   LuSearch,
 } from "react-icons/lu";
 
-import Stats, {
-  Verify,
-  Stability,
-} from "../components/dashboard/dashcards.jsx";
+import Stats from "../components/dashboard/dashcards.jsx";
 
 import RevenueChart, {
   ServicesChart,
@@ -20,14 +18,30 @@ import AdminBar from "../components/dashboard/adminbar.jsx";
 
 import "./admindashboard.css";
 
-const AdminDashboard = ({
+function AdminDashboard({ routes }) {
+  const [range, set] = useState(30);
+  return (
+    <Load paths={["admin/stats?days=" + range]}>
+      {(data) => (
+        <Overview
+          data={data}
+          routes={routes}
+          range={range}
+          onRangeChange={set}
+        />
+      )}
+    </Load>
+  );
+}
+const Overview = ({
+  range,
   data = {},
   routes = {},
   onRangeChange,
   onOrderView,
 }) => {
   const [search, setSearch] = useState("");
-  const [days, setDays] = useState(30);
+  const [days, setDays] = useState(range);
 
   const changeDays = (d) => {
     setDays(d);
@@ -35,7 +49,6 @@ const AdminDashboard = ({
     if (onRangeChange) onRangeChange(d);
   };
 
-  const system = data.system || {};
   const currency = data.currency || "";
   const text = search.trim().toLowerCase();
 
@@ -112,32 +125,30 @@ const AdminDashboard = ({
         </div>
         <Stats stats={data.stats || {}} currency={currency} />
 
-<div className="grid grid-cols-[3fr_2fr] gap-4">
-  <RevenueChart chart={data.chart || {}} />
-  <ServicesChart services={data.services || []} />
-</div>
+        <div className="grid grid-cols-[3fr_2fr] gap-4">
+          <RevenueChart chart={data.chart || {}} />
+          <ServicesChart services={data.services || []} />
+        </div>
 
-<div className="grid grid-cols-[3fr_2fr] gap-4">
-  <Orders
-    orders={orders}
-    total={data.totalOrders}
-    currency={currency}
-    ordersRoute={routes.orders}
-    onView={onOrderView}
-  />
+        <div className="grid grid-cols-[3fr_2fr] gap-4">
+          <Orders
+            orders={orders}
+            total={data.totalOrders}
+            currency={currency}
+            ordersRoute={routes.orders}
+            onView={onOrderView}
+          />
 
-  <div className="flex flex-col gap-4">
-    <Verify
-      count={data.pendingPros}
-      usersRoute={routes.users || "/admin/users"}
-    />
-
-    <Stability system={system} />
-  </div>
-</div>
-</main>
-</div>
-);
+          <div className="flex flex-col gap-4">
+            <div className="card p-5">
+              إجمالي الحجوزات {data.bookings} • إجمالي الطلبات{" "}
+              {data.totalOrders}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 };
 
 export default AdminDashboard;

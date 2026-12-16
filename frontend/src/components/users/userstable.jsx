@@ -1,19 +1,23 @@
 import { useState } from "react";
 import {
-  LuCheck,LuChevronLeft,
-  LuChevronRight,LuCircleCheck,
-  LuCopy,LuEllipsisVertical,
-  LuEye,LuLock,
-  LuPause,LuX,
-}
-
-from "react-icons/lu";
+  LuCheck,
+  LuChevronLeft,
+  LuChevronRight,
+  LuCircleCheck,
+  LuCopy,
+  LuEllipsisVertical,
+  LuEye,
+  LuLock,
+  LuPause,
+  LuX,
+} from "react-icons/lu";
 import { num } from "../dashboard/helpers.jsx";
 import { statusColor } from "./usersdata.js";
 
 const Badge = ({ type, text }) => {
   return (
-    <span className={
+    <span
+      className={
         "text-[10px] font-bold px-2 py-1 rounded-lg " +
         (statusColor[type] || "bg-slate-100 text-slate-500")
       }
@@ -24,13 +28,22 @@ const Badge = ({ type, text }) => {
 };
 
 const Row = ({
-  u,currency,
-  checked,onCheck,
-  open,setOpen,
-  onAct,onDetails,onCopy,
+  u,
+  currency,
+  checked,
+  onCheck,
+  open,
+  setOpen,
+  onAct,
+  onDetails,
+  onCopy,
 }) => {
   const acts =
-    u.kind === "pending"? ["approve", "reject"]: u.statusType === "red"? ["unban", "penalize"]: ["suspend", "penalize"];
+    u.kind === "pending"
+      ? ["approve", "reject"]
+      : u.statusType === "red"
+        ? ["unban", "penalize"]
+        : ["suspend", "penalize"];
 
   const label = {
     approve: "اعتماد",
@@ -39,7 +52,6 @@ const Row = ({
     penalize: "تطبيق عقوبة",
     unban: "فك الحظر",
   };
-
 
   const icon = {
     approve: <LuCircleCheck />,
@@ -87,16 +99,20 @@ const Row = ({
 
       <td className="px-3 py-3 text-[11px] text-slate-400">{u.joined}</td>
 
-
       <td className="px-3 py-3">
         <div className="relative flex items-center gap-1">
+          <button className="text-sky-700" onClick={() => onAct("edit", u)}>
+            تعديل
+          </button>
+          <button className="text-red-600" onClick={() => onAct("delete", u)}>
+            حذف
+          </button>
           <button
             onClick={() => setOpen(open ? null : u.id)}
             className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
           >
             <LuEllipsisVertical />
           </button>
-
 
           {open && (
             <div className="absolute left-0 top-9 z-20 card p-2 w-44 flex flex-col gap-1">
@@ -107,13 +123,14 @@ const Row = ({
                 }}
                 className="text-xs font-bold text-slate-700 px-2 py-2 rounded-lg hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
               >
-
                 <LuEye />
                 عرض الملف الكامل
               </button>
 
               {acts.map((a) => (
-                <button key={a} onClick={() => {
+                <button
+                  key={a}
+                  onClick={() => {
                     setOpen(null);
                     onAct(a, u);
                   }}
@@ -123,7 +140,8 @@ const Row = ({
                 </button>
               ))}
 
-              <button onClick={() => {
+              <button
+                onClick={() => {
                   setOpen(null);
                   onCopy(u);
                 }}
@@ -133,27 +151,32 @@ const Row = ({
                 نسخ رقم الجوال
               </button>
             </div>
-          )} 
-
-        </div> 
-
+          )}
+        </div>
       </td>
     </tr>
-
   );
 };
 
 const Table = ({
-  users,currency,total,
-  page,pages,perPage,
-  setPerPage,goPage,selected,
-  onCheck,onCheckAll, onAct,
-  onDetails,onCopy,
+  users,
+  currency,
+  total,
+  page,
+  pages,
+  perPage,
+  setPerPage,
+  goPage,
+  selected,
+  onCheck,
+  onCheckAll,
+  onAct,
+  onDetails,
+  onCopy,
 }) => {
   const [open, setOpen] = useState(null);
 
-  const every =
-    users.length > 0 && users.every((u) => selected.includes(u.id));
+  const every = users.length > 0 && users.every((u) => selected.includes(u.id));
 
   return (
     <div className="card p-4 flex flex-col gap-3">
@@ -174,17 +197,17 @@ const Table = ({
               <th className="px-3 pb-2 font-normal">الدور</th>
               <th className="px-3 pb-2 font-normal">التخصص</th>
               <th className="px-3 pb-2 font-normal">المنطقة</th>
-              <th className="px-3 pb-2 font-normal" >الرصيد</th>
-              <th className="px-3 pb-2 font-normal" >الحالة</th>
-              <th className="px-3 pb-2 font-normal" >تاريخ الانضمام</th>
+              <th className="px-3 pb-2 font-normal">الرصيد</th>
+              <th className="px-3 pb-2 font-normal">الحالة</th>
+              <th className="px-3 pb-2 font-normal">تاريخ الانضمام</th>
               <th className="px-3 pb-2 font-normal">إجراءات</th>
             </tr>
           </thead>
 
           <tbody>
-
             {users.map((u) => (
-              <Row key={u.id}
+              <Row
+                key={u.id}
                 u={u}
                 currency={currency}
                 checked={selected.includes(u.id)}
@@ -199,12 +222,14 @@ const Table = ({
 
             {users.length === 0 && (
               <tr>
-                <td colSpan="9" className="text-center text-sm text-slate-400 py-10">
+                <td
+                  colSpan="9"
+                  className="text-center text-sm text-slate-400 py-10"
+                >
                   مفيش نتائج مطابقة للفلتر الحالي
                 </td>
               </tr>
             )}
-
           </tbody>
         </table>
       </div>
@@ -212,45 +237,50 @@ const Table = ({
       <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
         <div className="flex items-center gap-2 text-[11px] text-slate-500">
           عرض
-
-          <select value={perPage}
+          <select
+            value={perPage}
             onChange={(e) => setPerPage(Number(e.target.value))}
-            className="chip px-2 py-1 bg-transparent cursor-pointer">
+            className="chip px-2 py-1 bg-transparent cursor-pointer"
+          >
             <option value={5}>5</option>
             <option value={10}>10</option>
             <option value={20}>20</option>
           </select>
-
           من إجمالي {num(total)} حساب
         </div>
 
         <div className="flex items-center gap-1">
-          <button onClick={() => goPage(page - 1)}
-            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer">
+          <button
+            onClick={() => goPage(page - 1)}
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"
+          >
             <LuChevronRight />
           </button>
 
           {Array.from({ length: pages }).map((_, i) => (
-            <button key={i}
+            <button
+              key={i}
               onClick={() => goPage(i + 1)}
               className={
                 "w-8 h-8 rounded-lg text-xs font-bold cursor-pointer " +
-                (page === i + 1 ? "bg-sky-500 text-white": "hover:bg-slate-100 text-slate-600")
+                (page === i + 1
+                  ? "bg-sky-500 text-white"
+                  : "hover:bg-slate-100 text-slate-600")
               }
             >
               {i + 1}
             </button>
           ))}
 
-          <button onClick={() => goPage(page + 1)}
-            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer" >
+          <button
+            onClick={() => goPage(page + 1)}
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"
+          >
             <LuChevronLeft />
           </button>
         </div>
-
       </div>
     </div>
-
   );
 };
 export default Table;

@@ -1,3 +1,6 @@
+import {useAction} from "../services/useAction";
+import { Load } from "./Market";
+import { api } from "../services/api";
 import { useState } from "react";
 
 import ServicesHeader from "../components/manage-services/ServicesHeader";
@@ -7,10 +10,17 @@ import ServicesToolbar from "../components/manage-services/ServicesToolbar";
 import FixedServiceCard from "../components/manage-services/FixedServiceCard";
 import ServiceFormModal from "../components/manage-services/ServiceFormModal";
 
-import fixedServices, { serviceCategories } from "../data/fixedServices";
+import { serviceCategories } from "../data/fixedServices";
 import { currency } from "../data/orders";
 
-const ManageServices = () => {
+const fixed = (s) => ({ ...s, id: s._id, active: s.isActive, bookings: 0 });
+const ManageServices = () => (
+  <Load paths={["fixed-services"]}>
+    {(items) => <Manager fixedServices={items.map(fixed)} />}
+  </Load>
+);
+function Manager({ fixedServices }) {
+  const { run, notice } = useAction();
   const [services, setServices] = useState(fixedServices);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
@@ -47,47 +57,59 @@ const ManageServices = () => {
     if (status === "active" && !s.active) return false;
     if (status === "paused" && s.active) return false;
 
-    const text = (s.title + " " + s.description + " " + s.includes.join(" ")).toLowerCase();
+    const text = (
+      s.title +
+      " " +
+      s.description +
+      " " +
+      s.includes.join(" ")
+    ).toLowerCase();
     return text.includes(word);
   });
 
-  const toggle = (id) => {
-    setServices(
-      services.map((s) => (s.id === id ? { ...s, active: !s.active } : s))
+  const update = (id, data) =>
+    api("fixed-services/" + id, "PATCH", data).then(fixed);
+  const replace = (item) =>
+    setServices(services.map((s) => (s.id === item.id ? item : s)));
+  const toggle = (id) =>
+    run(async () =>
+      replace(
+        await update(id, {
+          isActive: !services.find((s) => s.id === id).active,
+        }),
+      ),
     );
-  };
-
-  const remove = (service) => {
-    if (!window.confirm("متأكد إنك عايز تحذف خدمة: " + service.title + "؟")) return;
-    setServices(services.filter((s) => s.id !== service.id));
-  };
-
-  const save = (form) => {
-    if (editing === "new") {
-      const newService = { ...form, id: Date.now(), bookings: 0, active: true };
-      setServices([newService, ...services]);
-    } else {
-      setServices(services.map((s) => (s.id === form.id ? form : s)));
-    }
-    setEditing(null);
-  };
-
-  // النصيحة الذكية: أي خدمة ضمانها أقل من 30 يوم نخليه 30
-  const applyTip = () => {
-    const count = services.filter((s) => s.warranty < 30).length;
-    if (count === 0) {
-      alert("كل خدماتك عليها ضمان 30 يوما أو أكثر بالفعل 👌");
-      return;
-    }
-    setServices(
-      services.map((s) => (s.warranty < 30 ? { ...s, warranty: 30 } : s))
+  const remove = (s) =>
+    run(async () => {
+      if (confirm("حذف الخدمة؟")) {
+        await api("fixed-services/" + s.id, "DELETE");
+        setServices(services.filter((x) => x.id !== s.id));
+      }
+    });
+  const save = (form) =>
+    run(async () => {
+      if (editing === "new")
+        setServices([
+          fixed(await api("fixed-services", "POST", form)),
+          ...services,
+        ]);
+      else replace(await update(editing.id, form));
+      setEditing(null);
+    });
+  const applyTip = () =>
+    run(async () =>
+      setServices(
+        await Promise.all(
+          services.map((s) =>
+            s.warranty < 30 ? update(s.id, { warranty: 30 }) : s,
+          ),
+        ),
+      ),
     );
-    alert("تم رفع الضمان إلى 30 يوما في " + count + " خدمة");
-  };
-
   return (
     <div dir="rtl" className="bg-[#F7F9FC] min-h-screen px-4 py-8">
       <div className="max-w-7xl mx-auto flex flex-col gap-6">
+        {notice}
         <ServicesHeader onAdd={() => setEditing("new")} />
 
         <ServicesStats stats={stats} currency={currency} />
@@ -135,6 +157,6 @@ const ManageServices = () => {
       )}
     </div>
   );
-};
+}
 
 export default ManageServices;

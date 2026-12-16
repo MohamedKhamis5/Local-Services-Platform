@@ -1,7 +1,8 @@
+import { Modal } from "../dashboard/Widgets.jsx";
 import { useState } from "react";
 import { LuX } from "react-icons/lu";
-import { Modal, num } from "../dashboard/helpers.jsx";
-import { kindText, tabList } from "./usersdata.js";
+import { num } from "../dashboard/helpers.jsx";
+import { tabList } from "./usersdata.js";
 
 const line = (label, v) => {
   return (

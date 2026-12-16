@@ -81,12 +81,7 @@ const Area = ({ pts, line }) => {
 
         <path d={line + " L600 200 L0 200 Z"} fill="url(#fill)" />
 
-        <path
-          d={line}
-          fill="none"
-          stroke="#1ea0e8"
-          strokeWidth="3"
-        />
+        <path d={line} fill="none" stroke="#1ea0e8" strokeWidth="3" />
       </svg>
 
       {pts.map((p, i) => (
@@ -114,12 +109,10 @@ const RevenueChart = ({ chart = {} }) => {
   const [peak, setPeak] = useState(false);
 
   const series = chart.series || {};
-  const values =
-    series[tab] || (tab === "revenue" ? chart.values : []) || [];
+  const values = series[tab] || (tab === "revenue" ? chart.values : []) || [];
 
   const labels = chart.labels || [];
   const draw = points(values);
-
 
   return (
     <div className="card p-5 flex flex-col">
@@ -218,33 +211,22 @@ const Donut = ({ services }) => {
             {services.length ? "100%" : "-"}
           </div>
 
-          <div className="text-[10px] text-slate-500">
-            تغطية القطاعات
-          </div>
+          <div className="text-[10px] text-slate-500">تغطية القطاعات</div>
         </div>
-
       </div>
     </div>
-
   );
 };
-
-
 
 const ServicesChart = ({ services = [] }) => {
   return (
     <div className="card p-5 flex flex-col">
       <div className="flex justify-between items-start">
         <div>
-
-
-          <h2 className="font-extrabold text-lg">
-            الخدمات الأكثر طلبا
-          </h2>
-
+          <h2 className="font-extrabold text-lg">حالات الطلبات</h2>
 
           <p className="text-[11px] text-slate-500 mt-1">
-            توزيع حصة الطلبات المكتملة حسب التخصص
+            كل الطلبات حسب الحالة
           </p>
         </div>
 
@@ -271,7 +253,6 @@ const ServicesChart = ({ services = [] }) => {
           </div>
         ))}
       </div>
-      
     </div>
   );
 };

@@ -1,3 +1,6 @@
+import {useAction} from "../services/useAction";
+import { Load } from "./Market";
+import { api, base } from "../services/api";
 import { useState } from "react";
 
 import PortfolioHero from "../components/portfolio/PortfolioHero";
@@ -7,9 +10,25 @@ import ProjectCard from "../components/portfolio/ProjectCard";
 import ImageViewer from "../components/portfolio/ImageViewer";
 import ExpertTips from "../components/portfolio/ExpertTips";
 
-import projectsData, { portfolioCategories } from "../data/portfolio";
+import { portfolioCategories } from "../data/portfolio";
 
-const Portfolio = () => {
+const item = (p) => ({
+  ...p,
+  id: p._id,
+  date: p.createdAt.slice(0, 10),
+  duration: "—",
+  images: p.images.map((url, i) => ({
+    url: base + url,
+    label: p.beforeAfter && p.images.length > 1 ? ["قبل", "بعد"][i] : "",
+  })),
+});
+const Portfolio = () => (
+  <Load paths={["portfolio"]}>
+    {(items) => <Gallery projectsData={items.map(item)} />}
+  </Load>
+);
+function Gallery({ projectsData }) {
+  const { run, notice } = useAction();
   const [projects, setProjects] = useState(projectsData);
   const [category, setCategory] = useState("all");
   const [view, setView] = useState("grid");
@@ -25,7 +44,7 @@ const Portfolio = () => {
   const stats = {
     projects: projects.length,
     images: projects.reduce((sum, p) => sum + p.images.length, 0),
-    views: 1280,
+    views: 0,
     beforeAfter: projects.length
       ? Math.round((withBeforeAfter / projects.length) * 100)
       : 0,
@@ -42,53 +61,40 @@ const Portfolio = () => {
   });
 
   const shown = projects.filter(
-    (p) => category === "all" || p.category === category
+    (p) => category === "all" || p.category === category,
   );
 
-  const publish = (data) => {
-    const images = data.images.map((url, i) => {
-      let label = "";
-      if (data.beforeAfter && data.images.length >= 2) {
-        if (i === 0) label = "قبل";
-        if (i === 1) label = "بعد";
+  const publish = (data) =>
+    run(async () => {
+      const form = new FormData();
+      for (const key of [
+        "title",
+        "category",
+        "beforeAfter",
+        "location",
+        "description",
+      ])
+        form.set(key, data[key]);
+      for (const url of data.images)
+        form.append("image", await (await fetch(url)).blob(), "photo.jpg");
+      setProjects([item(await api("portfolio", "POST", form)), ...projects]);
+      setCategory("all");
+    }, "تم نشر المشروع");
+  const edit = (p) =>
+    run(async () => {
+      const title = prompt("عنوان المشروع", p.title);
+      if (title) {
+        const saved = item(await api("portfolio/" + p.id, "PATCH", { title }));
+        setProjects(projects.map((x) => (x.id === p.id ? saved : x)));
       }
-      return { url, label };
     });
-
-    const newProject = {
-      id: Date.now(),
-      title: data.title,
-      description: "",
-      category: data.category,
-      location: "-",
-      date: new Date().toLocaleDateString("ar-EG", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }),
-      duration: "-",
-      badge: null,
-      images: images,
-    };
-
-    setProjects([newProject, ...projects]);
-    setCategory("all");
-    alert("تم نشر المشروع في المعرض");
-  };
-
-  const edit = (project) => {
-    const title = window.prompt("عنوان المشروع الجديد:", project.title);
-    if (!title || !title.trim()) return;
-    setProjects(
-      projects.map((p) => (p.id === project.id ? { ...p, title: title } : p))
-    );
-  };
-
-  const remove = (project) => {
-    if (!window.confirm("متأكد إنك عايز تحذف مشروع: " + project.title + "؟")) return;
-    setProjects(projects.filter((p) => p.id !== project.id));
-  };
-
+  const remove = (p) =>
+    run(async () => {
+      if (confirm("حذف المشروع؟")) {
+        await api("portfolio/" + p.id, "DELETE");
+        setProjects(projects.filter((x) => x.id !== p.id));
+      }
+    });
   const share = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -103,6 +109,7 @@ const Portfolio = () => {
       <div className="max-w-7xl mx-auto flex flex-col gap-6">
         <PortfolioHero stats={stats} onShare={share} />
 
+        {notice}
         <UploadProject categories={portfolioCategories} onPublish={publish} />
 
         <PortfolioFilters
@@ -115,7 +122,8 @@ const Portfolio = () => {
 
         <div
           className={
-            "grid gap-5 " + (view === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1")
+            "grid gap-5 " +
+            (view === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1")
           }
         >
           {shown.map((p) => (
@@ -139,9 +147,11 @@ const Portfolio = () => {
         <ExpertTips />
       </div>
 
-      {viewing && <ImageViewer project={viewing} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <ImageViewer project={viewing} onClose={() => setViewing(null)} />
+      )}
     </div>
   );
-};
+}
 
 export default Portfolio;

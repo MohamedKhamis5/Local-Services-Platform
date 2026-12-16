@@ -29,9 +29,13 @@ const OrderSummary = ({ order, orderNumber, currency }) => {
     <>
       <div className="flex items-center gap-1 text-xs text-slate-500">
         <LuHouse />
-        <Link to="/" className="hover:text-[#00658f]">الرئيسية</Link>
+        <Link to="/" className="hover:text-[#00658f]">
+          الرئيسية
+        </Link>
         <LuChevronLeft />
-        <Link to="/browse-orders" className="hover:text-[#00658f]">طلبات الصيانة</Link>
+        <Link to="/browse-orders" className="hover:text-[#00658f]">
+          طلبات الصيانة
+        </Link>
         <LuChevronLeft />
         <span>طلب رقم {orderNumber}</span>
         <LuChevronLeft />
@@ -56,7 +60,9 @@ const OrderSummary = ({ order, orderNumber, currency }) => {
                 )}
                 <span className="text-slate-500">طلب {orderNumber}</span>
               </div>
-              <h1 className="text-xl font-bold text-[#111C2D]">{order.title}</h1>
+              <h1 className="text-xl font-bold text-[#111C2D]">
+                {order.title}
+              </h1>
             </div>
           </div>
 
@@ -79,18 +85,29 @@ const OrderSummary = ({ order, orderNumber, currency }) => {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <InfoBox label="الميزانية المقترحة من العميل">
-            <span className="text-xl text-[#00658f]">
-              {order.budgetMin} - {order.budgetMax}
+            <span className="text-xl text-[#00658f]">{order.budgetMax}</span>
+            <span className="text-xs text-slate-500 font-normal">
+              {currency}
             </span>
-            <span className="text-xs text-slate-500 font-normal">{currency}</span>
           </InfoBox>
-          <InfoBox label="الموعد المطلوب للزيارة" icon={<LuCalendar className="text-orange-500" />}>
+          <InfoBox
+            label="الموعد المطلوب للزيارة"
+            icon={<LuCalendar className="text-orange-500" />}
+          >
             {order.time}
           </InfoBox>
-          <InfoBox label="العروض المقدمة حاليا" icon={<LuUsers className="text-orange-500" />}>
-            {order.offers === 0 ? "لا توجد عروض بعد" : order.offers + " فنيين قدموا عروضا"}
+          <InfoBox
+            label="العروض المقدمة حاليا"
+            icon={<LuUsers className="text-orange-500" />}
+          >
+            {order.offers === 0
+              ? "لا توجد عروض بعد"
+              : order.offers + " فنيين قدموا عروضا"}
           </InfoBox>
-          <InfoBox label="حالة معاينة الموقع" icon={<LuImage className="text-[#00658f]" />}>
+          <InfoBox
+            label="حالة معاينة الموقع"
+            icon={<LuImage className="text-[#00658f]" />}
+          >
             {order.images.length > 0
               ? "مرفق " + order.images.length + " صور للمشكلة"
               : "لا توجد صور مرفقة"}

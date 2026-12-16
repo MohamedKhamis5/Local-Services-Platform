@@ -54,7 +54,7 @@ const OrderCard = ({ order, currency, onQuote }) => {
         <div className="bg-[#F0F3FF] rounded-xl px-4 py-2 text-center shrink-0">
           <div className="text-[11px] text-slate-500">الميزانية المتوقعة</div>
           <div className="text-lg font-bold text-[#8a3b00]">
-            {order.budgetMin} - {order.budgetMax} {currency}
+            {order.budgetMax} {currency}
           </div>
         </div>
       </div>
@@ -69,7 +69,7 @@ const OrderCard = ({ order, currency, onQuote }) => {
       <div className="flex flex-wrap justify-between gap-3 bg-[#F0F3FF] rounded-xl px-4 py-2.5 text-xs text-slate-600 mb-4">
         <span className="flex items-center gap-1">
           <LuMapPin className="text-[#00658f]" />
-          {order.location} (يبعد {order.distance} كم)
+          {order.location}
         </span>
         <span className="flex items-center gap-1">
           <LuCalendar className="text-[#00658f]" />
@@ -112,7 +112,6 @@ const OrderCard = ({ order, currency, onQuote }) => {
             </div>
             <div className="flex items-center gap-1 text-[11px] text-slate-500">
               <FaStar className="text-amber-400" />
-              {order.client.rating} تقييم ({order.client.note})
             </div>
           </div>
         </div>

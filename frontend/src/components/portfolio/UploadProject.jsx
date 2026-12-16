@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { LuCloudUpload, LuImagePlus, LuUpload, LuX } from "react-icons/lu";
 
-const MAX_SIZE = 15 * 1024 * 1024; // 15 ميجا للصورة
+const MAX_SIZE = 5 * 1024 * 1024; // 5 ميجا للصورة
 
 // قسم إضافة مشروع جديد (رفع الصور + البيانات)
 const UploadProject = ({ categories, onPublish }) => {
   const [images, setImages] = useState([]);
+  const [location, locate] = useState(""),
+    [description, describe] = useState("");
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState(categories[0].key);
   const [beforeAfter, setBeforeAfter] = useState(true);
@@ -13,11 +15,13 @@ const UploadProject = ({ categories, onPublish }) => {
   const [error, setError] = useState("");
 
   const addFiles = (fileList) => {
-    const files = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
+    const files = Array.from(fileList).filter((f) =>
+      f.type.startsWith("image/"),
+    );
     const good = files.filter((f) => f.size <= MAX_SIZE);
 
     if (good.length < files.length) {
-      alert("بعض الصور أكبر من 15 ميجا ومش هتترفع");
+      alert("بعض الصور أكبر من 5 ميجا ومش هتترفع");
     }
 
     const newImages = good.map((f) => URL.createObjectURL(f));
@@ -45,7 +49,7 @@ const UploadProject = ({ categories, onPublish }) => {
       return;
     }
 
-    onPublish({ title, category, beforeAfter, images });
+    onPublish({ location, description, title, category, beforeAfter, images });
 
     // نفضي الفورم
     setImages([]);
@@ -54,21 +58,38 @@ const UploadProject = ({ categories, onPublish }) => {
   };
 
   return (
-    <div id="upload" className="bg-white rounded-3xl shadow-sm p-6 scroll-mt-24">
+    <div
+      id="upload"
+      className="bg-white rounded-3xl shadow-sm p-6 scroll-mt-24"
+    >
+      <input
+        className="p-3 border rounded-xl"
+        placeholder="الموقع"
+        value={location}
+        onChange={(e) => locate(e.target.value)}
+      />
+      <input
+        className="p-3 border rounded-xl"
+        placeholder="وصف العمل"
+        value={description}
+        onChange={(e) => describe(e.target.value)}
+      />
       <div className="flex justify-between items-start gap-3 mb-5">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#00658f] flex items-center justify-center text-xl">
             <LuCloudUpload />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-[#111C2D]">إضافة وتوثيق مشروع جديد</h2>
+            <h2 className="text-lg font-bold text-[#111C2D]">
+              إضافة وتوثيق مشروع جديد
+            </h2>
             <p className="text-xs text-slate-500">
               ارفع صور العمل الفعلية وخصص مقارنة «قبل وبعد» لدعم تقييمك العام
             </p>
           </div>
         </div>
         <span className="text-[11px] bg-slate-100 text-slate-500 px-3 py-1 rounded-full shrink-0">
-          JPG, PNG بحد أقصى 15 ميجابايت للقطعة
+          JPG, PNG بحد أقصى 5 ميجابايت للقطعة
         </span>
       </div>
 
@@ -84,7 +105,9 @@ const UploadProject = ({ categories, onPublish }) => {
             onDrop={onDrop}
             className={
               "h-56 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-2 text-center cursor-pointer " +
-              (dragging ? "border-[#00658f] bg-sky-50" : "border-transparent bg-[#F0F3FF]")
+              (dragging
+                ? "border-[#00658f] bg-sky-50"
+                : "border-transparent bg-[#F0F3FF]")
             }
           >
             <div className="w-14 h-14 rounded-full bg-white text-slate-700 flex items-center justify-center text-2xl">
@@ -94,7 +117,8 @@ const UploadProject = ({ categories, onPublish }) => {
               اسحب الصور الميدانية وأفلتها هنا، أو اضغط للاستعراض
             </div>
             <div className="text-[11px] text-slate-500">
-              يُفضل رفع زوج من الصور المتناظرة (قبل البدء وبعد اكتمال الفحص والتنظيف)
+              يُفضل رفع زوج من الصور المتناظرة (قبل البدء وبعد اكتمال الفحص
+              والتنظيف)
             </div>
             <div className="flex gap-2 text-[10px]">
               <span className="bg-white px-2 py-0.5 rounded">JPG</span>
@@ -117,7 +141,11 @@ const UploadProject = ({ categories, onPublish }) => {
             <div className="flex flex-wrap gap-2 mt-3">
               {images.map((url, i) => (
                 <div key={url} className="relative w-24 h-20">
-                  <img src={url} alt="صورة مرفوعة" className="w-full h-full rounded-lg object-cover" />
+                  <img
+                    src={url}
+                    alt="صورة مرفوعة"
+                    className="w-full h-full rounded-lg object-cover"
+                  />
                   {beforeAfter && i < 2 && (
                     <span className="absolute bottom-1 right-1 text-[9px] bg-black/60 text-white px-1.5 rounded">
                       {i === 0 ? "قبل" : "بعد"}
@@ -145,13 +173,15 @@ const UploadProject = ({ categories, onPublish }) => {
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="مثال: إصلاح لوحة كهرباء - حي الملقا"
+              placeholder="مثال: إصلاح لوحة كهرباء - دمياط الجديدة"
               className="w-full bg-white rounded-xl px-4 py-3 text-sm outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">تصنيف العمل</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              تصنيف العمل
+            </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}

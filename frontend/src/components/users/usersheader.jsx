@@ -1,3 +1,4 @@
+import { StatTile } from "../dashboard/Widgets.jsx";
 import {
   LuBan,LuBuilding2,LuClipboardList,
   LuDownload,LuSearch,LuShieldCheck,
@@ -5,7 +6,7 @@ import {
 }
 from "react-icons/lu";
 
-import { num, StatTile }
+import { num }
 from "../dashboard/helpers.jsx";
 
 import { tabList }

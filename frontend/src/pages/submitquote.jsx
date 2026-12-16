@@ -1,3 +1,6 @@
+import { Load } from "./Market";
+import { api } from "../services/api";
+import { asOrder } from "../services/orders";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
@@ -9,14 +12,13 @@ import MessageSection from "../components/submit-quote/MessageSection";
 import SubmitBar from "../components/submit-quote/SubmitBar";
 import TipsCard from "../components/submit-quote/TipsCard";
 import PaymentProtection from "../components/submit-quote/PaymentProtection";
-import ProMiniCard from "../components/submit-quote/ProMiniCard";
 
-import orders, { currency } from "../data/orders";
+import { currency } from "../data/orders";
 
 const FEE = 5; // عمولة المنصة %
 
 const template =
-  "جاهز للحضور غدا الساعة 4:30 عصرا مع كامل المعدات وقطع الغيار الأصلية. العرض يشمل فحص ضغط المياه، تنظيف المحبس، وتبديل الليات القديمة بليات جديدة معزولة، وضمان 30 يوما ضد أي تسريب مائي.";
+  "جاهز لتنفيذ العمل في الموعد المحدد وفق التفاصيل المتفق عليها.";
 
 const emptyForm = {
   labor: 90,
@@ -42,16 +44,26 @@ const getChance = (form, order) => {
   return Math.min(chance, 100);
 };
 
-const SubmitQuote = ({ user }) => {
+function SubmitQuote() {
+  const { id } = useParams();
+  return (
+    <Load paths={["services/" + id]}>
+      {(s) => <Quote order={asOrder(s)} />}
+    </Load>
+  );
+}
+const Quote = ({ order }) => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const order = orders.find((o) => o.id === Number(id));
+
   const draftKey = "quote-draft-" + id;
 
   // لو فيه مسودة محفوظة نبدأ بيها
   const [form, setForm] = useState(() => {
     const saved = localStorage.getItem(draftKey);
-    return saved ? { ...emptyForm, ...JSON.parse(saved), images: [] } : emptyForm;
+    return saved
+      ? { ...emptyForm, ...JSON.parse(saved), images: [] }
+      : { ...emptyForm, time: order.time.split(" • ")[1], slot: "" };
   });
   const [error, setError] = useState("");
 
@@ -70,17 +82,17 @@ const SubmitQuote = ({ user }) => {
     );
   }
 
-  const orderNumber = "MR-" + (84919 + order.id);
+  const orderNumber = "MR-" + order.id.slice(-6);
   const total = (Number(form.labor) || 0) + (Number(form.parts) || 0);
 
   const saveDraft = () => {
     // الصور مش بتتحفظ في المسودة
     const draft = { ...form, images: [] };
     localStorage.setItem(draftKey, JSON.stringify(draft));
-    alert("تم حفظ العرض كمسودة");
+    setError("تم حفظ العرض كمسودة");
   };
 
-  const send = () => {
+  const send = async () => {
     if (!(Number(form.labor) > 0)) {
       setError("لازم تكتب أجور اليد والفحص");
       return;
@@ -95,22 +107,49 @@ const SubmitQuote = ({ user }) => {
     }
 
     setError("");
-    // هنا هيتبعت العرض للباك إند بعدين
-    console.log("quote", { orderId: order.id, total, ...form });
-    localStorage.removeItem(draftKey);
-    alert("تم إرسال عرض السعر للعميل بنجاح");
-    navigate("/browse-orders");
+    try {
+      await api("offers", "POST", {
+        serviceId: id,
+        price: total,
+        message: form.message,
+        date: form.date || order.date,
+        time: form.time,
+        warrantyDays: form.warranty,
+      });
+      localStorage.removeItem(draftKey);
+      setError("تم إرسال عرضك");
+      setTimeout(() => navigate("/browse-orders"), 600);
+    } catch (e) {
+      setError(e.message);
+    }
   };
 
   return (
     <div dir="rtl" className="bg-[#F7F9FC] min-h-screen px-4 py-6">
       <div className="max-w-7xl mx-auto flex flex-col gap-5">
-        <OrderSummary order={order} orderNumber={orderNumber} currency={currency} />
+        <OrderSummary
+          order={order}
+          orderNumber={orderNumber}
+          currency={currency}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5 items-start">
           {/* الفورم */}
           <div className="flex flex-col gap-5">
-            <PriceSection form={form} onChange={change} currency={currency} fee={FEE} />
+            <PriceSection
+              form={form}
+              onChange={change}
+              currency={currency}
+              fee={FEE}
+            />
+            <label>
+              تاريخ الزيارة{" "}
+              <input
+                type="date"
+                value={form.date || order.date.slice(0, 10)}
+                onChange={(e) => change("date", e.target.value)}
+              />
+            </label>
             <ScheduleSection form={form} onChange={change} />
             <WarrantySection value={form.warranty} onChange={change} />
             <MessageSection form={form} onChange={change} template={template} />
@@ -127,7 +166,6 @@ const SubmitQuote = ({ user }) => {
               chance={getChance(form, order)}
             />
             <PaymentProtection />
-            <ProMiniCard name={user?.fname || "أحمد المهندس"} rating={4.9} jobs={142} />
           </aside>
         </div>
       </div>

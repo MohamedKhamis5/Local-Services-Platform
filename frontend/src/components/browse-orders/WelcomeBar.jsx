@@ -2,7 +2,7 @@ import { useState } from "react";
 import { LuMapPin } from "react-icons/lu";
 
 // الكارت اللي فوق: الترحيب + زرار استقبال الطلبات + الإحصائيات
-const WelcomeBar = ({ name, count }) => {
+const WelcomeBar = ({ name, count, city }) => {
   const [online, setOnline] = useState(true);
 
   return (
@@ -15,7 +15,7 @@ const WelcomeBar = ({ name, count }) => {
           </span>
           <span className="flex items-center gap-1 bg-sky-50 text-[#006591] px-3 py-1 rounded-full">
             <LuMapPin />
-            منطقة الرياض الشمالية
+            {city}
           </span>
         </div>
 
@@ -48,7 +48,9 @@ const WelcomeBar = ({ name, count }) => {
           <span
             className={
               "w-11 h-6 rounded-full p-0.5 flex transition-colors " +
-              (online ? "bg-emerald-500 justify-end" : "bg-slate-300 justify-start")
+              (online
+                ? "bg-emerald-500 justify-end"
+                : "bg-slate-300 justify-start")
             }
           >
             <span className="w-5 h-5 rounded-full bg-white shadow"></span>

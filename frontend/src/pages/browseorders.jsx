@@ -1,3 +1,5 @@
+import { Load } from "./Market";
+import { asOrder } from "../services/orders";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LuCircleChevronDown } from "react-icons/lu";
@@ -10,23 +12,7 @@ import WalletCard from "../components/browse-orders/WalletCard";
 import ProStats from "../components/browse-orders/ProStats";
 import SupportCard from "../components/browse-orders/SupportCard";
 
-import orders, { tabs, categories, currency } from "../data/orders";
-
-// بيانات تجريبية للمحفظة والإحصائيات
-const wallet = {
-  balance: 1450,
-  weekEarnings: 3280,
-  activeOffers: 4,
-  offersUsed: 4,
-  offersLimit: 10,
-};
-
-const proStats = {
-  rating: 4.94,
-  jobs: 850,
-  acceptance: 96,
-  level: "مستوى النخبة",
-};
+import { tabs, categories, currency } from "../data/orders";
 
 const firstFilters = {
   search: "",
@@ -45,7 +31,50 @@ const matchTab = (order, tab) => {
   return order.category === tab;
 };
 
-const BrowseOrders = ({ user }) => {
+const BrowseOrders = ({ user }) => (
+  <Load
+    paths={[
+      "services/get?status=open,quoted",
+      "bookings/mine",
+      "offers/mine",
+      "reviews/provider/" + user._id,
+    ]}
+  >
+    {({ services }, bookings, offers, reviews) => (
+      <Board
+        reviews={reviews}
+        user={user}
+        orders={services.map((s) => asOrder(s, user.city))}
+        bookings={bookings}
+        offers={offers}
+      />
+    )}
+  </Load>
+);
+function Board({ reviews, user, orders, bookings, offers }) {
+  const [now]=useState(Date.now);
+ const done = bookings.filter((b) => b.status === "completed");
+  const sum = (items) => items.reduce((a, b) => a + b.price, 0);
+  const wallet = {
+    balance: sum(done),
+    weekEarnings: sum(
+      done.filter((b) => now - new Date(b.updatedAt) < 604800000),
+    ),
+    activeOffers: offers.filter((o) => o.status === "pending").length,
+    offersUsed: offers.length,
+    offersLimit: Math.max(10, offers.length),
+  };
+  const proStats = {
+    rating: reviews.average.toFixed(1),
+    jobs: done.length,
+    acceptance: offers.length
+      ? Math.round((100 * bookings.length) / offers.length)
+      : 0,
+    level:
+      "الحجوزات النشطة " +
+      bookings.filter((b) => b.status === "confirmed").length,
+  };
+
   const [tab, setTab] = useState("all");
   const [filters, setFilters] = useState(firstFilters);
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -62,6 +91,7 @@ const BrowseOrders = ({ user }) => {
   };
 
   const refresh = () => {
+    window.location.reload();
     setTab("all");
     setFilters(firstFilters);
     setVisible(PAGE_SIZE);
@@ -81,10 +111,17 @@ const BrowseOrders = ({ user }) => {
   const word = filters.search.trim().toLowerCase();
   const filtered = orders.filter((o) => {
     if (!matchTab(o, tab)) return false;
-    if (filters.category !== "all" && o.category !== filters.category) return false;
+    if (filters.category !== "all" && o.category !== filters.category)
+      return false;
     if (o.distance > filters.distance) return false;
 
-    const text = (o.title + " " + o.description + " " + o.location).toLowerCase();
+    const text = (
+      o.title +
+      " " +
+      o.description +
+      " " +
+      o.location
+    ).toLowerCase();
     return text.includes(word);
   });
 
@@ -101,9 +138,18 @@ const BrowseOrders = ({ user }) => {
   return (
     <div dir="rtl" className="bg-[#F7F9FC] min-h-screen px-4 py-6">
       <div className="max-w-7xl mx-auto flex flex-col gap-5">
-        <WelcomeBar name={user?.fname || "أحمد منصور"} count={orders.length} />
+        <WelcomeBar
+          city={user.city}
+          name={user?.fname || "أحمد منصور"}
+          count={orders.length}
+        />
 
-        <OrdersTabs tabs={tabs} active={tab} counts={counts} onChange={changeTab} />
+        <OrdersTabs
+          tabs={tabs}
+          active={tab}
+          counts={counts}
+          onChange={changeTab}
+        />
 
         <OrdersFilters
           filters={filters}
@@ -145,6 +191,15 @@ const BrowseOrders = ({ user }) => {
 
           {/* الجنب */}
           <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
+            {bookings.map((b) => (
+              <a
+                className="block p-3 bg-white rounded-xl text-sky-700"
+                key={b._id}
+                href={"/booking/" + b._id}
+              >
+                {b.serviceId?.title} • {b.price} ج.م
+              </a>
+            ))}
             <WalletCard wallet={wallet} currency={currency} />
             <ProStats stats={proStats} />
             <SupportCard />
@@ -153,6 +208,6 @@ const BrowseOrders = ({ user }) => {
       </div>
     </div>
   );
-};
+}
 
 export default BrowseOrders;

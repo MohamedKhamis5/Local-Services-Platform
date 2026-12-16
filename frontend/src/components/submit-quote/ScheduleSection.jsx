@@ -1,11 +1,17 @@
-import { LuClock, LuCircleCheck, LuZap, LuCalendar, LuTimer } from "react-icons/lu";
+import {
+  LuClock,
+  LuCircleCheck,
+  LuZap,
+  LuCalendar,
+  LuTimer,
+} from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 
 // اختيارات الموعد السريعة
 const slots = [
-  { key: "same", label: "في نفس موعد العميل (غدا 04:00 م)", time: "16:00", icon: <LuClock /> },
-  { key: "later", label: "بعد الموعد بنصف ساعة (غدا 04:30 م)", time: "16:30", icon: <LuCircleCheck /> },
-  { key: "early", label: "أبكر بساعة (غدا 03:00 م)", time: "15:00", icon: <LuZap /> },
+  { key: "same", label: "16:00", time: "16:00", icon: <LuClock /> },
+  { key: "later", label: "16:30", time: "16:30", icon: <LuCircleCheck /> },
+  { key: "early", label: "03:00", time: "15:00", icon: <LuZap /> },
 ];
 
 // القسم 2: موعد الحضور
@@ -32,7 +38,9 @@ const ScheduleSection = ({ form, onChange }) => {
             onClick={() => pickSlot(s)}
             className={
               "flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer " +
-              (form.slot === s.key ? "bg-[#00658f] text-white" : "bg-[#F0F3FF] text-slate-700")
+              (form.slot === s.key
+                ? "bg-[#00658f] text-white"
+                : "bg-[#F0F3FF] text-slate-700")
             }
           >
             {s.icon}

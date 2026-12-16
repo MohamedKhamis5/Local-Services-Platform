@@ -117,7 +117,7 @@ The app is a classic three-tier MERN-style architecture:
 
 - **Client** — a React SPA (Vite dev server on `localhost:5173`) that talks to the API with `fetch` and `credentials: 'include'` so the auth cookie travels with every request.
 - **API** — an Express 5 REST API (`localhost:3000`) with cookie-based auth middleware, CORS restricted to the frontend origin, and Multer handling service-photo uploads (max 5 MB) into `backend/uploads/`.
-- **Database** — MongoDB via Mongoose with two collections: `mahartyuser` and `Mahartyservices`.
+- **Database** — MongoDB via Mongoose with users, services, offers, bookings, portfolios, fixed services, reviews and disputes.
 
 ## Authentication Flow
 
@@ -216,8 +216,8 @@ Local-Services-Platform/
 
 ### Prerequisites
 
-- Node.js 18+
-- A MongoDB instance (local or MongoDB Atlas)
+- Node.js 24 LTS
+- MongoDB Atlas or a local replica set. Booking changes and seeding use transactions.
 
 ### 1. Backend
 
@@ -226,17 +226,21 @@ cd backend
 npm install
 ```
 
-Create `backend/.env` (never commit real secrets):
+Copy `backend/.env.example` to `backend/.env`. Set a unique JWT secret and your own database credentials. Keep this file private.
 
 ```env
 MONGO_URI=mongodb+srv://<username>:<password>@<cluster>/maharty
 PORT=3000
 JWT_SECRET=<a-long-random-secret>
+DEMO_PASSWORD=<demo-only-password>
 ```
 
 ```bash
+npm run seed     # optional, only on a private demo database
 npm start        # API on http://localhost:3000
 ```
+
+Seed accounts use admin, provider1, provider2, customer1 and customer2 at `@maharty.test` with the configured demo password. Seeding skips existing demo accounts. Payments and provider verification are simulated.
 
 ### 2. Frontend
 

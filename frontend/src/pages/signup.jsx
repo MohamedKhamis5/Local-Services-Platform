@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 const Signup = () => {
+  const [error, setError] = useState("");
   const [role, setRole] = useState("customer");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -10,6 +11,8 @@ const Signup = () => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const entries = Object.fromEntries(formData.entries());
+    if (entries.password !== entries.confirmPassword)
+      return setError("كلمتا المرور غير متطابقتين");
     const Payload = {
       fname: entries.fname,
       lname: entries.lname,
@@ -21,23 +24,26 @@ const Signup = () => {
       role: entries.role,
     };
     fetch("http://localhost:3000/api/user/register", {
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
       method: "POST",
       body: JSON.stringify(Payload),
-    }).then(async (response) => {
-      try {
-        const data = await response.json();
-        if (response.ok) {
-          navigate("/login");
-        } else {
-          console.log(response);
+    })
+      .then(async (response) => {
+        try {
+          const data = await response.json();
+          if (response.ok) {
+            navigate("/login");
+          } else {
+            setError(data.message);
+          }
+        } catch {
+          setError("تعذر إنشاء الحساب");
         }
-      } catch (err) {
-        console.log(err);
-      }
-    });
+      })
+      .catch(() => setError("تعذر الاتصال بالخادم"));
   };
 
   return (
@@ -196,16 +202,16 @@ const Signup = () => {
               {/* Worker Option */}
               <button
                 type="button"
-                onClick={() => setRole("worker")}
+                onClick={() => setRole("provider")}
                 className={`relative flex items-start gap-3 p-4 rounded-2xl border text-right transition-all cursor-pointer ${
-                  role === "worker"
+                  role === "provider"
                     ? "border-[#006699] bg-[#f0f7fa] ring-1 ring-[#006699]/20"
                     : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
                 }`}
               >
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                    role === "worker"
+                    role === "provider"
                       ? "bg-[#006699] text-white"
                       : "bg-slate-200/80 text-slate-600"
                   }`}
@@ -247,12 +253,12 @@ const Signup = () => {
 
                 <span
                   className={`absolute top-3.5 left-3.5 w-4 h-4 rounded-full flex items-center justify-center ${
-                    role === "worker"
+                    role === "provider"
                       ? "bg-[#006699] text-white"
                       : "border border-slate-400 bg-white"
                   }`}
                 >
-                  {role === "worker" && (
+                  {role === "provider" && (
                     <svg
                       className="w-2.5 h-2.5"
                       fill="none"
@@ -386,7 +392,7 @@ const Signup = () => {
                   رقم الجوال <span className="text-red-500">*</span>
                 </label>
                 <span className="text-[11px] font-medium text-[#006699]">
-                  يدعم التحقق عبر نفاذ
+                  حسابك محمي والدفع آمن
                 </span>
               </div>
               <div className="relative flex items-center">
@@ -689,6 +695,11 @@ const Signup = () => {
             </div>
           </div>
 
+          {error && (
+            <p role="alert" className="text-red-600">
+              {error}
+            </p>
+          )}
           <input type="hidden" name="role" value={role} />
 
           <button
