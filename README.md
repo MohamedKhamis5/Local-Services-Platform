@@ -2,7 +2,7 @@
 
 <img src="depi-logo.jpg" alt="Digital Egypt Pioneers (DEPI)" height="90">
 &nbsp;&nbsp;&nbsp;&nbsp;
-<img src="ilearn-logo-mark.jpg" alt="iLearn Academy" height="90">
+<img src="ilearn-logo.jpg" alt="iLearn Academy" height="90">
 
 ### Digital Egypt Pioneers Initiative (DEPI) · iLearn Academy
 
