@@ -1,8 +1,11 @@
-import { Link } from "react-router-dom";
 import { FaHistory } from "react-icons/fa";
 import { CiCirclePlus } from "react-icons/ci";
+import { Link } from "react-router-dom";
 
-const Bannar = ({ user, log }) => {
+const Bannar = ({ user, log, stats }) => {
+  const activeCount = stats?.activeCount ?? 0;
+  const offersCount = stats?.pendingOffersCount ?? 0;
+
   return (
     <div
       dir="rtl"
@@ -24,32 +27,38 @@ const Bannar = ({ user, log }) => {
 
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
           مرحباً بك،{" "}
-          {log && user
-            ? `${user.fname} ${user?.lname ?? ""}`.trim()
-            : "يا فندم"}{" "}
+          {log && user ? `${user.fname} ${user?.lname ?? ""}`.trim() : "يا فندم"}{" "}
           👋
         </h1>
 
         <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-          اطلب خدمة، قارن عروض المهنيين وتابع حجوزاتك من هنا.
+          لديك{" "}
+          <span className="font-bold text-white underline decoration-orange-400 decoration-2 underline-offset-4">
+            {activeCount} طلبات نشطة
+          </span>{" "}
+          و{" "}
+          <span className="font-bold text-white">
+            {offersCount} عروض أسعار جديدة
+          </span>{" "}
+          تنتظر مراجعتك اليوم. فنيونا المعتمدون جاهزون لخدمتك فوراً.
         </p>
       </div>
 
       <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
         <Link
           to="/create-request"
-          className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e55f00] text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-950/20 transition cursor-pointer"
+          className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e55f00] text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-950/20 transition"
         >
           <CiCirclePlus className="text-2xl stroke-[1.2]" />
           <span>طلب خدمة صيانة جديدة</span>
         </Link>
 
         <Link
-          to="/profile"
-          className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/15 text-white font-semibold text-sm sm:text-base transition cursor-pointer"
+          to="/orders"
+          className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/15 text-white font-semibold text-sm sm:text-base transition"
         >
           <FaHistory className="text-base" />
-          <span>حجوزاتي</span>
+          <span>سجل المعاملات</span>
         </Link>
       </div>
     </div>

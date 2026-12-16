@@ -155,23 +155,36 @@ app.get("/api/getusers", auth, admin, async (q, r) => {
     })),
   });
 });
-app.post("/api/services/post", auth, customer, upload, async (q, r) => {
-  if (
-    !Number.isFinite(Date.parse(q.body.date + "T" + q.body.time)) ||
-    Date.parse(q.body.date + "T" + q.body.time) <= Date.now()
-  )
-    fail(400, "اختر موعدًا قادمًا");
-  if (!(Number(q.body.budget) > 0)) fail(400, "أدخل ميزانية صحيحة");
-  const service = await serviceModel.create({
-    ...pick(
-      q.body,
-      "title category description budget date time location isPublished",
-    ),
-    image: image(q),
-    requesterId: q.user.id,
-  });
-  r.json({ service });
-});
+app.post(
+  "/api/services/post",
+  auth,
+  customer,
+  uploader.fields([
+    { name: "image", maxCount: 1 },
+    { name: "images", maxCount: 8 },
+  ]),
+  async (q, r) => {
+    const images = [...(q.files?.image || []), ...(q.files?.images || [])].map(
+      (f) => "/uploads/" + f.filename,
+    );
+    if (
+      !Number.isFinite(Date.parse(q.body.date + "T" + q.body.time)) ||
+      Date.parse(q.body.date + "T" + q.body.time) <= Date.now()
+    )
+      fail(400, "اختر موعدًا قادمًا");
+    if (!(Number(q.body.budget) > 0)) fail(400, "أدخل ميزانية صحيحة");
+    const service = await serviceModel.create({
+      ...pick(
+        q.body,
+        "title category description budget date time location isPublished",
+      ),
+      image: images[0] || null,
+      images,
+      requesterId: q.user.id,
+    });
+    r.json({ service });
+  },
+);
 app.get("/api/services/get", auth, provider, async (q, r) =>
   r.json({
     services: await withCounts(
@@ -318,8 +331,16 @@ for (const action of ["accept", "reject"]) {
           { status: "booked" },
           { session },
         );
+        const date = q.body?.visitDate || o.date || s.date;
+        const time = q.body?.visitTime || o.time || s.time;
+        if (q.body?.visitDate && !(Date.parse(date + "T" + time) > Date.now()))
+          fail(400, "اختر موعداً قادماً");
         return new Booking({
-          ...pick(o, "price date time serviceId providerId"),
+          ...pick(o, "price serviceId providerId"),
+          date,
+          time,
+          location: q.body?.location || s.location,
+          notes: q.body?.notes,
           customerId: q.user.id,
           offerId: o.id,
         }).save({ session });
@@ -445,6 +466,128 @@ app.patch("/api/user/profile", auth, async (q, r) => {
       { $set: pick(q.body, fields) },
       { runValidators: true, returnDocument: "after" },
     ),
+  );
+});
+// Customer views share the same services, offers and bookings as the provider dashboard.
+async function customerOrders(customerId, id) {
+  const jobs = await serviceModel
+    .find({ requesterId: customerId, ...(id ? { _id: id } : {}) })
+    .sort("-createdAt")
+    .lean();
+  const ids = jobs.map((s) => s._id);
+  const [offers, reviews, bookings] = await Promise.all([
+    Offer.find({ serviceId: { $in: ids }, status: { $ne: "rejected" } })
+      .populate("providerId", "fname lname profession")
+      .lean(),
+    Review.find({ customerId }).lean(),
+    Booking.find({
+      customerId,
+      status: { $ne: "cancelled" },
+      serviceId: { $in: ids },
+    }).lean(),
+  ]);
+  return jobs.map((s) => {
+    const booking = bookings.find((b) => String(b.serviceId) === String(s._id));
+    const review = reviews.find(
+      (v) => String(v.bookingId) === String(booking?._id),
+    );
+    const list = offers
+      .filter(
+        (o) =>
+          String(o.serviceId) === String(s._id) &&
+          (o.status === "pending" ||
+            String(o._id) === String(booking?.offerId)),
+      )
+      .map((o) => ({
+        ...o,
+        serviceTitle: s.title,
+        craftsmanName:
+          [o.providerId?.fname, o.providerId?.lname].join(" ").trim() || "مهني",
+        craftsmanSpecialty: o.providerId?.profession,
+      }));
+    const accepted = list.find((o) => o.status === "accepted");
+    const prices = list.map((o) => o.price);
+    return {
+      ...s,
+      bookingId: booking?._id,
+      rating: review?.rating,
+      reviewComment: review?.comment,
+      images: s.images?.length ? s.images : s.image ? [s.image] : [],
+      status: { quoted: "open", booked: "scheduled" }[s.status] || s.status,
+      offers: list,
+      offersCount: list.length,
+      acceptedOfferId: accepted?._id,
+      technicianName: accepted?.craftsmanName,
+      finalPrice: accepted?.price,
+      minOfferPrice: prices.length ? Math.min(...prices) : 0,
+      maxOfferPrice: prices.length ? Math.max(...prices) : 0,
+      avgOfferPrice: prices.length
+        ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length)
+        : 0,
+    };
+  });
+}
+app.get("/api/dashboard/customer", auth, customer, async (q, r) => {
+  const orders = await customerOrders(q.user.id);
+  const activeRequests = orders.filter((o) =>
+    ["open", "scheduled"].includes(o.status),
+  );
+  const pendingOffers = activeRequests.flatMap((o) =>
+    o.offers.filter((f) => f.status === "pending"),
+  );
+  r.json({
+    activeRequests,
+    pendingOffers,
+    stats: {
+      activeCount: activeRequests.length,
+      completedCount: orders.filter((o) => o.status === "completed").length,
+      lowestOfferPrice: pendingOffers.length
+        ? Math.min(...pendingOffers.map((o) => o.price))
+        : 0,
+      totalSpent: orders
+        .filter((o) => o.status === "completed")
+        .reduce((sum, o) => sum + (o.finalPrice || 0), 0),
+      pendingOffersCount: pendingOffers.length,
+      inProgressCount: orders.filter((o) => o.status === "scheduled").length,
+    },
+  });
+});
+app.get("/api/orders/my", auth, customer, async (q, r) =>
+  r.json({ orders: await customerOrders(q.user.id) }),
+);
+app.get("/api/orders/:id", auth, customer, async (q, r) => {
+  const order = required((await customerOrders(q.user.id, q.params.id))[0]);
+  r.json({ order, offers: order.offers });
+});
+app.patch("/api/orders/:id/cancel", auth, customer, async (q, r) => {
+  const order = await serviceModel.findOneAndUpdate(
+    {
+      _id: q.params.id,
+      requesterId: q.user.id,
+      status: { $in: ["open", "quoted"] },
+    },
+    { status: "cancelled" },
+    { new: true },
+  );
+  if (!order) fail(409, "راجع حالة الحجز من صفحة الحجوزات والدفع");
+  r.json({ order });
+});
+app.patch("/api/orders/:id/rate", auth, customer, async (q, r) => {
+  const b = required(
+    await Booking.findOne({
+      serviceId: q.params.id,
+      customerId: q.user.id,
+      status: "completed",
+    }),
+  );
+  r.json(
+    await Review.create({
+      bookingId: b.id,
+      providerId: b.providerId,
+      customerId: q.user.id,
+      rating: q.body.rating,
+      comment: q.body.reviewComment,
+    }),
   );
 });
 app.post("/api/reviews", auth, customer, async (q, r) => {

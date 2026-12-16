@@ -1,3 +1,15 @@
+import {
+  ServicesExplorePage,
+  AboutPage,
+  JoinCraftsmanPage,
+  FaqTermsPage,
+  NotFoundPage,
+} from "./pages/PublicPages";
+import MyOrdersMain from "./components/tuffaha_components/my-orders/MyOrdersMain";
+import OrderDetailsMain from "./components/tuffaha_components/order-details/OrderDetailsMain";
+import CompareOffersMain from "./components/tuffaha_components/compare-offers/CompareOffersMain";
+import CheckoutMain from "./components/tuffaha_components/checkout/CheckoutMain";
+import CreateRequestMain from "./components/tuffaha_components/create-request/CreateRequestMain";
 import { Directory, Professional, Inbox } from "./pages/Directory";
 import "./theme.css";
 import { base } from "./services/api";
@@ -93,7 +105,41 @@ const App = () => {
           path="/admin/orders"
           element={guard("admin", <AdminDashboard routes={adminRoutes} />)}
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="/orders"
+          element={guard("customer", <MyOrdersMain log={log} user={user} />)}
+        />
+        <Route
+          path="/orders/:id"
+          element={guard(
+            "customer",
+            <OrderDetailsMain log={log} user={user} />,
+          )}
+        />
+        <Route
+          path="/orders/:id/compare"
+          element={guard(
+            "customer",
+            <CompareOffersMain log={log} user={user} />,
+          )}
+        />
+        <Route
+          path="/checkout/:orderId/:offerId"
+          element={guard("customer", <CheckoutMain log={log} user={user} />)}
+        />
+        <Route
+          path="/requests/new"
+          element={guard(
+            "customer",
+            <CreateRequestMain log={log} user={user} />,
+          )}
+        />
+        <Route path="/services/:category" element={<ServicesExplorePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/join" element={<JoinCraftsmanPage />} />
+        <Route path="/faq" element={<FaqTermsPage />} />
+        <Route path="/terms" element={<FaqTermsPage mode="terms" />} />
+        <Route path="*" element={<NotFoundPage />} />
         <Route
           path="/profile"
           element={guard(

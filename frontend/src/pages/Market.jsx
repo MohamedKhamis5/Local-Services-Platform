@@ -336,7 +336,8 @@ export function Booking({ user }) {
               <p>
                 {name(b.providerId)} • {schedule(b)}
               </p>
-              <p>{b.serviceId?.location}</p>
+              <p>{b.location || b.serviceId?.location}</p>
+              {b.notes && <p>{b.notes}</p>}
               <p>
                 للتواصل مع {owner ? "المهني" : "العميل"}{" "}
                 <a

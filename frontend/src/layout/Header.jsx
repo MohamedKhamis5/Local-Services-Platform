@@ -36,7 +36,8 @@ function Header({ log, user }) {
         ? [
             ["/services", "الخدمات"],
             ["/dashboard", "لوحة التحكم"],
-            ["/my-requests", "طلباتي"],
+            ["/orders", "طلباتي"],
+            ["/my-requests", "الحجوزات والدفع"],
             ["/create-request", "طلب خدمة جديدة"],
             ["/profile", "حسابي"],
           ]

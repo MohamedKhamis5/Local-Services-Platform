@@ -85,6 +85,7 @@ const servicesSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    images: [String],
     image: String,
     budget: {
       type: String,
@@ -150,6 +151,8 @@ model("Offer", {
   status: state("pending", "accepted", "rejected"),
 });
 model("Booking", {
+  location: String,
+  notes: String,
   ...terms,
   customerId: person,
   offerId: ref("Offer"),
