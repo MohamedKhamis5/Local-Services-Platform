@@ -211,7 +211,7 @@ const CheckoutFormColumn = ({
           </div>
 
           <div className="md:col-span-5">
-            <div className="h-28 rounded-2xl bg-gradient-to-l from-sky-100/80 via-slate-100 to-emerald-50/80 border border-slate-200/80 flex flex-col items-center justify-center p-3 text-center">
+            <div className="h-28 rounded-2xl bg-linear-to-l from-sky-100/80 via-slate-100 to-emerald-50/80 border border-slate-200/80 flex flex-col items-center justify-center p-3 text-center">
               <div className="w-8 h-8 rounded-full bg-[#ff6b00] text-white flex items-center justify-center shadow-sm mb-1">
                 <LuNavigation className="text-sm" />
               </div>

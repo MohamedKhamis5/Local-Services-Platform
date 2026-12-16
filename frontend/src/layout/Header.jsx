@@ -5,6 +5,7 @@ import {
   IoSearchOutline,
   IoMenu,
   IoClose,
+  IoLogOutOutline,
 } from "react-icons/io5";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { CgProfile } from "react-icons/cg";
@@ -25,12 +26,13 @@ const userLinks = [
   { to: "/about", label: "عن مهارتي" },
 ];
 
-function Header({ log, user }) {
+function Header({ log, user, onLogout }) {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [notifOpen, setNotifOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const links = log ? userLinks : guestLinks;
   const fullname = [user?.fname, user?.lname].filter(Boolean).join(" ");
@@ -51,6 +53,28 @@ function Header({ log, user }) {
     const q = searchTerm.trim();
     setSearchOpen(false);
     navigate(q ? `/services?q=${encodeURIComponent(q)}` : "/services");
+  };
+
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await fetch("http://localhost:3000/api/user/logout", {
+        credentials: "include",
+      });
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setOpen(false);
+      setNotifOpen(false);
+      setLoggingOut(false);
+      if (onLogout) {
+        await onLogout();
+        navigate("/login");
+      } else {
+        window.location.href = "/login";
+      }
+    }
   };
 
   return (
@@ -140,23 +164,36 @@ function Header({ log, user }) {
           </Link>
 
           {log ? (
-            <Link
-              to="/dashboard"
-              className="flex items-center gap-2 ms-2 sm:ms-4 text-sm font-semibold text-slate-700 hover:text-[#006B96] transition-colors"
-            >
-              {user?.avatar ? (
-                <img
-                  src={user.avatar}
-                  alt={fullname}
-                  className="w-8 h-8 rounded-full object-cover border border-slate-200"
-                />
-              ) : (
-                <CgProfile size={24} className="text-slate-500" />
-              )}
-              <span className="hidden sm:inline max-w-32 lg:max-w-none truncate">
-                {fullname}
-              </span>
-            </Link>
+            <div className="flex items-center gap-2 sm:gap-3 ms-2 sm:ms-4">
+              <Link
+                to="/dashboard"
+                className="flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#006B96] transition-colors"
+              >
+                {user?.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt={fullname}
+                    className="w-8 h-8 rounded-full object-cover border border-slate-200"
+                  />
+                ) : (
+                  <CgProfile size={24} className="text-slate-500" />
+                )}
+                <span className="hidden sm:inline max-w-32 lg:max-w-none truncate">
+                  {fullname}
+                </span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                title="تسجيل الخروج"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
+              >
+                <IoLogOutOutline size={18} />
+                <span className="hidden md:inline">خروج</span>
+              </button>
+            </div>
           ) : (
             <Link
               to="/login"
@@ -220,6 +257,17 @@ function Header({ log, user }) {
           >
             {ctaLabel}
           </Link>
+          {log && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="mt-1 w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+            >
+              <IoLogOutOutline size={18} />
+              <span>تسجيل الخروج</span>
+            </button>
+          )}
         </nav>
       )}
     </header>
