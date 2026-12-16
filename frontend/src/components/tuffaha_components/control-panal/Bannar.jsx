@@ -1,33 +1,6 @@
+import { Link } from "react-router-dom";
 import { FaHistory } from "react-icons/fa";
 import { CiCirclePlus } from "react-icons/ci";
-// بصمه
-// user => (city, email, fname, lname, phone)
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-// لسه الداتا مش مبروطه لحين الاكتمال كان معكم حسن تفاحه
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
 
 const Bannar = ({ user, log }) => {
   return (
@@ -58,62 +31,29 @@ const Bannar = ({ user, log }) => {
         </h1>
 
         <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-          لديك{" "}
-          <span className="font-bold text-white underline decoration-orange-400 decoration-2 underline-offset-4">
-            3 طلبات نشطة
-          </span>{" "}
-          و <span className="font-bold text-white">5 عروض أسعار جديدة</span>{" "}
-          تنتظر مراجعتك اليوم. فنيونا المعتمدون جاهزون لخدمتك فوراً.
+          اطلب خدمة، قارن عروض المهنيين وتابع حجوزاتك من هنا.
         </p>
       </div>
 
       <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
-        <button
-          type="button"
+        <Link
+          to="/create-request"
           className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e55f00] text-white font-bold text-sm sm:text-base shadow-lg shadow-orange-950/20 transition cursor-pointer"
         >
           <CiCirclePlus className="text-2xl stroke-[1.2]" />
           <span>طلب خدمة صيانة جديدة</span>
-        </button>
+        </Link>
 
-        <button
-          type="button"
+        <Link
+          to="/profile"
           className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/15 text-white font-semibold text-sm sm:text-base transition cursor-pointer"
         >
           <FaHistory className="text-base" />
-          <span>سجل المعاملات</span>
-        </button>
+          <span>حجوزاتي</span>
+        </Link>
       </div>
     </div>
   );
 };
 
-
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-// لسه الداتا مش مبروطه لحين الاكتمال كان معكم حسن تفاحه
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-// لسه الداتا مش مبروطه لحين الاكتمال كان معكم حسن تفاحه
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-// كل حاجه يدوي ي علوق محدش يراجع ورايا علشان مركبوش
-
-
-
-
-// بصمه
 export default Bannar;

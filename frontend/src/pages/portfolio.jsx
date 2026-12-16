@@ -1,4 +1,4 @@
-import {useAction} from "../services/useAction";
+import { useAction } from "../services/useAction";
 import { Load } from "./Market";
 import { api, base } from "../services/api";
 import { useState } from "react";
@@ -40,11 +40,13 @@ function Gallery({ projectsData }) {
   };
 
   // الإحصائيات
-  const withBeforeAfter = projects.filter((p) => p.images.length >= 2).length;
+  const withBeforeAfter = projects.filter(
+    (p) => p.beforeAfter && p.images.length >= 2,
+  ).length;
   const stats = {
     projects: projects.length,
     images: projects.reduce((sum, p) => sum + p.images.length, 0),
-    views: 0,
+    views: new Set(projects.map((x) => x.category)).size,
     beforeAfter: projects.length
       ? Math.round((withBeforeAfter / projects.length) * 100)
       : 0,
@@ -97,7 +99,9 @@ function Gallery({ projectsData }) {
     });
   const share = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(
+        location.origin + "/providers/" + (await api("me")).user._id,
+      );
       alert("تم نسخ رابط المعرض");
     } catch {
       alert("مقدرتش أنسخ الرابط");

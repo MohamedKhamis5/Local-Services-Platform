@@ -1,4 +1,4 @@
-export const base = "http://localhost:3000";
+export const base = import.meta.env.VITE_API_URL || "http://localhost:3000";
 export async function api(path, method = "GET", data) {
   const form = data instanceof FormData;
   const res = await fetch(base + "/api/" + path, {

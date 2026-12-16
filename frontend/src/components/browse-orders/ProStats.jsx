@@ -8,7 +8,7 @@ const ProStats = ({ stats }) => {
       <div className="flex justify-between items-center mb-4">
         <div className="flex items-center gap-2 font-bold text-slate-800">
           <LuAward className="text-[#00658f] text-lg" />
-          مؤشر كفاءة الحرفي المعتمد
+          أداء الحساب
         </div>
         <span className="text-[11px] bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">
           {stats.level}
@@ -30,7 +30,9 @@ const ProStats = ({ stats }) => {
         </div>
 
         <div className="bg-[#F0F3FF] rounded-xl p-3 text-center">
-          <div className="text-xl font-bold text-emerald-600">{stats.acceptance}%</div>
+          <div className="text-xl font-bold text-emerald-600">
+            {stats.acceptance}%
+          </div>
           <div className="text-[11px] text-slate-500">نسبة القبول</div>
         </div>
       </div>

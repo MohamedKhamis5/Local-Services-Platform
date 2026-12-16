@@ -61,15 +61,24 @@ app.post("/api/user/register", async (req, res) => {
   if (
     !["provider", "customer"].includes(role ?? "customer") ||
     typeof password !== "string" ||
-    !password
+    password.length < 8
   )
     fail(400, "تحقق من البيانات");
+  if (typeof email !== "string" || !email.includes("@"))
+    fail(400, "أدخل بريدًا صحيحًا");
+  if (
+    await userModel
+      .exists({ email: email.trim() })
+      .collation({ locale: "en", strength: 2 })
+  )
+    fail(409, "البريد مستخدم بالفعل");
   const user = await userModel.create({
     fname,
     lname,
     phone,
     city,
-    email,
+    address: req.body.address,
+    email: typeof email === "string" ? email.trim() : undefined,
     bdate,
     password: await bcrypt.hash(password, 10),
     role,
@@ -80,13 +89,17 @@ app.post("/api/user/login", async (q, r) => {
   const { email, password } = q.body;
   const user =
     typeof email === "string" &&
-    (await userModel.findOne({ email }).select("+password"));
+    (await userModel
+      .findOne({ email: email.trim() })
+      .collation({ locale: "en", strength: 2 })
+      .select("+password"));
   if (
     !user ||
     typeof password !== "string" ||
     !(await bcrypt.compare(password, user.password))
   )
     fail(401, "تأكد من البريد وكلمة المرور");
+  if (user.accountState === "suspended") fail(403, "الحساب موقوف");
   r.cookie(
     "token",
     jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: "1d" }),
@@ -101,7 +114,10 @@ async function auth(q, r, next) {
     fail(401, "سجل الدخول");
   }
   q.user = await userModel.findById(id);
+  if (q.user?.accountState === "suspended") fail(403, "الحساب موقوف");
   if (!q.user) fail(401, "سجل الدخول");
+  if (["worker", "freeelancer", "freelancer"].includes(q.user.role))
+    q.user.role = "provider";
   next();
 }
 const role = (name) => (q, r, next) => {
@@ -123,10 +139,28 @@ app.get(
 app.get("/api/user/logout", (q, r) =>
   r.clearCookie("token").json({ message: "تم الخروج" }),
 );
-app.get("/api/getusers", auth, admin, async (q, r) =>
-  r.json({ users: await userModel.find() }),
-);
+app.get("/api/getusers", auth, admin, async (q, r) => {
+  const users = await userModel.find();
+  const jobs = await Booking.find({
+    status: "completed",
+    paymentStatus: "paid",
+  });
+  r.json({
+    users: users.map((u) => ({
+      ...u.toJSON(),
+      role: providerRoles.includes(u.role) ? "provider" : u.role,
+      balance: jobs
+        .filter((b) => b.providerId.equals(u._id))
+        .reduce((sum, b) => sum + b.price, 0),
+    })),
+  });
+});
 app.post("/api/services/post", auth, customer, upload, async (q, r) => {
+  if (
+    !Number.isFinite(Date.parse(q.body.date + "T" + q.body.time)) ||
+    Date.parse(q.body.date + "T" + q.body.time) <= Date.now()
+  )
+    fail(400, "اختر موعدًا قادمًا");
   if (!(Number(q.body.budget) > 0)) fail(400, "أدخل ميزانية صحيحة");
   const service = await serviceModel.create({
     ...pick(
@@ -138,7 +172,7 @@ app.post("/api/services/post", auth, customer, upload, async (q, r) => {
   });
   r.json({ service });
 });
-app.get("/api/services/get", async (q, r) =>
+app.get("/api/services/get", auth, provider, async (q, r) =>
   r.json({
     services: await withCounts(
       serviceModel
@@ -178,7 +212,7 @@ const available = ["open", "quoted"];
 app.get("/api/services/:id", auth, async (q, r) => {
   const s = required(await serviceModel.findById(q.params.id));
   if (
-    s.isPublished === false &&
+    (q.user.role !== "provider" || s.isPublished === false) &&
     s.requesterId !== q.user.id &&
     q.user.role !== "admin"
   )
@@ -186,10 +220,18 @@ app.get("/api/services/:id", auth, async (q, r) => {
   r.json(s);
 });
 app.use("/api/offers", auth);
-app.post("/api/offers", provider, async (q, r) =>
+app.post("/api/offers", provider, uploader.array("image", 8), async (q, r) =>
   r.status(201).json(
     await transaction(async (session) => {
       const { serviceId } = q.body;
+      if (!q.user.profession) fail(403, "أكمل الملف المهني أولا");
+      if (
+        q.body.date &&
+        q.body.time &&
+        Date.parse(String(q.body.date).slice(0, 10) + "T" + q.body.time) <=
+          Date.now()
+      )
+        fail(400, "حدد موعدًا قادمًا");
       const s = await serviceModel.findOneAndUpdate(
         {
           _id: String(serviceId),
@@ -200,8 +242,20 @@ app.post("/api/offers", provider, async (q, r) =>
         { session },
       );
       if (!s || s.requesterId === q.user.id) fail(409, "الطلب غير متاح");
+      if (
+        await Offer.exists({
+          serviceId: s.id,
+          providerId: q.user.id,
+          status: "pending",
+        }).session(session)
+      )
+        fail(409, "لديك عرض قيد الانتظار");
       return new Offer({
-        ...pick(q.body, "price message warrantyDays"),
+        images: q.files?.map((file) => image({ file })),
+        ...pick(
+          q.body,
+          "price message warrantyDays duration invoice labor parts",
+        ),
         serviceId: s.id,
         providerId: q.user.id,
         date: q.body.date || s.date,
@@ -235,6 +289,17 @@ for (const action of ["accept", "reject"]) {
         if (o.status !== "pending" || s.status !== "quoted")
           fail(409, "العرض غير متاح");
         const accept = action === "accept";
+        if (
+          accept &&
+          !(await userModel
+            .exists({
+              _id: o.providerId,
+              role: { $in: providerRoles },
+              accountState: { $ne: "suspended" },
+            })
+            .session(session))
+        )
+          fail(409, "المهني غير متاح");
         o.status = accept ? "accepted" : "rejected";
         await o.save({ session });
         const pending = { serviceId: s.id, status: "pending" };
@@ -269,36 +334,51 @@ app.get("/api/bookings/mine", async (q, r) => {
     .sort("-createdAt")
     .populate("providerId", "fname lname phone")
     .populate("serviceId", "title location");
+  const clients = await userModel
+    .find({ _id: { $in: bookings.map((b) => b.customerId) } })
+    .select("fname lname phone");
   const reviews = await Review.find({ customerId: q.user.id });
   r.json(
     bookings.map((b) => ({
       ...b.toJSON(),
+      customer: clients.find((c) => c._id.equals(b.customerId)),
       reviewed: reviews.some((x) => String(x.bookingId) === String(b._id)),
     })),
   );
 });
-for (const action of ["pay", "complete", "cancel"]) {
+for (const action of ["pay", "receive", "complete", "cancel"]) {
   app.patch("/api/bookings/:id/" + action, async (q, r) =>
     r.json(
       await transaction(async (session) => {
         const b = required(
           await Booking.findById(q.params.id).session(session),
         );
+        const owner = String(b.customerId) === q.user.id,
+          pro = String(b.providerId) === q.user.id;
         if (
-          String(b.customerId) !== q.user.id &&
-          (action !== "cancel" || String(b.providerId) !== q.user.id)
+          action === "receive"
+            ? !pro
+            : action === "cancel"
+              ? !(owner || pro)
+              : !owner
         )
           fail(403);
         if (b.status !== "confirmed") fail(409, "الحجز غير نشط");
-        if (action === "pay") b.paymentStatus = "paid";
-        else {
+        if (action === "pay" && b.paymentStatus === "pending")
+          b.paymentStatus = "reported";
+        else if (action === "receive" && b.paymentStatus === "reported")
+          b.paymentStatus = "paid";
+        else if (
+          (action === "complete" && b.paymentStatus === "paid") ||
+          (action === "cancel" && b.paymentStatus === "pending")
+        ) {
           b.status = action === "complete" ? "completed" : "cancelled";
           await serviceModel.updateOne(
             { _id: b.serviceId, status: "booked" },
             { status: action === "complete" ? "completed" : "open" },
             { session },
           );
-        }
+        } else fail(409, "راجع حالة الدفع");
         return b.save({ session });
       }),
     ),
@@ -355,9 +435,9 @@ for (const [path, Model, fields] of [
 const { Review } = require("./db/db");
 app.patch("/api/user/profile", auth, async (q, r) => {
   const fields =
-    "fname lname phone city" +
+    "fname lname phone city address" +
     (q.user.role === "provider"
-      ? " profession serviceArea experienceYears bio"
+      ? " available profession serviceArea experienceYears bio"
       : "");
   r.json(
     await userModel.findByIdAndUpdate(
@@ -402,7 +482,7 @@ app.get("/api/admin/stats", async (q, r) => {
   ]);
   const paid = bookings.filter((b) => b.paymentStatus === "paid");
   const sum = (list) => list.reduce((a, b) => a + b.price, 0);
-  const providers = users.filter((u) => u.role === "provider");
+  const providers = users.filter((u) => providerRoles.includes(u.role));
   const counts = Object.fromEntries(
     ["open", "quoted", "booked", "completed", "cancelled"].map((k) => [
       k,
@@ -498,19 +578,32 @@ app.get("/api/admin/stats", async (q, r) => {
     }),
   });
 });
-app.patch("/api/admin/users/:id", async (q, r) =>
-  r.json(
-    required(
-      await userModel.findByIdAndUpdate(
-        q.params.id,
-        { $set: pick(q.body, "fname lname phone city role") },
-        { returnDocument: "after", runValidators: true },
+app.patch(
+  "/api/admin/users/:id",
+  (q, r, next) => {
+    if (
+      q.user._id.equals(q.params.id) &&
+      q.body.role &&
+      q.body.role !== "admin"
+    )
+      fail(403, "لا يمكنك إزالة صلاحياتك");
+    next();
+  },
+  async (q, r) =>
+    r.json(
+      required(
+        await userModel.findByIdAndUpdate(
+          q.params.id,
+          { $set: pick(q.body, "fname lname phone city role") },
+          { returnDocument: "after", runValidators: true },
+        ),
       ),
     ),
-  ),
 );
 app.delete("/api/admin/users/:id", async (q, r) => {
   if (q.user._id.equals(q.params.id)) fail(403, "لا يمكنك حذف حسابك");
+  if (await Booking.exists({ ...parties(q.params.id), status: "confirmed" }))
+    fail(409, "الحساب مرتبط بحجز نشط");
   r.json(required(await userModel.findByIdAndDelete(q.params.id)));
 });
 app.use("/api/disputes", auth);
@@ -545,7 +638,175 @@ app.patch("/api/disputes/:id/resolve", admin, async (q, r) =>
     ),
   ),
 );
-// routes
+const { Message } = require("./db/db");
+const providerRoles = ["provider", "worker", "freeelancer", "freelancer"];
+const publicFields =
+  "fname lname city profession bio experienceYears serviceArea available verified";
+const visible = {
+  profession: { $exists: true, $nin: [null, ""] },
+  role: { $in: providerRoles },
+  accountState: { $ne: "suspended" },
+};
+app.get("/api/providers", async (q, r) => {
+  const [people, services, reviews] = await Promise.all([
+    userModel.find(visible).select(publicFields).lean(),
+    FixedService.find({ isActive: true }),
+    Review.find().select("providerId rating"),
+  ]);
+  r.json(
+    people.map((p) => {
+      const list = reviews.filter((x) => x.providerId.equals(p._id));
+      return {
+        ...p,
+        services: services.filter((x) => x.providerId.equals(p._id)),
+        rating: list.length
+          ? list.reduce((a, x) => a + x.rating, 0) / list.length
+          : null,
+      };
+    }),
+  );
+});
+app.get("/api/providers/:id", async (q, r) => {
+  const user = required(
+    await userModel
+      .findOne({ ...visible, _id: q.params.id })
+      .select(publicFields),
+  );
+  r.json({
+    user,
+    services: await FixedService.find({ providerId: user.id, isActive: true }),
+    projects: await PortfolioItem.find({ providerId: user.id }).sort(
+      "-createdAt",
+    ),
+  });
+});
+app.post("/api/catalog/:id/book", auth, customer, async (q, r) =>
+  r.status(201).json(
+    await transaction(async (session) => {
+      const f = required(
+        await FixedService.findOne({
+          _id: q.params.id,
+          isActive: true,
+        }).session(session),
+      );
+      required(
+        await userModel
+          .exists({ ...visible, _id: f.providerId, available: { $ne: false } })
+          .session(session),
+      );
+      const { date, time, location } = q.body;
+      if (
+        !location?.trim() ||
+        !Number.isFinite(Date.parse(date + "T" + time)) ||
+        Date.parse(date + "T" + time) <= Date.now()
+      )
+        fail(400, "اختر موعدًا قادمًا وعنوانًا صحيحًا");
+      const job = await new serviceModel({
+        title: f.title,
+        category: f.category,
+        description: f.description || f.title,
+        budget: f.price,
+        date,
+        time,
+        location,
+        isPublished: false,
+        status: "booked",
+        requesterId: q.user.id,
+      }).save({ session });
+      const terms = {
+        serviceId: job.id,
+        providerId: f.providerId,
+        price: f.price,
+        date,
+        time,
+      };
+      const offer = await new Offer({
+        ...terms,
+        warrantyDays: f.warranty || 0,
+        status: "accepted",
+      }).save({ session });
+      return new Booking({
+        ...terms,
+        fixedId: f.id,
+        offerId: offer.id,
+        customerId: q.user.id,
+      }).save({ session });
+    }),
+  ),
+);
+app.get("/api/messages", auth, async (q, r) =>
+  r.json(
+    await Message.find({
+      $or: [{ sender: q.user.id }, { recipient: q.user.id }],
+    })
+      .sort("-createdAt")
+      .populate("sender recipient", "fname lname")
+      .populate("serviceId", "title"),
+  ),
+);
+app.post("/api/messages", auth, async (q, r) => {
+  const job = required(await serviceModel.findById(q.body.serviceId));
+  let recipient = job.requesterId;
+  if (q.user.id === recipient) {
+    recipient = String(q.body.recipient);
+    required(
+      await Message.exists({
+        sender: recipient,
+        recipient: q.user.id,
+        serviceId: job.id,
+      }),
+    );
+  } else if (
+    q.user.role !== "provider" ||
+    (!job.isPublished &&
+      !(await Booking.exists({ serviceId: job.id, providerId: q.user.id })))
+  )
+    fail(403);
+  r.status(201).json(
+    await Message.create({
+      sender: q.user.id,
+      recipient,
+      serviceId: job.id,
+      text: q.body.text,
+    }),
+  );
+});
+app.post("/api/admin/users", async (q, r) => {
+  const { password, email } = q.body;
+  if (
+    typeof password !== "string" ||
+    password.length < 8 ||
+    typeof email !== "string"
+  )
+    fail(400, "راجع البريد وكلمة المرور");
+  r.status(201).json(
+    await userModel.create({
+      ...pick(q.body, "fname lname phone city role bdate"),
+      email: email.trim(),
+      password: await bcrypt.hash(password, 10),
+    }),
+  );
+});
+app.patch("/api/admin/users/:id/state", async (q, r) => {
+  if (q.user._id.equals(q.params.id)) fail(403);
+  const change = {
+    suspend: { accountState: "suspended" },
+    unban: { accountState: "active" },
+    penalize: { accountState: "warning" },
+    approve: { verified: true },
+    reject: { verified: false, accountState: "suspended" },
+  }[q.body.action];
+  if (!change) fail(400);
+  r.json(
+    required(
+      await userModel.findByIdAndUpdate(
+        q.params.id,
+        { $set: change },
+        { returnDocument: "after" },
+      ),
+    ),
+  );
+});
 app.use((e, q, r, next) => {
   const duplicate = e.code === 11000;
   const status =
@@ -571,7 +832,11 @@ app.use((e, q, r, next) => {
 });
 conn()
   .then(() =>
-    app.listen(process.env.PORT || 3000, () => console.log("Maharty ready")),
+    app.listen(
+      process.env.PORT || 3000,
+
+      () => console.log("Maharty ready"),
+    ),
   )
   .catch(() => {
     console.error("MongoDB connection failed. Check MONGO_URI");

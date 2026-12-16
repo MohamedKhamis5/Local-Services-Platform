@@ -1,4 +1,4 @@
-import {useAction} from "../services/useAction";
+import { useAction } from "../services/useAction";
 import { Load } from "./Market";
 import { api } from "../services/api";
 import { useState } from "react";
@@ -15,11 +15,19 @@ import { currency } from "../data/orders";
 
 const fixed = (s) => ({ ...s, id: s._id, active: s.isActive, bookings: 0 });
 const ManageServices = () => (
-  <Load paths={["fixed-services"]}>
-    {(items) => <Manager fixedServices={items.map(fixed)} />}
+  <Load paths={["fixed-services", "bookings/mine"]}>
+    {(items, bookings) => (
+      <Manager
+        jobs={bookings.filter(
+          (b) =>
+            b.fixedId && b.status === "completed" && b.paymentStatus === "paid",
+        )}
+        fixedServices={items.map(fixed)}
+      />
+    )}
   </Load>
 );
-function Manager({ fixedServices }) {
+function Manager({ fixedServices, jobs }) {
   const { run, notice } = useAction();
   const [services, setServices] = useState(fixedServices);
   const [search, setSearch] = useState("");
@@ -36,8 +44,8 @@ function Manager({ fixedServices }) {
   // الإحصائيات
   const stats = {
     active: services.filter((s) => s.active).length,
-    bookings: services.reduce((sum, s) => sum + s.bookings, 0),
-    earnings: services.reduce((sum, s) => sum + s.price * s.bookings, 0),
+    bookings: jobs.length,
+    earnings: jobs.reduce((sum, b) => sum + b.price, 0),
   };
 
   // التابات مع العدد
@@ -130,7 +138,10 @@ function Manager({ fixedServices }) {
           {shown.map((s) => (
             <FixedServiceCard
               key={s.id}
-              service={s}
+              service={{
+                ...s,
+                bookings: jobs.filter((b) => b.fixedId === s.id).length,
+              }}
               categoryName={categoryName(s.category)}
               currency={currency}
               onToggle={toggle}

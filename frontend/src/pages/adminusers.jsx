@@ -1,4 +1,5 @@
-import {useAction} from "../services/useAction";
+import { base } from "../services/api";
+import { useAction } from "../services/useAction";
 import { api } from "../services/api";
 
 import { useEffect, useState } from "react";
@@ -36,24 +37,30 @@ const toUser = (u) => {
   const kind =
     u.role === "admin"
       ? "supervisors"
-      : u.role === "provider"
-        ? "pros"
-        : "clients";
-
+      : u.role === "customer"
+        ? "clients"
+        : u.verified
+          ? "pros"
+          : "pending";
+  const state =
+    u.accountState === "suspended"
+      ? actResult.suspend
+      : u.accountState === "warning"
+        ? actResult.penalize
+        : actResult.unban;
   return {
     record: u,
     id: u._id,
     name: ((u.fname || "") + " " + (u.lname || "")).trim(),
     kind: kind,
     roleText: kindText[kind],
-    job: "-",
+    job: u.profession || "—",
     phone: u.phone,
     email: u.email,
     area: u.city,
 
-    balance: 0,
-    status: "نشط وفعال",
-    statusType: "green",
+    balance: u.balance,
+    ...state,
     joined: u.createdAt
       ? "انضم: " + new Date(u.createdAt).toLocaleDateString("ar-EG")
       : "-",
@@ -67,8 +74,6 @@ const AdminUsers = () => {
   const [page, setPage] = useState(1);
   const [adding, setAdding] = useState(false);
   const [picked, setPicked] = useState(null);
-  const [changes, setChanges] = useState({});
-  const [extra, setExtra] = useState([]);
   const [editing, edit] = useState(null);
   const { run, notice, busy } = useAction();
   const [loading, load] = useState(true);
@@ -76,7 +81,7 @@ const AdminUsers = () => {
   const [toast, show] = useToast();
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/getusers", {
+    fetch(base + "/api/getusers", {
       credentials: "include",
     })
       .then((res) => res.json())
@@ -87,9 +92,7 @@ const AdminUsers = () => {
 
   const currency = "ج.م";
 
-  const all = extra
-    .concat(server)
-    .map((u) => Object.assign({}, u, changes[u.id]));
+  const all = server;
 
   const areas = Array.from(new Set(all.map((u) => u.area).filter(Boolean)));
 
@@ -168,7 +171,9 @@ const AdminUsers = () => {
     run(async () => {
       const updated = await api("admin/users/" + editing._id, "PATCH", data);
       setServer(
-        server.map((x) => (x.id === updated._id ? toUser(updated) : x)),
+        server.map((x) =>
+          x.id === updated._id ? toUser({ ...updated, balance: x.balance }) : x,
+        ),
       );
       edit(null);
     }, "تم حفظ التعديلات");
@@ -186,9 +191,16 @@ const AdminUsers = () => {
 
     if (!window.confirm(actText[action] + " " + u.name + "؟")) return;
 
-    setChanges(Object.assign({}, changes, { [u.id]: actResult[action] }));
-
-    show("تم تحديث حالة " + u.name);
+    run(async () => {
+      const updated = await api("admin/users/" + u.id + "/state", "PATCH", {
+        action,
+      });
+      setServer(
+        server.map((x) =>
+          x.id === updated._id ? toUser({ ...updated, balance: x.balance }) : x,
+        ),
+      );
+    }, "تم تحديث الحساب");
   };
 
   const copy = async (u) => {
@@ -200,27 +212,23 @@ const AdminUsers = () => {
     }
   };
 
-  const save = (form) => {
-    const pros = form.kind === "pros";
-
-    const local = {
-      id: "new" + Date.now(),
-      name: form.name,
-      phone: form.phone,
-      email: form.email,
-      area: form.area || "-",
-      kind: pros ? "pending" : form.kind,
-      roleText: kindText[form.kind],
-      job: "-",
-      joined: "انضم: اليوم",
-      balance: 0,
-      status: pros ? "بانتظار الاعتماد" : "نشط وفعال",
-      statusType: pros ? "amber" : "green",
-    };
-
-    setExtra([local].concat(extra));
-    show("تمت إضافة " + form.name);
-  };
+  const save = (form) =>
+    run(async () => {
+      const [fname, ...rest] = form.name.trim().split(/\s+/);
+      const user = await api("admin/users", "POST", {
+        fname,
+        lname: rest.join(" "),
+        email: form.email,
+        phone: form.phone,
+        city: form.area,
+        password: form.password,
+        bdate: form.bdate,
+        role: { clients: "customer", pros: "provider", supervisors: "admin" }[
+          form.kind
+        ],
+      });
+      setServer([toUser(user), ...server]);
+    }, "تم إنشاء الحساب");
 
   return (
     <div

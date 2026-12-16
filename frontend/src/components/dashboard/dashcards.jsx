@@ -1,13 +1,18 @@
-import { LuUsers,LuClipboardCheck,LuWallet,LuCircleCheck,LuStar,LuTrendingUp,LuIdCard,LuSlidersHorizontal
-
+import {
+  LuUsers,
+  LuClipboardCheck,
+  LuWallet,
+  LuCircleCheck,
+  LuStar,
+  LuTrendingUp,
+  LuIdCard,
+  LuSlidersHorizontal,
 } from "react-icons/lu";
 
 import { Link } from "react-router-dom";
 import { num, dash } from "./helpers.jsx";
 
-const Card = ({
-  icon: Icon,tone,title,value,unit,note,foot,}) => {
-
+const Card = ({ icon: Icon, tone, title, value, unit, note, foot }) => {
   return (
     <div className="card p-4">
       <div className="flex justify-between items-start">
@@ -23,20 +28,11 @@ const Card = ({
         {note}
       </div>
 
-      <div className="text-xs text-slate-500 mt-4">
-        {title}
-      </div>
+      <div className="text-xs text-slate-500 mt-4">{title}</div>
 
       <div className="mt-1">
-        <span className="text-3xl font-extrabold">
-          {value}
-        </span>{" "}
-
-        {unit && (
-          <span className="text-[10px] text-slate-400">
-            {unit}
-          </span>
-        )}
+        <span className="text-3xl font-extrabold">{value}</span>{" "}
+        {unit && <span className="text-[10px] text-slate-400">{unit}</span>}
       </div>
 
       {foot}
@@ -67,17 +63,16 @@ const Chip = ({ left, right, mark }) => {
     <div className="chip mt-4 px-3 py-2 text-[10px] flex justify-between text-slate-600">
       <span>{left}</span>
 
-      <span className={mark ? "font-bold text-sky-700" : ""}>
-        {right}
-      </span>
+      <span className={mark ? "font-bold text-sky-700" : ""}>{right}</span>
     </div>
   );
 };
 
 const Split = ({ orders }) => {
   const total =
-    (orders.inProgress || 0) +(orders.negotiating || 0) +(orders.waiting || 0);
-
+    (orders.inProgress || 0) +
+    (orders.negotiating || 0) +
+    (orders.waiting || 0);
 
   const width = (v) => {
     if (!total) return "0%";
@@ -112,9 +107,8 @@ const Split = ({ orders }) => {
   );
 };
 
-2/3
+2 / 3;
 const Stats = ({ stats = {}, currency }) => {
-
   const users = stats.users || {};
   const orders = stats.orders || {};
   const money = stats.revenue || {};
@@ -131,11 +125,10 @@ const Stats = ({ stats = {}, currency }) => {
         foot={
           <Chip
             left={num(users.clients) + " عميل"}
-            right={num(users.pros) + " حرفي معتمد"}
+            right={num(users.pros) + " مهني"}
           />
         }
       />
-
 
       <Card
         icon={LuClipboardCheck}
@@ -149,19 +142,18 @@ const Stats = ({ stats = {}, currency }) => {
       <Card
         icon={LuWallet}
         tone="text-orange-500"
-        title="إجمالي الإيرادات والعمولات"
+        title="إجمالي التحصيل النقدي"
         value={num(money.total)}
         unit={currency}
         note={<Rise v={money.growth} />}
         foot={
           <Chip
-            left="أموال الضمان المحجوزة:"
+            left="المحصّل للحجوزات النشطة"
             right={num(money.escrow) + " " + currency}
             mark
           />
         }
       />
-
 
       <Card
         icon={LuCircleCheck}
@@ -194,9 +186,7 @@ const Verify = ({ count, usersRoute }) => {
         </span>
       </div>
 
-      <h3 className="font-extrabold text-lg mt-3">
-        توثيق هويات المهنيين
-      </h3>
+      <h3 className="font-extrabold text-lg mt-3">توثيق هويات المهنيين</h3>
 
       <p className="text-[11px] text-slate-500 mt-1">
         يوجد {num(count)} حرفيا بانتظار التحقق من شهادات مزاولة المهنة والسجل
@@ -240,9 +230,7 @@ const Stability = ({ system = {} }) => {
   return (
     <div className="card p-5">
       <div className="flex items-center justify-between">
-        <h3 className="font-extrabold text-lg">
-          مؤشر استقرار المنظومة
-        </h3>
+        <h3 className="font-extrabold text-lg">مؤشر استقرار المنظومة</h3>
 
         <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
       </div>
@@ -280,9 +268,7 @@ const Stability = ({ system = {} }) => {
       <div className="border-t border-slate-100 mt-4 pt-3 flex justify-between text-[10px] text-slate-500">
         <span>{system.region || ""}</span>
 
-        <b className="text-sky-700">
-          {system.state || ""}
-        </b>
+        <b className="text-sky-700">{system.state || ""}</b>
       </div>
     </div>
   );

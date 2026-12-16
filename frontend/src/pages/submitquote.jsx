@@ -10,53 +10,40 @@ import ScheduleSection from "../components/submit-quote/ScheduleSection";
 import WarrantySection from "../components/submit-quote/WarrantySection";
 import MessageSection from "../components/submit-quote/MessageSection";
 import SubmitBar from "../components/submit-quote/SubmitBar";
-import TipsCard from "../components/submit-quote/TipsCard";
 import PaymentProtection from "../components/submit-quote/PaymentProtection";
 
 import { currency } from "../data/orders";
 
-const FEE = 5; // عمولة المنصة %
+const FEE = 0; // عمولة المنصة %
 
 const template =
   "جاهز لتنفيذ العمل في الموعد المحدد وفق التفاصيل المتفق عليها.";
 
 const emptyForm = {
-  labor: 90,
-  parts: 30,
-  invoice: true,
+  labor: "",
+  parts: 0,
+  invoice: false,
   slot: "later",
   time: "16:30",
   duration: "45",
   warranty: 30,
-  message: template,
+  message: "",
   images: [],
 };
 
-// نسبة تقريبية لفرصة قبول العرض
-const getChance = (form, order) => {
-  const total = (Number(form.labor) || 0) + (Number(form.parts) || 0);
-  let chance = 40;
-  if (total >= order.budgetMin && total <= order.budgetMax) chance += 25;
-  if (form.warranty >= 60) chance += 15;
-  else chance += 10;
-  if (form.message.length >= 50) chance += 10;
-  if (form.images.length > 0) chance += 10;
-  return Math.min(chance, 100);
-};
-
-function SubmitQuote() {
+function SubmitQuote({ user }) {
   const { id } = useParams();
   return (
     <Load paths={["services/" + id]}>
-      {(s) => <Quote order={asOrder(s)} />}
+      {(s) => <Quote user={user} order={asOrder(s)} />}
     </Load>
   );
 }
-const Quote = ({ order }) => {
+const Quote = ({ order, user }) => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const draftKey = "quote-draft-" + id;
+  const draftKey = "quote-draft-" + user._id + id;
 
   // لو فيه مسودة محفوظة نبدأ بيها
   const [form, setForm] = useState(() => {
@@ -108,14 +95,22 @@ const Quote = ({ order }) => {
 
     setError("");
     try {
-      await api("offers", "POST", {
+      const data = new FormData();
+      for (const [key, value] of Object.entries({
+        duration: form.duration,
+        invoice: form.invoice,
+        labor: form.labor,
+        parts: form.parts,
         serviceId: id,
         price: total,
         message: form.message,
         date: form.date || order.date,
         time: form.time,
         warrantyDays: form.warranty,
-      });
+      }))
+        data.set(key, value);
+      for (const img of form.images) data.append("image", img.file);
+      await api("offers", "POST", data);
       localStorage.removeItem(draftKey);
       setError("تم إرسال عرضك");
       setTimeout(() => navigate("/browse-orders"), 600);
@@ -158,13 +153,9 @@ const Quote = ({ order }) => {
 
           {/* الجنب */}
           <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
-            <TipsCard
-              budgetMin={order.budgetMin}
-              budgetMax={order.budgetMax}
-              total={total}
-              currency={currency}
-              chance={getChance(form, order)}
-            />
+            <div className="bg-white p-5 rounded-xl">
+              إجمالي عرضك {total} ج.م
+            </div>
             <PaymentProtection />
           </aside>
         </div>

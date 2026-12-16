@@ -1,7 +1,8 @@
+import { base } from "../services/api";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-const Signup = () => {
+const Signup = ({ onLoginSuccess }) => {
   const [error, setError] = useState("");
   const [role, setRole] = useState("customer");
   const [showPassword, setShowPassword] = useState(false);
@@ -11,11 +12,14 @@ const Signup = () => {
     e.preventDefault();
     const formData = new FormData(e.target);
     const entries = Object.fromEntries(formData.entries());
+    if (entries.password.length < 8)
+      return setError("كلمة المرور ٨ أحرف على الأقل");
     if (entries.password !== entries.confirmPassword)
       return setError("كلمتا المرور غير متطابقتين");
     const Payload = {
       fname: entries.fname,
       lname: entries.lname,
+      address: entries.address,
       phone: entries.phone,
       city: entries.city,
       email: entries.email,
@@ -23,7 +27,7 @@ const Signup = () => {
       password: entries.password,
       role: entries.role,
     };
-    fetch("http://localhost:3000/api/user/register", {
+    fetch(base + "/api/user/register", {
       credentials: "include",
       headers: {
         "Content-Type": "application/json",
@@ -35,7 +39,17 @@ const Signup = () => {
         try {
           const data = await response.json();
           if (response.ok) {
-            navigate("/login");
+            const session = await fetch(base + "/api/user/login", {
+              credentials: "include",
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: entries.email.trim(),
+                password: entries.password,
+              }),
+            });
+            if (session.ok) await onLoginSuccess();
+            else navigate("/login", { replace: true });
           } else {
             setError(data.message);
           }
@@ -80,6 +94,7 @@ const Signup = () => {
       <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-8">
         <div className="bg-slate-100/90 p-1 rounded-xl grid grid-cols-2 gap-1 mb-7">
           <button
+            onClick={() => document.querySelector("input[name=fname]")?.focus()}
             type="button"
             className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-white text-[#006699] font-semibold text-sm shadow-xs cursor-pointer"
           >
@@ -247,7 +262,7 @@ const Signup = () => {
                     مهني (عامل)
                   </div>
                   <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                    انضم كفني معتمد واستقبل طلبات العملاء
+                    انضم كمهني واستقبل طلبات العملاء
                   </p>
                 </div>
 
@@ -392,7 +407,7 @@ const Signup = () => {
                   رقم الجوال <span className="text-red-500">*</span>
                 </label>
                 <span className="text-[11px] font-medium text-[#006699]">
-                  حسابك محمي والدفع آمن
+                  الدفع نقدًا بعد تنفيذ الخدمة
                 </span>
               </div>
               <div className="relative flex items-center">

@@ -11,15 +11,14 @@ const SmartTip = ({ onApply }) => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <h3 className="font-bold text-lg text-[#111C2D]">
-              نصيحة ذكية لرفع دخلك بنسبة 40%
+              تعديل ضمان الخدمات
             </h3>
             <span className="text-[10px] bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">
               توصية المنصة
             </span>
           </div>
           <p className="text-sm text-slate-600">
-            العملاء يفضلون الباقات التي تحتوي على ضمان صيانة 30 يوما وتفاصيل دقيقة
-            تشمل فحص الفريون ومستلزمات التركيب المعتمدة.
+            ارفع ضمان الخدمات التي تقل عن 30 يومًا إلى 30 يومًا.
           </p>
         </div>
       </div>
@@ -29,7 +28,7 @@ const SmartTip = ({ onApply }) => {
         onClick={onApply}
         className="bg-white text-slate-800 text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm cursor-pointer hover:bg-slate-50 shrink-0"
       >
-        تطبيق المقترحات التلقائية
+        تطبيق ضمان 30 يومًا
       </button>
     </div>
   );

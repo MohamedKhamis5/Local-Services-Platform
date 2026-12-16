@@ -1,3 +1,4 @@
+import { api } from "../../services/api";
 import {
   LuZap,
   LuClock,
@@ -118,6 +119,16 @@ const OrderCard = ({ order, currency, onQuote }) => {
 
         <div className="flex items-center gap-2">
           <button
+            onClick={async () => {
+              const text = prompt("اكتب استفسارك للعميل");
+              if (text)
+                try {
+                  await api("messages", "POST", { serviceId: order.id, text });
+                  alert("تم إرسال الاستفسار");
+                } catch (e) {
+                  alert(e.message);
+                }
+            }}
             type="button"
             className="flex items-center gap-1.5 bg-[#F0F3FF] text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer hover:bg-sky-100"
           >

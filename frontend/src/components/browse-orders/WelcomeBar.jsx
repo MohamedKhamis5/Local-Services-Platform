@@ -1,9 +1,10 @@
+import { api } from "../../services/api";
 import { useState } from "react";
 import { LuMapPin } from "react-icons/lu";
 
 // الكارت اللي فوق: الترحيب + زرار استقبال الطلبات + الإحصائيات
-const WelcomeBar = ({ name, count, city }) => {
-  const [online, setOnline] = useState(true);
+const WelcomeBar = ({ name, count, city, available, acceptance }) => {
+  const [online, setOnline] = useState(available !== false);
 
   return (
     <div className="bg-white rounded-3xl shadow-sm p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -11,7 +12,7 @@ const WelcomeBar = ({ name, count, city }) => {
         <div className="flex flex-wrap gap-2 mb-3 text-xs">
           <span className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            حساب فني معتمد ومرخص
+            حساب مهني
           </span>
           <span className="flex items-center gap-1 bg-sky-50 text-[#006591] px-3 py-1 rounded-full">
             <LuMapPin />
@@ -33,7 +34,14 @@ const WelcomeBar = ({ name, count, city }) => {
       <div className="flex items-center gap-6 bg-[#F0F3FF] rounded-2xl p-4">
         <button
           type="button"
-          onClick={() => setOnline(!online)}
+          onClick={async () => {
+            try {
+              await api("user/profile", "PATCH", { available: !online });
+              setOnline(!online);
+            } catch (e) {
+              alert(e.message);
+            }
+          }}
           className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 cursor-pointer"
         >
           <span
@@ -59,12 +67,7 @@ const WelcomeBar = ({ name, count, city }) => {
 
         <div className="text-center">
           <div className="text-xs text-slate-500">العروض المقبولة</div>
-          <div className="text-xl font-bold text-[#006591]">96%</div>
-        </div>
-
-        <div className="text-center">
-          <div className="text-xs text-slate-500">زمن الاستجابة</div>
-          <div className="text-xl font-bold text-orange-500">~7 دقائق</div>
+          <div className="text-xl font-bold text-[#006591]">{acceptance}%</div>
         </div>
       </div>
     </div>

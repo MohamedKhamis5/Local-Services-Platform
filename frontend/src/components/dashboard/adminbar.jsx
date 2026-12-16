@@ -1,10 +1,6 @@
+import { api } from "../../services/api";
 import { Link } from "react-router-dom";
-import {
-  LuWrench,
-  LuLayoutDashboard,
-  LuUsers,
-  LuGavel,
-} from "react-icons/lu";
+import { LuWrench, LuLayoutDashboard, LuUsers, LuGavel } from "react-icons/lu";
 
 const menu = [
   {
@@ -14,14 +10,12 @@ const menu = [
     icon: LuLayoutDashboard,
   },
 
-
   {
     key: "users",
     name: "إدارة المستخدمين",
     to: "/admin/users",
     icon: LuUsers,
   },
-
 
   {
     key: "disputes",
@@ -31,21 +25,15 @@ const menu = [
   },
 ];
 
-
 const AdminBar = ({ active }) => {
   const cls = (key) => {
     const on = key === active;
 
-
     return (
       "flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-bold w-full text-right " +
-      (on
-        ? "bg-sky-500 text-white"
-        : "text-slate-700 hover:bg-slate-50")
+      (on ? "bg-sky-500 text-white" : "text-slate-700 hover:bg-slate-50")
     );
   };
-
-
 
   return (
     <aside
@@ -62,9 +50,7 @@ const AdminBar = ({ active }) => {
             مهارتي
           </div>
 
-          <div className="text-[10px] text-slate-400">
-            لوحة الإدارة العليا
-          </div>
+          <div className="text-[10px] text-slate-400">لوحة الإدارة العليا</div>
         </div>
       </div>
 
@@ -77,9 +63,16 @@ const AdminBar = ({ active }) => {
         ))}
       </nav>
 
-      <Link to="/login" className="mt-auto text-sm font-bold text-slate-500">
+      <button
+        onClick={() =>
+          api("user/logout")
+            .then(() => location.assign("/login"))
+            .catch((e) => alert(e.message))
+        }
+        className="mt-auto text-sm font-bold text-slate-500"
+      >
         تسجيل الخروج
-      </Link>
+      </button>
     </aside>
   );
 };

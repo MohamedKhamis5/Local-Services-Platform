@@ -9,7 +9,7 @@ const options = [
   },
   {
     days: 60,
-    text: "ضمان موسع يرفع نسبة قبول عرضك لدى العميل بمقدار 40%.",
+    text: "ضمان موسع على أعمال الصيانة.",
   },
   {
     days: 90,
@@ -38,7 +38,9 @@ const WarrantySection = ({ value, onChange }) => {
               onClick={() => onChange("warranty", o.days)}
               className={
                 "relative text-right rounded-2xl p-4 border-2 cursor-pointer " +
-                (active ? "border-[#00658f] bg-sky-50" : "border-transparent bg-[#F0F3FF]")
+                (active
+                  ? "border-[#00658f] bg-sky-50"
+                  : "border-transparent bg-[#F0F3FF]")
               }
             >
               {o.recommended && (
@@ -48,11 +50,18 @@ const WarrantySection = ({ value, onChange }) => {
               )}
 
               <div className="flex items-center gap-1.5 text-xl font-bold text-[#111C2D] mb-2">
-                <LuBadgeCheck className={active ? "text-[#00658f]" : "text-slate-400"} />
+                <LuBadgeCheck
+                  className={active ? "text-[#00658f]" : "text-slate-400"}
+                />
                 {o.days} يوما
               </div>
               <p className="text-xs text-slate-500 mb-3">{o.text}</p>
-              <div className={"flex items-center gap-1 text-[11px] " + (active ? "text-[#00658f]" : "text-slate-500")}>
+              <div
+                className={
+                  "flex items-center gap-1 text-[11px] " +
+                  (active ? "text-[#00658f]" : "text-slate-500")
+                }
+              >
                 {active && <LuCheck />}
                 {active ? "محدد حاليا" : "اختيار هذا الضمان"}
               </div>

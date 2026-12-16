@@ -65,14 +65,31 @@ const buildStats = (list) => {
     pros: count("pros"),
     pending: count("pending"),
     restricted: list.filter((u) => u.statusType === "red").length,
-    growth: 8,
   };
 };
 
 const exportUsers = (list) => {
-  const head = ["الاسم", "الدور", "التخصص", "الجوال", "البريد", "الرصيد", "الحالة", "المنطقة"];
+  const head = [
+    "الاسم",
+    "الدور",
+    "التخصص",
+    "الجوال",
+    "البريد",
+    "الرصيد",
+    "الحالة",
+    "المنطقة",
+  ];
 
-  const rows = list.map((u) => [u.name, u.roleText, u.job, u.phone, u.email, u.balance, u.status, u.area]);
+  const rows = list.map((u) => [
+    u.name,
+    u.roleText,
+    u.job,
+    u.phone,
+    u.email,
+    u.balance,
+    u.status,
+    u.area,
+  ]);
 
   csv("users.csv", head, rows);
 
@@ -80,8 +97,11 @@ const exportUsers = (list) => {
 };
 
 export {
-  tabList,statusColor,
-  actText,actResult,
-  kindText,buildStats,
+  tabList,
+  statusColor,
+  actText,
+  actResult,
+  kindText,
+  buildStats,
   exportUsers,
 };

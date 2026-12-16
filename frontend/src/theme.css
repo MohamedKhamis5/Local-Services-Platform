@@ -1,0 +1,127 @@
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-slate-50: #142135;
+  --color-slate-100: #213047;
+  --color-slate-200: #344560;
+  --color-slate-300: #75869d;
+  --color-slate-400: #a4b8d0;
+  --color-slate-500: #b5c5d9;
+  --color-slate-600: #c3d5ee;
+  --color-slate-700: #d3dff0;
+  --color-slate-800: #e4eefb;
+  --color-slate-900: #f1f5ff;
+  background: #0b1322;
+  color: #e2e8f0;
+}
+html[data-theme="dark"]
+  :is(
+    body,
+    main,
+    .adminPage,
+    [class*="bg-[#F"],
+    [class*="bg-[#f"],
+    [class*="from-[#f"],
+    [class*="bg-gray-"]
+  ) {
+  background: #0b1322 !important;
+  color: #e5edf8;
+}
+html[data-theme="dark"]
+  :is(
+    .bg-white,
+    .card,
+    .chip,
+    .market article,
+    .market form,
+    .market aside,
+    input,
+    textarea,
+    select,
+    option,
+    [class*="bg-white/"],
+    [class*="bg-sky-50 "],
+    [class*="bg-blue-50 "]
+  ) {
+  background: #19273d !important;
+  color: #e2e8f0 !important;
+  border-color: #394c65 !important;
+}
+html[data-theme="dark"]
+  :is(
+    [class*="text-[#"],
+    [class*="text-gray-"],
+    .market,
+    .market h1,
+    .market h2
+  ) {
+  color: #e5edf8 !important;
+}
+html[data-theme="dark"]
+  :is(a.text-sky-700, .text-sky-700, .text-sky-600, .text-blue-600) {
+  color: #73d5ff;
+}
+html[data-theme="dark"]
+  :is(
+    .bg-sky-50,
+    .bg-amber-50,
+    .bg-emerald-50,
+    .bg-orange-50,
+    .bg-indigo-50,
+    .bg-red-50,
+    .bg-blue-50,
+    .market a,
+    .market span
+  ) {
+  background: #263d56 !important;
+  color: #a6defe !important;
+}
+html[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #b1c1d7;
+}
+html[data-theme="dark"]
+  :is(.hover\:bg-slate-50:hover, .hover\:bg-sky-100:hover) {
+  background: #294263 !important;
+}
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .adminPage {
+    flex-direction: column;
+  }
+  .adminPage > aside {
+    width: 100%;
+    position: static;
+  }
+  .adminPage > main {
+    width: 100%;
+  }
+  .adminPage main > div {
+    flex-wrap: wrap;
+  }
+  .adminPage main > .grid {
+    grid-template-columns: 1fr;
+  }
+  .adminPage .card {
+    max-width: 100%;
+    overflow: auto;
+  }
+}
+html[data-theme="dark"]
+  :is(
+    [class*="bg-gradient-"],
+    [class*="bg-linear-"],
+    .bg-sky-100,
+    .bg-white\/70,
+    .bg-slate-100\/90
+  ) {
+  background: #19273d !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .market button {
+  background: #bc4608;
+}
+html[data-theme="dark"] .market button.secondary {
+  background: #03658c;
+}

@@ -41,7 +41,14 @@ const Info = ({ icon, label, value }) => {
 };
 
 // كارت الخدمة الثابتة
-const FixedServiceCard = ({ service, categoryName, currency, onToggle, onEdit, onDelete }) => {
+const FixedServiceCard = ({
+  service,
+  categoryName,
+  currency,
+  onToggle,
+  onEdit,
+  onDelete,
+}) => {
   const on = service.active;
 
   return (
@@ -67,7 +74,9 @@ const FixedServiceCard = ({ service, categoryName, currency, onToggle, onEdit, o
       </div>
 
       <h3 className="text-xl font-bold text-[#111C2D] mb-2">{service.title}</h3>
-      <p className="text-sm text-slate-600 leading-relaxed mb-4">{service.description}</p>
+      <p className="text-sm text-slate-600 leading-relaxed mb-4">
+        {service.description}
+      </p>
 
       <div className="grid grid-cols-3 bg-[#F0F3FF] rounded-xl py-3 mb-4">
         <Info
@@ -103,7 +112,9 @@ const FixedServiceCard = ({ service, categoryName, currency, onToggle, onEdit, o
       <div className="flex justify-between items-end mt-auto">
         <div>
           <div className="text-[11px] text-slate-500">السعر الثابت للخدمة</div>
-          <span className="text-3xl font-extrabold text-orange-500">{service.price}</span>{" "}
+          <span className="text-3xl font-extrabold text-orange-500">
+            {service.price}
+          </span>{" "}
           <span className="text-xs text-slate-500">{currency}</span>
         </div>
 
@@ -127,9 +138,14 @@ const FixedServiceCard = ({ service, categoryName, currency, onToggle, onEdit, o
           <button
             type="button"
             disabled={!on}
+            onClick={() =>
+              window.location.assign("/providers/" + service.providerId)
+            }
             className={
               "text-xs font-semibold px-4 py-2 rounded-xl " +
-              (on ? "bg-sky-50 text-[#00658f] cursor-pointer" : "bg-slate-50 text-slate-400")
+              (on
+                ? "bg-sky-50 text-[#00658f] cursor-pointer"
+                : "bg-slate-50 text-slate-400")
             }
           >
             {on ? "عرض في المتجر" : "غير متاح للعملاء"}

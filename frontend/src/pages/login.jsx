@@ -1,10 +1,11 @@
+import { base } from "../services/api";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Login = ({ onLoginSuccess }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const nav = useNavigate();
+
   const submitHandler = async (e) => {
     e.preventDefault();
     setError("");
@@ -12,7 +13,7 @@ const Login = ({ onLoginSuccess }) => {
     const formData = new FormData(e.target);
     const entries = Object.fromEntries(formData.entries());
     try {
-      const response = await fetch("http://localhost:3000/api/user/login", {
+      const response = await fetch(base + "/api/user/login", {
         headers: {
           "Content-Type": "application/json",
         },
@@ -25,7 +26,6 @@ const Login = ({ onLoginSuccess }) => {
         if (onLoginSuccess) {
           await onLoginSuccess();
         }
-        nav("/");
       } else {
         setError(data.message || "بيانات الدخول غير صحيحة");
       }
@@ -123,7 +123,7 @@ const Login = ({ onLoginSuccess }) => {
               htmlFor="email"
               className="block text-xs font-semibold text-slate-700 mb-1.5"
             >
-              البريد الإلكتروني أو رقم الجوال
+              البريد الإلكتروني
             </label>
             <div className="relative flex items-center">
               <span className="absolute right-3.5 text-slate-500 pointer-events-none">
@@ -141,14 +141,14 @@ const Login = ({ onLoginSuccess }) => {
               <input
                 id="email"
                 name="email"
+                dir="ltr"
                 type="text"
                 required
-                placeholder="البريد الإلكتروني • مصر (+20)"
+                placeholder="name@example.com"
                 className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-3 pr-10 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
               />
             </div>
           </div>
-
           {/* Password */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
@@ -175,6 +175,7 @@ const Login = ({ onLoginSuccess }) => {
               <input
                 id="password"
                 name="password"
+                dir="ltr"
                 type={showPassword ? "text" : "password"}
                 required
                 placeholder="••••••••"
@@ -220,13 +221,11 @@ const Login = ({ onLoginSuccess }) => {
               </button>
             </div>
           </div>
-
           {error && (
             <p className="text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
               {error}
             </p>
           )}
-
           <button
             type="submit"
             className="w-full bg-[#f05a00] hover:bg-[#d94e00] text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"

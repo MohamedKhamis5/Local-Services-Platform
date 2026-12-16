@@ -52,8 +52,10 @@ const BrowseOrders = ({ user }) => (
   </Load>
 );
 function Board({ reviews, user, orders, bookings, offers }) {
-  const [now]=useState(Date.now);
- const done = bookings.filter((b) => b.status === "completed");
+  const [now] = useState(Date.now);
+  const done = bookings.filter(
+    (b) => b.status === "completed" && b.paymentStatus === "paid",
+  );
   const sum = (items) => items.reduce((a, b) => a + b.price, 0);
   const wallet = {
     balance: sum(done),
@@ -65,10 +67,13 @@ function Board({ reviews, user, orders, bookings, offers }) {
     offersLimit: Math.max(10, offers.length),
   };
   const proStats = {
-    rating: reviews.average.toFixed(1),
+    rating: reviews.reviews.length ? reviews.average.toFixed(1) : "—",
     jobs: done.length,
     acceptance: offers.length
-      ? Math.round((100 * bookings.length) / offers.length)
+      ? Math.round(
+          (100 * offers.filter((o) => o.status === "accepted").length) /
+            offers.length,
+        )
       : 0,
     level:
       "الحجوزات النشطة " +
@@ -139,8 +144,10 @@ function Board({ reviews, user, orders, bookings, offers }) {
     <div dir="rtl" className="bg-[#F7F9FC] min-h-screen px-4 py-6">
       <div className="max-w-7xl mx-auto flex flex-col gap-5">
         <WelcomeBar
+          available={user.available}
+          acceptance={proStats.acceptance}
           city={user.city}
-          name={user?.fname || "أحمد منصور"}
+          name={user.fname}
           count={orders.length}
         />
 

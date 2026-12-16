@@ -8,6 +8,10 @@ const conn = () => mongoose.connect(process.env.MONGO_URI);
 
 const Userschema = new mongoose.Schema(
   {
+    available: { type: Boolean, default: true },
+    verified: { type: Boolean, default: false },
+    accountState: { type: String, default: "active" },
+    address: String,
     profession: String,
     serviceArea: String,
     experienceYears: { type: Number, min: 0 },
@@ -136,6 +140,11 @@ const terms = {
 };
 model("Offer", {
   ...terms,
+  images: [String],
+  duration: Number,
+  invoice: Boolean,
+  labor: Number,
+  parts: Number,
   message: String,
   warrantyDays: { type: Number, min: 0, default: 30 },
   status: state("pending", "accepted", "rejected"),
@@ -145,7 +154,8 @@ model("Booking", {
   customerId: person,
   offerId: ref("Offer"),
   status: state("confirmed", "completed", "cancelled"),
-  paymentStatus: state("pending", "paid"),
+  fixedId: mongoose.Schema.Types.ObjectId,
+  paymentStatus: state("pending", "reported", "paid"),
 });
 
 const listing = {
@@ -190,4 +200,11 @@ model("Dispute", {
   raisedBy: person,
   reason: { type: String, trim: true, required: true },
   status: state("open", "resolved"),
+});
+
+model("Message", {
+  sender: person,
+  recipient: person,
+  serviceId: job,
+  text: { type: String, trim: true, required: true, maxlength: 2000 },
 });

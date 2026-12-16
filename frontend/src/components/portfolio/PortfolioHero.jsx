@@ -21,7 +21,8 @@ const Stat = ({ icon, value, label }) => {
   );
 };
 
-const iconBox = "w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0";
+const iconBox =
+  "w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0";
 
 // الجزء اللي فوق: العنوان + الأزرار + الإحصائيات
 const PortfolioHero = ({ stats, onShare }) => {
@@ -37,9 +38,7 @@ const PortfolioHero = ({ stats, onShare }) => {
             معرض الأعمال السابقة والمشاريع المنجزة
           </h1>
           <p className="text-slate-600 max-w-2xl">
-            توثيق تفاصيل أعمالك قبل وبعد التنفيذ يعزز مصداقيتك المباشرة ويرفع
-            معدل قبول عروض أسعارك لدى العملاء الجدد بنسبة{" "}
-            <b className="text-orange-500">75%</b> وفق إحصائيات منصة مهارتي.
+            اعرض صور أعمالك وتفاصيلها ليتمكن العملاء من اختيار الخدمة المناسبة.
           </p>
         </div>
 
@@ -64,22 +63,38 @@ const PortfolioHero = ({ stats, onShare }) => {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat
-          icon={<div className={iconBox + " bg-sky-50 text-[#00658f]"}><LuCircleCheckBig /></div>}
+          icon={
+            <div className={iconBox + " bg-sky-50 text-[#00658f]"}>
+              <LuCircleCheckBig />
+            </div>
+          }
           value={stats.projects}
-          label="مشروعا معتمدا"
+          label="مشروع منشور"
         />
         <Stat
-          icon={<div className={iconBox + " bg-sky-50 text-[#00658f]"}><LuImages /></div>}
+          icon={
+            <div className={iconBox + " bg-sky-50 text-[#00658f]"}>
+              <LuImages />
+            </div>
+          }
           value={stats.images}
-          label="صورة عالية الدقة"
+          label="صورة"
         />
         <Stat
-          icon={<div className={iconBox + " bg-orange-50 text-orange-500"}><LuEye /></div>}
+          icon={
+            <div className={iconBox + " bg-orange-50 text-orange-500"}>
+              <LuEye />
+            </div>
+          }
           value={stats.views.toLocaleString("en-US")}
-          label="مشاهدة هذا الشهر"
+          label="تصنيفات الأعمال"
         />
         <Stat
-          icon={<div className={iconBox + " bg-amber-50 text-amber-600"}><LuBadgeCheck /></div>}
+          icon={
+            <div className={iconBox + " bg-amber-50 text-amber-600"}>
+              <LuBadgeCheck />
+            </div>
+          }
           value={stats.beforeAfter + "%"}
           label="توثيق قبل / بعد"
         />

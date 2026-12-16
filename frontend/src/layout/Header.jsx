@@ -1,8 +1,10 @@
+import { base } from "../services/api";
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import logo from "../../public/Modern Handyman Services Icon.png";
 import {
   IoMoonOutline,
+  IoSunnyOutline,
   IoSearchOutline,
   IoMenu,
   IoClose,
@@ -11,29 +13,42 @@ import { IoMdNotificationsOutline } from "react-icons/io";
 import { CgProfile } from "react-icons/cg";
 
 function Header({ log, user }) {
+  const [dark, toggle] = useState(
+    () => document.documentElement.dataset.theme === "dark",
+  );
+  function theme() {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    toggle(!dark);
+  }
   const [open, setOpen] = useState(false);
 
   const links = (
     !log
       ? [
           ["/", "الرئيسية"],
+          ["/services", "الخدمات"],
           ["/login", "تسجيل الدخول"],
           ["/signup", "إنشاء حساب"],
         ]
       : user.role === "customer"
         ? [
+            ["/services", "الخدمات"],
             ["/dashboard", "لوحة التحكم"],
             ["/my-requests", "طلباتي"],
             ["/create-request", "طلب خدمة جديدة"],
             ["/profile", "حسابي"],
           ]
         : user.role === "provider"
-          ? [
-              ["/browse-orders", "تصفح الطلبات"],
-              ["/provider-setup", "حسابي"],
-              ["/manage-services", "خدماتي"],
-              ["/portfolio", "أعمالي"],
-            ]
+          ? !user.profession
+            ? [["/provider-setup", "إكمال حسابي"]]
+            : [
+                ["/browse-orders", "تصفح الطلبات"],
+                ["/provider-setup", "حسابي"],
+                ["/manage-services", "خدماتي"],
+                ["/portfolio", "أعمالي"],
+              ]
           : [
               ["/admin", "الإدارة"],
               ["/admin/users", "المستخدمون"],
@@ -44,7 +59,7 @@ function Header({ log, user }) {
   const ctaLabel = log ? "تسجيل الخروج" : "إنشاء حساب";
   async function cta() {
     if (log)
-      await fetch("http://localhost:3000/api/user/logout", {
+      await fetch(base + "/api/user/logout", {
         credentials: "include",
       }).catch(() => {});
     window.location.assign(log ? "/" : "/signup");
@@ -65,12 +80,12 @@ function Header({ log, user }) {
       dir="rtl"
       className="w-full sticky top-0 z-50 bg-white border-b border-slate-200 "
     >
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-1 sm:gap-4">
         <NavLink to="/" className="flex items-center gap-2 shrink-0">
           <img
             src={logo}
             alt="مهارتي"
-            className="w-16 h-16 mt-1 object-contain"
+            className="w-9 h-9 sm:w-16 sm:h-16 mt-1 object-contain"
           />
           <span className="text-xl font-bold text-[#006B96]">مهارتي</span>
         </NavLink>
@@ -88,6 +103,15 @@ function Header({ log, user }) {
             <button
               type="button"
               aria-label="بحث"
+              onClick={() =>
+                window.location.assign(
+                  user.role === "admin"
+                    ? "/admin/users"
+                    : user.role === "provider"
+                      ? "/browse-orders?search=1"
+                      : "/services",
+                )
+              }
               className="inline-flex items-center justify-center p-1.5 cursor-pointer hover:text-[#006B96] transition-colors"
             >
               <IoSearchOutline size={20} />
@@ -95,18 +119,24 @@ function Header({ log, user }) {
             <button
               type="button"
               aria-label="الوضع الليلي"
+              aria-pressed={dark}
+              onClick={theme}
               className="inline-flex items-center justify-center p-1.5 cursor-pointer hover:text-[#006B96] transition-colors"
             >
-              <IoMoonOutline size={20} />
+              {dark ? (
+                <IoSunnyOutline size={20} />
+              ) : (
+                <IoMoonOutline size={20} />
+              )}
             </button>
             {log && (
               <button
                 type="button"
                 aria-label="الإشعارات"
+                onClick={() => window.location.assign("/notifications")}
                 className="relative inline-flex items-center justify-center p-1.5 cursor-pointer hover:text-[#006B96] transition-colors"
               >
                 <IoMdNotificationsOutline size={22} />
-                <span className="absolute top-1 left-1 w-2.5 h-2.5 rounded-full bg-orange-500 border-2 border-white" />
               </button>
             )}
           </div>
@@ -120,7 +150,16 @@ function Header({ log, user }) {
           </button>
 
           {log ? (
-            <div className="flex items-center gap-2 ms-2 sm:ms-4 text-sm font-semibold text-slate-700">
+            <Link
+              to={
+                user.role === "admin"
+                  ? "/admin"
+                  : user.role === "provider"
+                    ? "/provider-setup"
+                    : "/profile"
+              }
+              className="flex items-center gap-2 ms-2 sm:ms-4 text-sm font-semibold text-slate-700"
+            >
               {user?.avatar ? (
                 <img
                   src={user.avatar}
@@ -133,7 +172,7 @@ function Header({ log, user }) {
               <span className="hidden sm:inline max-w-30 lg:max-w-none truncate">
                 {fullname}
               </span>
-            </div>
+            </Link>
           ) : (
             <Link
               to="/login"

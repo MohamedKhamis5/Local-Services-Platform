@@ -39,11 +39,13 @@ const Row = ({
   onCopy,
 }) => {
   const acts =
-    u.kind === "pending"
-      ? ["approve", "reject"]
-      : u.statusType === "red"
-        ? ["unban", "penalize"]
-        : ["suspend", "penalize"];
+    u.statusType === "red"
+      ? ["unban"]
+      : u.kind === "pending"
+        ? ["approve", "reject"]
+        : u.statusType === "red"
+          ? ["unban", "penalize"]
+          : ["suspend", "penalize"];
 
   const label = {
     approve: "اعتماد",

@@ -1,5 +1,5 @@
-import {useAction} from "../services/useAction";
-import {categories} from "../services/orders";
+import { useAction } from "../services/useAction";
+import { categories } from "../services/orders";
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, base } from "../services/api";
@@ -75,7 +75,7 @@ export function Create() {
     }, "تم نشر طلبك بنجاح");
   }
   return (
-    <Shell title="طلب خدمة جديدة">
+    <Shell title="تقديم طلب خدمة وصيانة جديدة">
       <div className="grid gap-6 md:grid-cols-3">
         <form
           onInvalid={(e) => e.target.setCustomValidity("راجع هذا الحقل")}
@@ -160,9 +160,10 @@ export function Requests({ user, stats }) {
     <Load paths={["services/getbyuser/" + user._id, "bookings/mine"]}>
       {({ services }, bookings) => (
         <Load paths={services.map((s) => "offers/service/" + s._id)}>
-          {(...lists) =>
-            stats ? (
-              stats([
+          {(...lists) => (
+            <>
+              {" "}
+              {stats?.([
                 services.filter((s) => s.status === "open").length,
                 bookings.filter((b) => b.status === "confirmed").length,
                 lists.flat().filter((o) => o.status === "pending").length,
@@ -170,8 +171,7 @@ export function Requests({ user, stats }) {
                   (a, b) => a + (b.paymentStatus === "paid" ? b.price : 0),
                   0,
                 ),
-              ])
-            ) : (
+              ])}
               <Shell title="طلباتي">
                 <Link to="/create-request">+ طلب خدمة جديدة</Link>
                 {!services.length && <p>لا توجد طلبات بعد</p>}
@@ -192,8 +192,8 @@ export function Requests({ user, stats }) {
                   </article>
                 ))}
               </Shell>
-            )
-          }
+            </>
+          )}
         </Load>
       )}
     </Load>
@@ -237,7 +237,25 @@ export function Details({ compare }) {
     السعر: (o) => o.price + " ج.م",
     الموعد: schedule,
     الضمان: (o) => o.warrantyDays + " يوم",
-    الرسالة: (o) => o.message,
+    الرسالة: (o) => (
+      <>
+        {o.message}
+        {o.images?.map((url) => (
+          <a key={url} href={base + url} target="_blank" rel="noreferrer">
+            صورة العرض
+          </a>
+        ))}
+      </>
+    ),
+    التفاصيل: (o) => (
+      <>
+        {o.duration && o.duration + " دقيقة "}
+        {o.invoice && " • فاتورة"}
+        {o.providerId && (
+          <Link to={"/providers/" + o.providerId._id}>الملف والتقييمات</Link>
+        )}
+      </>
+    ),
     الحالة: actions,
   };
   return (
@@ -318,25 +336,49 @@ export function Booking({ user }) {
               <p>
                 {name(b.providerId)} • {schedule(b)}
               </p>
+              <p>{b.serviceId?.location}</p>
+              <p>
+                للتواصل مع {owner ? "المهني" : "العميل"}{" "}
+                <a
+                  href={
+                    "tel:" + (owner ? b.providerId?.phone : b.customer?.phone)
+                  }
+                  dir="ltr"
+                >
+                  {owner ? b.providerId?.phone : b.customer?.phone}
+                </a>
+              </p>
               <strong>{b.price} ج.م</strong>
-              <p>دفع آمن تجريبي • ضمان 30 يومًا حسب شروط العرض</p>
-              {paid && <p>تم الدفع بنجاح</p>}
+              <p>الدفع نقدًا للمهني بعد التنفيذ</p>
+              {paid && <p>تم تأكيد استلام المبلغ</p>}
               {b.status === "confirmed" && (
                 <>
-                  {owner && (
-                    <button
-                      disabled={busy}
-                      onClick={() => change(paid ? "complete" : "pay")}
-                    >
-                      {paid ? "تم إتمام الخدمة" : "ادفع الآن"}
+                  {b.paymentStatus === "reported" &&
+                    (owner ? (
+                      <p>بانتظار تأكيد المهني لاستلام النقدية</p>
+                    ) : (
+                      <button disabled={busy} onClick={() => change("receive")}>
+                        أؤكد استلام المبلغ نقدًا
+                      </button>
+                    ))}
+                  {owner && b.paymentStatus === "pending" && (
+                    <button disabled={busy} onClick={() => change("pay")}>
+                      دفعت نقدًا للمهني
                     </button>
                   )}
-                  <button
-                    className="secondary"
-                    onClick={() => change("cancel")}
-                  >
-                    إلغاء الحجز
-                  </button>
+                  {owner && paid && (
+                    <button disabled={busy} onClick={() => change("complete")}>
+                      تم إتمام الخدمة
+                    </button>
+                  )}
+                  {b.paymentStatus === "pending" && (
+                    <button
+                      className="secondary"
+                      onClick={() => change("cancel")}
+                    >
+                      إلغاء الحجز
+                    </button>
+                  )}
                 </>
               )}
               {owner && b.status === "completed" && <Feedback booking={b} />}{" "}
@@ -408,6 +450,7 @@ function Feedback({ booking }) {
   );
 }
 export function Profile({ user, refresh }) {
+  const navigate = useNavigate();
   const pro = user.role === "provider";
   const { run, busy, notice } = useAction();
   const fields = {
@@ -415,6 +458,7 @@ export function Profile({ user, refresh }) {
     lname: "اسم العائلة",
     phone: "رقم الهاتف (+20)",
     city: "المدينة",
+    address: "العنوان",
     ...(pro && {
       profession: "المهنة",
       serviceArea: "نطاق الخدمة",
@@ -428,18 +472,20 @@ export function Profile({ user, refresh }) {
     run(async () => {
       await api("user/profile", "PATCH", data);
       await refresh();
+      if (pro && !user.profession)
+        navigate("/browse-orders", { replace: true });
     }, "تم حفظ البيانات");
   }
   return (
     <Shell title={pro ? "إعداد حساب المهني" : "حسابي"}>
       <p>{user.email}</p>
-      {pro && user.profession && <span>موثّق • اكتمل الملف فقط</span>}
+      {pro && user.verified && <span>اعتمدت الإدارة الملف</span>}
       <form onSubmit={save}>
         {Object.entries(fields).map(([k, label]) => (
           <label key={k}>
             {label}
             <input
-              required
+              required={k !== "address"}
               name={k}
               defaultValue={user[k]}
               type={k === "experienceYears" ? "number" : "text"}

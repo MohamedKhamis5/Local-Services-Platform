@@ -22,6 +22,7 @@ const OrdersFilters = ({
         <label className={box}>
           <LuSearch className="text-slate-500 shrink-0" />
           <input
+            autoFocus={new URLSearchParams(location.search).has("search")}
             value={filters.search}
             onChange={(e) => onChange("search", e.target.value)}
             placeholder="ابحث بالحي (النرجس، الياسمين، الملقا) أو وصف العطل..."

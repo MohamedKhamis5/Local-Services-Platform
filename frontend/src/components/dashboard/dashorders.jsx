@@ -17,20 +17,12 @@ const Box = ({ onClose, children }) => {
       className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
       onClick={onClose}
     >
-
-
-      <div
-        className="card w-[420px] p-6 flex flex-col gap-2"
-        onClick={stop}
-      >
-
-
+      <div className="card w-[420px] p-6 flex flex-col gap-2" onClick={stop}>
         {children}
       </div>
     </div>
   );
 };
-
 
 const Line = ({ name, val }) => {
   return (
@@ -38,20 +30,14 @@ const Line = ({ name, val }) => {
       {name}: <b>{val || "-"}</b>
     </div>
   );
-
 };
-
 
 const Row = ({ o, currency, onView }) => {
   return (
     <tr className="border-b border-slate-100 last:border-0">
-      <td className="p-3 font-bold text-sky-700">
-        {o.id}
-      </td>
+      <td className="p-3 font-bold text-sky-700">{o.id}</td>
 
-      <td className="p-3 font-bold">
-        {o.client}
-      </td>
+      <td className="p-3 font-bold">{o.client}</td>
 
       <td className="p-3 text-slate-500">
         <span className="inline-flex items-center gap-1">
@@ -60,9 +46,7 @@ const Row = ({ o, currency, onView }) => {
       </td>
 
       <td className="p-3">
-        <span className="chip px-2 py-1 inline-block">
-          {o.job}
-        </span>
+        <span className="chip px-2 py-1 inline-block">{o.job}</span>
       </td>
 
       <td className="p-3 font-bold">
@@ -78,7 +62,6 @@ const Row = ({ o, currency, onView }) => {
         >
           {o.status}
         </span>
-
       </td>
 
       <td className="p-3">
@@ -97,9 +80,7 @@ const Details = ({ picked, currency, onClose }) => {
   return (
     <Box onClose={onClose}>
       <div className="flex justify-between items-center mb-2">
-        <h3 className="font-extrabold text-lg">
-          تفاصيل الطلب {picked.id}
-        </h3>
+        <h3 className="font-extrabold text-lg">تفاصيل الطلب {picked.id}</h3>
 
         <button onClick={onClose} className="cursor-pointer">
           <LuX />
@@ -109,15 +90,10 @@ const Details = ({ picked, currency, onClose }) => {
       <Line name="العميل" val={picked.client} />
       <Line name="الفني المعين" val={picked.pro} />
       <Line name="التخصص" val={picked.job} />
-      <Line
-        name="المبلغ"
-        val={num(picked.price) + " " + currency}
-      />
+      <Line name="المبلغ" val={num(picked.price) + " " + currency} />
       <Line name="الحالة" val={picked.status} />
 
-      {picked.note && (
-        <Line name="ملاحظات" val={picked.note} />
-      )}
+      {picked.note && <Line name="ملاحظات" val={picked.note} />}
     </Box>
   );
 };
@@ -154,7 +130,7 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
           </Link>
         ) : (
           <button
-            onClick={() => setMsg("صفحة كل الطلبات لسه مش جاهزة")}
+            onClick={() => setMsg(msg ? "" : "كل الطلبات")}
             className={allLink}
           >
             <LuArrowLeft /> عرض كافة الطلبات ({num(total)})
@@ -162,18 +138,12 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
         )}
       </div>
 
-      {msg && (
-        <div className="text-[11px] text-orange-500 mt-2">
-          {msg}
-        </div>
-      )}
+      {msg && <div className="text-[11px] text-orange-500 mt-2">{msg}</div>}
 
       <table className="w-full mt-4 text-[11px] text-right">
         <thead>
           <tr className="bg-sky-50 text-slate-500">
-            <th className="p-3 rounded-r-xl font-normal">
-              رقم الطلب
-            </th>
+            <th className="p-3 rounded-r-xl font-normal">رقم الطلب</th>
 
             <th className="p-3 font-normal">العميل</th>
             <th className="p-3 font-normal">الفني المعين</th>
@@ -181,25 +151,19 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
             <th className="p-3 font-normal">المبلغ</th>
             <th className="p-3 font-normal">الحالة</th>
 
-            <th className="p-3 rounded-l-xl font-normal">
-              إجراء
-            </th>
+            <th className="p-3 rounded-l-xl font-normal">إجراء</th>
           </tr>
         </thead>
-  
 
         <tbody>
-          {orders.map((o) => (
-            <Row
-              key={o.id}
-              o={o}
-              currency={currency}
-              onView={view}
-            />
+          {(msg || location.pathname === "/admin/orders"
+            ? orders
+            : orders.slice(0, 5)
+          ).map((o) => (
+            <Row key={o.id} o={o} currency={currency} onView={view} />
           ))}
         </tbody>
       </table>
-
 
       {orders.length === 0 && (
         <div className="text-center text-sm text-slate-400 py-8">

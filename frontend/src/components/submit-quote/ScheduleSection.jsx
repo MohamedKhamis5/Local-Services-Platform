@@ -11,7 +11,7 @@ import SectionTitle from "./SectionTitle";
 const slots = [
   { key: "same", label: "16:00", time: "16:00", icon: <LuClock /> },
   { key: "later", label: "16:30", time: "16:30", icon: <LuCircleCheck /> },
-  { key: "early", label: "03:00", time: "15:00", icon: <LuZap /> },
+  { key: "early", label: "15:00", time: "15:00", icon: <LuZap /> },
 ];
 
 // القسم 2: موعد الحضور

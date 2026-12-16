@@ -1,3 +1,6 @@
+import { Directory, Professional, Inbox } from "./pages/Directory";
+import "./theme.css";
+import { base } from "./services/api";
 import { Navigate } from "react-router-dom";
 import { Profile, Create, Requests, Details, Booking } from "./pages/Market";
 import { Route, Routes } from "react-router-dom";
@@ -20,6 +23,7 @@ const App = () => {
   const [log, isLoggedIn] = useState(null);
   const [user, setUser] = useState({});
   const adminRoutes = {
+    orders: "/admin/orders",
     overview: "/admin",
     users: "/admin/users",
     disputes: "/admin/disputes",
@@ -27,7 +31,7 @@ const App = () => {
 
   const checkAuth = useCallback(async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/me?optional=1", {
+      const response = await fetch(base + "/api/me?optional=1", {
         credentials: "include",
       });
       if (response.ok) {
@@ -54,11 +58,20 @@ const App = () => {
   }, [checkAuth]);
 
   if (log === null) return <p>جار التحميل…</p>;
+  const start =
+    user.role === "admin"
+      ? "/admin"
+      : user.role === "provider"
+        ? user.profession
+          ? "/browse-orders"
+          : "/provider-setup"
+        : "/dashboard";
   const guard = (role, el) =>
     !log ? (
       <Navigate to="/login" />
-    ) : role && role !== user.role ? (
-      <Navigate to="/" />
+    ) : (role === "provider" && !user.profession && el.type !== Profile) ||
+      (role && role !== user.role) ? (
+      <Navigate to={start} replace />
     ) : (
       el
     );
@@ -66,6 +79,21 @@ const App = () => {
     <>
       <Header log={log} user={user} />
       <Routes>
+        <Route path="/services" element={<Directory />} />
+        <Route path="/providers/:id" element={<Professional user={user} />} />
+        <Route
+          path="/providers/:id/reviews"
+          element={<Professional reviews user={user} />}
+        />
+        <Route
+          path="/notifications"
+          element={guard(null, <Inbox user={user} />)}
+        />
+        <Route
+          path="/admin/orders"
+          element={guard("admin", <AdminDashboard routes={adminRoutes} />)}
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
         <Route
           path="/profile"
           element={guard(
@@ -99,10 +127,34 @@ const App = () => {
         />
         <Route
           path="/"
-          element={<Home log={log} user={user} isLoggedIn={isLoggedIn} />}
+          element={
+            log ? (
+              <Navigate to={start} replace />
+            ) : (
+              <Home log={log} user={user} />
+            )
+          }
         />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/login" element={<Login onLoginSuccess={checkAuth} />} />
+        <Route
+          path="/signup"
+          element={
+            log ? (
+              <Navigate to={start} replace />
+            ) : (
+              <Signup onLoginSuccess={checkAuth} />
+            )
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            log ? (
+              <Navigate to={start} replace />
+            ) : (
+              <Login onLoginSuccess={checkAuth} />
+            )
+          }
+        />
         <Route
           path="/dashboard"
           element={guard(
