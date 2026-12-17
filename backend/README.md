@@ -18,10 +18,44 @@ Requirements: Node.js 20.19+ and a reachable MongoDB. Copy `.env.example` to `.e
 CORS allows only the origins in `CLIENT_URL` (default `http://localhost:5173`) with credentials.
 `GET /api/health` returns `{ "ok": true }` for hosting health checks.
 
-### Deploying
+### Deploying the API on Railway (with a Vercel frontend)
 
-Set the variables listed in `.env.example` on the host, with root directory `backend`, build command `npm ci` and start command `npm start`.
-Files in `uploads/` and `private/` are stored on the server's disk. On Railway, add a volume and set `STORAGE_DIR` to its mount path (for example `/data`), otherwise every deploy deletes them.
+The frontend is a static Vite app for Vercel. Keep this Express API on Railway:
+uploads and private provider-verification documents are written to disk, while
+Vercel serverless filesystems are not persistent.
+
+1. Create a Railway service from this repository and set its **Root Directory**
+   to `backend`.
+2. Use build command `npm ci` and start command `npm start`.
+3. Add a Railway Volume mounted at `/data`, then set `STORAGE_DIR=/data`.
+   This preserves both public uploads and private documents across deploys.
+4. Configure these service variables (never commit their values):
+
+   | Variable | Value |
+   | --- | --- |
+   | `MONGO_URI` | MongoDB Atlas connection string; the database must support transactions |
+   | `JWT_SECRET` | A new, long random secret |
+   | `NODE_ENV` | `production` |
+   | `CLIENT_URL` | Exact public frontend origin; comma-separate any additional allowed origins |
+   | `CROSS_SITE_COOKIES` | `true` for default Vercel and Railway domains |
+   | `STORAGE_DIR` | `/data` |
+
+   Railway supplies `PORT`; do not set it manually. Ensure the database accepts
+   connections from the deployed API.
+5. After deploy, confirm `https://<api-domain>/api/health` returns
+   `{"ok":true}`. Copy the API's HTTPS origin (without `/api`) into the Vercel
+   project's `VITE_API_URL` variable for Production, Preview, and Development,
+   then redeploy the frontend.
+
+Vercel and Railway default domains are cross-site. Some browsers block
+third-party cookies, which can prevent sign-in from persisting. For reliable
+authentication, use custom domains under the same site, e.g. `app.example.com`
+and `api.example.com`; set `CLIENT_URL` to the app origin and
+`CROSS_SITE_COOKIES=false`. HTTPS remains required in production.
+
+Vercel Preview deployments have distinct origins. Add only the exact preview
+origin(s) that should be allowed to `CLIENT_URL`, or point Preview builds at a
+separate staging API with its own allowlist.
 
 ## 2. How authentication works
 
