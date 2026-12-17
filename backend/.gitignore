@@ -25,3 +25,6 @@ dist-ssr
 
 .env
 uploads/
+
+# وثائق اعتماد المهنيين (خاصة)
+private/

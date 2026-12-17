@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Bannar from "./Bannar";
 import MainCards from "./MainCards";
@@ -7,109 +7,72 @@ import CraftsmanOffers from "./CraftsmanOffers";
 import QuickActions from "./QuickActions";
 import GoldenGuarantee from "./GoldenGuarantee";
 import MaintenanceTips from "./MaintenanceTips";
-import NewRequestModal from "./NewRequestModal";
+import EditRequestModal from "./EditRequestModal";
+import { ErrorState } from "../../common/States";
+import { useApi } from "../../../lib/useApi";
 
-const ControlPanalMain = ({ user, log }) => {
+// لوحة تحكم العميل (شاشة 9) — GET /api/dashboard/customer
+const ControlPanalMain = ({ user }) => {
   const navigate = useNavigate();
-  const [stats, setStats] = useState(null);
-  const [requests, setRequests] = useState([]);
-  const [offers, setOffers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [acceptingId, setAcceptingId] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { data, loading, error, reload } = useApi("/api/dashboard/customer", "تعذر تحميل لوحة التحكم");
+  const [editing, setEditing] = useState(null);
+  const [notice, setNotice] = useState("");
 
-  const fetchDashboard = useCallback(async () => {
-    if (!log) {
-      setLoading(false);
-      return;
-    }
-    try {
-      const res = await fetch("http://localhost:3000/api/dashboard/customer", {
-        credentials: "include",
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setStats(data.stats);
-        setRequests(data.activeRequests);
-        setOffers(data.pendingOffers);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }, [log]);
+  const stats = data?.stats;
+  const requests = data?.activeRequests || [];
+  const offers = data?.pendingOffers || [];
 
-  useEffect(() => {
-    fetchDashboard();
-  }, [fetchDashboard]);
-
-  const handleAcceptOffer = async (offerId) => {
-    const targetOffer = offers.find((o) => String(o._id) === String(offerId));
-    if (targetOffer?.serviceId) {
-      navigate(`/checkout/${targetOffer.serviceId}/${offerId}`);
-      return;
-    }
-
-    setAcceptingId(offerId);
-    try {
-      const res = await fetch(
-        `http://localhost:3000/api/offers/${offerId}/accept`,
-        {
-          method: "PATCH",
-          credentials: "include",
-        }
-      );
-      if (res.ok) {
-        await fetchDashboard();
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setAcceptingId(null);
-    }
+  // قبول العرض يمر دائمًا بصفحة تأكيد الحجز والدفع
+  const handleAcceptOffer = (offerId) => {
+    const offer = offers.find((o) => String(o._id) === String(offerId));
+    if (offer?.serviceId) navigate(`/checkout/${offer.serviceId}/${offerId}`);
   };
 
   return (
-    <div className="min-h-fit bg-[#F8FAFC] pb-12">
-      <Bannar
-        log={log}
-        user={user}
-        stats={stats}
-        onNewRequestClick={() => setIsModalOpen(true)}
-      />
-      <MainCards stats={stats} />
+    <div className="min-h-fit bg-[#F8FAFC] dark:bg-slate-950 pb-12">
+      <Bannar user={user} stats={stats} area={data?.area} loading={loading} />
 
-      <div
-        dir="rtl"
-        className="w-[92%] mx-auto mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-      >
-        <div className="lg:col-span-8 space-y-6">
-          <ActiveRequests
-            requests={requests}
-            loading={loading}
-            onNewRequestClick={() => setIsModalOpen(true)}
-          />
-          <CraftsmanOffers
-            offers={offers}
-            onAcceptOffer={handleAcceptOffer}
-            acceptingId={acceptingId}
-          />
+      {error ? (
+        <div dir="rtl" className="w-[92%] mx-auto mt-8">
+          <ErrorState message={error} onRetry={reload} />
         </div>
+      ) : (
+        <>
+          <MainCards stats={stats} loading={loading} />
 
-        <aside className="lg:col-span-4 space-y-6">
-          <QuickActions user={user} log={log} />
-          <GoldenGuarantee />
-          <MaintenanceTips />
-        </aside>
-      </div>
+          {notice && (
+            <p dir="rtl" role="status" className="w-[92%] mx-auto mt-6 text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/25 rounded-2xl px-4 py-3">
+              {notice}
+            </p>
+          )}
 
-      <NewRequestModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        user={user}
-        onSuccess={fetchDashboard}
-      />
+          <div dir="rtl" className="w-[92%] mx-auto mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-8 space-y-6 min-w-0">
+              <ActiveRequests requests={requests} loading={loading} onEdit={setEditing} />
+              <CraftsmanOffers offers={offers} onAcceptOffer={handleAcceptOffer} loading={loading} />
+            </div>
+
+            <aside className="lg:col-span-4 space-y-6">
+              <QuickActions area={data?.area} />
+              <GoldenGuarantee />
+              <MaintenanceTips />
+            </aside>
+          </div>
+        </>
+      )}
+
+      {editing && (
+        <EditRequestModal
+          order={editing}
+          onClose={() => setEditing(null)}
+          onSaved={(msg) => {
+            setEditing(null);
+            setNotice(msg);
+            setTimeout(() => setNotice(""), 4000);
+            reload();
+          }}
+        />
+      )}
     </div>
   );
 };

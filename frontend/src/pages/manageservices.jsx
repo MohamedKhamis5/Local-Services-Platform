@@ -7,20 +7,23 @@ import ServicesToolbar from "../components/manage-services/ServicesToolbar";
 import FixedServiceCard from "../components/manage-services/FixedServiceCard";
 import ServiceFormModal from "../components/manage-services/ServiceFormModal";
 
-import fixedServices, { serviceCategories } from "../data/fixedServices";
-import { currency } from "../data/orders";
+import { serviceCategories } from "../data/fixedServices";
+import { CURRENCY } from "../config/locale";
+import { ErrorState } from "../components/common/States";
+import { api, errorMessage } from "../lib/api";
+import { useApi } from "../lib/useApi";
 
-const STORAGE_KEY = "maharty_fixed_services";
+const FIELDS = ["title", "category", "description", "price", "duration", "warranty", "includes"];
+const pickFields = (form) => Object.fromEntries(FIELDS.map((k) => [k, form[k]]));
 
+// إدارة الخدمات الثابتة — CRUD على /api/pro/fixed-services
 const ManageServices = () => {
-  const [services, setServices] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : fixedServices;
-    } catch {
-      return fixedServices;
-    }
-  });
+  const { data: dashboard } = useApi("/api/pro/dashboard");
+  const [services, setServices] = useState([]);
+  const [loadError, setLoadError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
@@ -28,33 +31,26 @@ const ManageServices = () => {
   const [editing, setEditing] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/craftsman/services", {
-      credentials: "include",
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && Array.isArray(data.services) && data.services.length > 0) {
-          setServices(data.services);
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.services));
-          } catch {}
-        }
-      })
-      .catch(() => {});
-  }, []);
+    let alive = true;
+    api("/api/pro/fixed-services").then((res) => {
+      if (!alive) return;
+      if (res.ok) setServices(res.data.services || []);
+      else setLoadError(errorMessage(res, "تعذر تحميل الخدمات"));
+      setLoading(false);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [attempt]);
 
-  const syncServices = (next) => {
-    setServices(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {}
-    fetch("http://localhost:3000/api/craftsman/services", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ services: next }),
-    }).catch(() => {});
+  const retry = () => {
+    setLoadError("");
+    setLoading(true);
+    setAttempt((n) => n + 1);
   };
+
+  const replaceOne = (service) =>
+    setServices((list) => list.map((s) => (s.id === service.id ? service : s)));
 
   const categoryName = (key) => {
     const c = serviceCategories.find((x) => x.key === key);
@@ -64,18 +60,15 @@ const ManageServices = () => {
   // الإحصائيات
   const stats = {
     active: services.filter((s) => s.active).length,
-    bookings: services.reduce((sum, s) => sum + s.bookings, 0),
-    earnings: services.reduce((sum, s) => sum + s.price * s.bookings, 0),
+    bookings: services.reduce((sum, s) => sum + (s.bookings || 0), 0),
+    earnings: services.reduce((sum, s) => sum + s.price * (s.bookings || 0), 0),
   };
 
-  // التابات مع العدد
+  // التابات مع العدد (الكل + التصنيفات اللي فيها خدمات)
   const tabs = [{ key: "all", name: "جميع الخدمات", count: services.length }];
   serviceCategories.forEach((c) => {
-    tabs.push({
-      key: c.key,
-      name: c.name,
-      count: services.filter((s) => s.category === c.key).length,
-    });
+    const count = services.filter((s) => s.category === c.key).length;
+    if (count || category === c.key) tabs.push({ key: c.key, name: c.name, count });
   });
 
   // الفلترة
@@ -88,54 +81,83 @@ const ManageServices = () => {
     const text = (
       s.title +
       " " +
-      s.description +
+      (s.description || "") +
       " " +
       (s.includes || []).join(" ")
     ).toLowerCase();
     return text.includes(word);
   });
 
-  const toggle = (id) => {
-    syncServices(
-      services.map((s) => (s.id === id ? { ...s, active: !s.active } : s))
-    );
+  const toggle = async (id) => {
+    const current = services.find((s) => s.id === id);
+    if (!current) return;
+    const res = await api(`/api/pro/fixed-services/${id}`, {
+      method: "PATCH",
+      body: { active: !current.active },
+    });
+    if (res.ok) replaceOne(res.data.service);
+    else setNotice(errorMessage(res, "تعذر تغيير حالة الخدمة"));
   };
 
-  const remove = (service) => {
+  const remove = async (service) => {
     if (!window.confirm("متأكد إنك عايز تحذف خدمة: " + service.title + "؟"))
       return;
-    syncServices(services.filter((s) => s.id !== service.id));
+    const res = await api(`/api/pro/fixed-services/${service.id}`, { method: "DELETE" });
+    if (res.ok) setServices((list) => list.filter((s) => s.id !== service.id));
+    else setNotice(errorMessage(res, "تعذر حذف الخدمة"));
   };
 
-  const save = (form) => {
-    if (editing === "new") {
-      const newService = { ...form, id: Date.now(), bookings: 0, active: true };
-      syncServices([newService, ...services]);
-    } else {
-      syncServices(services.map((s) => (s.id === form.id ? form : s)));
-    }
+  // يرجّع رسالة خطأ للنافذة أو null
+  const save = async (form) => {
+    const isNew = editing === "new";
+    const res = await api(
+      isNew ? "/api/pro/fixed-services" : `/api/pro/fixed-services/${form.id}`,
+      { method: isNew ? "POST" : "PATCH", body: pickFields(form) }
+    );
+    if (!res.ok) return errorMessage(res, "تعذر حفظ الخدمة");
+    if (isNew) setServices((list) => [res.data.service, ...list]);
+    else replaceOne(res.data.service);
     setEditing(null);
+    setNotice(isNew ? "تمت إضافة الخدمة" : "تم حفظ التعديلات");
+    return null;
   };
 
-  // النصيحة الذكية: أي خدمة ضمانها أقل من 30 يوم نخليه 30
-  const applyTip = () => {
-    const count = services.filter((s) => s.warranty < 30).length;
-    if (count === 0) {
-      alert("كل خدماتك عليها ضمان 30 يوما أو أكثر بالفعل 👌");
+  // النصيحة الذكية (قرار 13): أي خدمة ضمانها أقل من 30 يوم نخليه 30
+  const applyTip = async () => {
+    const targets = services.filter((s) => s.warranty < 30);
+    if (targets.length === 0) {
+      setNotice("كل خدماتك عليها ضمان 30 يومًا أو أكثر بالفعل 👌");
       return;
     }
-    syncServices(
-      services.map((s) => (s.warranty < 30 ? { ...s, warranty: 30 } : s))
+    const results = await Promise.all(
+      targets.map((s) =>
+        api(`/api/pro/fixed-services/${s.id}`, { method: "PATCH", body: { warranty: 30 } })
+      )
     );
-    alert("تم رفع الضمان إلى 30 يوما في " + count + " خدمة");
+    const done = results.filter((r) => r.ok);
+    done.forEach((r) => replaceOne(r.data.service));
+    setNotice(
+      done.length === targets.length
+        ? `تم رفع الضمان إلى 30 يومًا في ${done.length} خدمة`
+        : `تم التحديث في ${done.length} من ${targets.length} خدمة، حاول مرة أخرى للباقي`
+    );
   };
 
   return (
-    <div dir="rtl" className="bg-[#F7F9FC] min-h-screen px-4 py-8">
+    <div dir="rtl" className="bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-4 py-8">
       <div className="max-w-7xl mx-auto flex flex-col gap-6">
+        {notice && (
+          <div className="bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 text-sm rounded-2xl px-4 py-3 flex justify-between">
+            <span>{notice}</span>
+            <button type="button" onClick={() => setNotice("")} className="cursor-pointer">
+              ✕
+            </button>
+          </div>
+        )}
+
         <ServicesHeader onAdd={() => setEditing("new")} />
 
-        <ServicesStats stats={stats} currency={currency} />
+        <ServicesStats stats={stats} acceptance={dashboard?.stats?.acceptance} currency={CURRENCY} />
 
         <SmartTip onApply={applyTip} />
 
@@ -155,7 +177,7 @@ const ManageServices = () => {
               key={s.id}
               service={s}
               categoryName={categoryName(s.category)}
-              currency={currency}
+              currency={CURRENCY}
               onToggle={toggle}
               onEdit={setEditing}
               onDelete={remove}
@@ -163,9 +185,11 @@ const ManageServices = () => {
           ))}
         </div>
 
-        {shown.length === 0 && (
-          <div className="bg-white rounded-3xl p-10 text-center text-slate-500">
-            لا توجد خدمات تطابق البحث الحالي
+        {loadError && <ErrorState message={loadError} onRetry={retry} />}
+
+        {!loading && !loadError && shown.length === 0 && (
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400">
+            {services.length ? "لا توجد خدمات تطابق البحث الحالي" : "لسه مضفتش أي خدمة ثابتة — ابدأ بزرار الإضافة"}
           </div>
         )}
       </div>

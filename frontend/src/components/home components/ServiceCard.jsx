@@ -1,22 +1,30 @@
-const ServiceCard = ({ logo, title, overview, count }) => {
+import { Link } from "react-router-dom";
+
+// كارت تصنيف في الرئيسية ← /services/:category
+const ServiceCard = ({ slug, Icon, color, title, overview, count, loading }) => {
   return (
-    <div className="bg-white w-full h-full rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between text-right border border-slate-100">
+    <Link
+      to={`/services/${slug}`}
+      className="group bg-white dark:bg-slate-900 w-full h-full rounded-3xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between text-right border border-slate-100 dark:border-slate-800"
+    >
       <div>
-        <div className="w-16 h-16 rounded-2xl bg-[#e3ecff] flex items-center justify-center mb-5">
-          <p className="text-2xl"> {logo}</p>
+        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-2xl ${color}`}>
+          <Icon />
         </div>
-
-        <h3 className="text-xl font-bold text-[#0f172a] mb-3">{title}</h3>
-
-        <p className="text-slate-500 text-sm leading-relaxed mb-6">
-          {overview}
-        </p>
+        <h3 className="text-lg font-bold text-[#0f172a] dark:text-slate-100 mb-2 group-hover:text-[#006591] dark:group-hover:text-sky-300">{title}</h3>
+        <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">{overview}</p>
       </div>
 
-      <div className="w-full py-2.5 px-4 rounded-full bg-[#eaf1ff] text-[#0c6c8d] font-bold text-sm text-center">
-        +{count} مهني متاح
+      <div className="w-full py-2.5 px-4 rounded-full bg-[#eaf1ff] dark:bg-sky-500/10 text-[#0c6c8d] dark:text-sky-400 font-bold text-sm text-center">
+        {loading ? (
+          <span className="inline-block w-20 h-3 rounded bg-sky-100 dark:bg-sky-500/15 animate-pulse align-middle" aria-hidden="true" />
+        ) : count ? (
+          `${Number(count).toLocaleString("ar-EG")} مهني متاح`
+        ) : (
+          "اطلب الخدمة واستقبل العروض"
+        )}
       </div>
-    </div>
+    </Link>
   );
 };
 

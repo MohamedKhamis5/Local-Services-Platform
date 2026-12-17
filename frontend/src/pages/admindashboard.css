@@ -16,3 +16,15 @@
   border-radius: 10px;
 }
 
+html.dark .adminPage {
+  background: #020617;
+}
+
+html.dark .adminPage .card {
+  background: #0f172a;
+  box-shadow: 0 0 0 1px #1e293b;
+}
+
+html.dark .adminPage .chip {
+  background: #1e293b;
+}

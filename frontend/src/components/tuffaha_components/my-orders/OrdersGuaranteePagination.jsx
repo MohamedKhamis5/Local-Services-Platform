@@ -44,13 +44,13 @@ const OrdersGuaranteePagination = ({
 
       {/* شريط الترقيم Pagination */}
       {totalItems > 0 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
           <p>
             عرض{" "}
-            <strong className="text-slate-800">
+            <strong className="text-slate-800 dark:text-slate-200">
               {showingFrom} - {showingTo}
             </strong>{" "}
-            من إجمالي <strong className="text-slate-800">{totalItems}</strong>{" "}
+            من إجمالي <strong className="text-slate-800 dark:text-slate-200">{totalItems}</strong>{" "}
             طلبات صيانة
           </p>
 
@@ -59,7 +59,8 @@ const OrdersGuaranteePagination = ({
               type="button"
               disabled={currentPage === 1}
               onClick={() => onPageChange(currentPage - 1)}
-              className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 disabled:opacity-40 hover:bg-slate-50 cursor-pointer"
+              aria-label="الصفحة السابقة"
+              className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
             >
               <LuChevronRight />
             </button>
@@ -69,10 +70,12 @@ const OrdersGuaranteePagination = ({
                 key={page}
                 type="button"
                 onClick={() => onPageChange(page)}
+                aria-label={`الصفحة ${page}`}
+                aria-current={currentPage === page ? "page" : undefined}
                 className={`w-8 h-8 rounded-lg text-xs font-extrabold transition cursor-pointer ${
                   currentPage === page
-                    ? "bg-[#025988] text-white shadow-xs"
-                    : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                    ? "bg-[#025988] dark:bg-[#0077a8] text-white shadow-xs"
+                    : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                 }`}
               >
                 {page}
@@ -83,7 +86,8 @@ const OrdersGuaranteePagination = ({
               type="button"
               disabled={currentPage === totalPages}
               onClick={() => onPageChange(currentPage + 1)}
-              className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 disabled:opacity-40 hover:bg-slate-50 cursor-pointer"
+              aria-label="الصفحة التالية"
+              className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
             >
               <LuChevronLeft />
             </button>

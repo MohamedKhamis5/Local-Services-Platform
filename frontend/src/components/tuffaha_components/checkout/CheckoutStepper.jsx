@@ -10,7 +10,7 @@ const CheckoutStepper = ({ currentStep = 2 }) => {
   return (
     <div
       dir="rtl"
-      className="bg-white rounded-2xl border border-slate-100 px-6 py-4 shadow-2xs mb-6"
+      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 px-6 py-4 shadow-2xs mb-6"
     >
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto">
         {steps.map((step, idx) => {
@@ -25,8 +25,8 @@ const CheckoutStepper = ({ currentStep = 2 }) => {
                     isDone
                       ? "bg-emerald-500 text-white"
                       : isActive
-                      ? "bg-[#0284c7] text-white ring-4 ring-sky-100"
-                      : "bg-slate-100 text-slate-400"
+                      ? "bg-[#0369a1] text-white ring-4 ring-sky-100 dark:ring-sky-500/25"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
                   }`}
                 >
                   {isDone ? <LuCheck className="text-sm" /> : step.num}
@@ -35,14 +35,14 @@ const CheckoutStepper = ({ currentStep = 2 }) => {
                 <div className="text-right">
                   <div
                     className={`text-[10px] font-bold ${
-                      isActive ? "text-[#0284c7]" : "text-slate-400"
+                      isActive ? "text-[#0369a1] dark:text-sky-400" : "text-slate-600 dark:text-slate-400"
                     }`}
                   >
                     {step.label}
                   </div>
                   <div
                     className={`text-xs font-extrabold ${
-                      isDone || isActive ? "text-slate-900" : "text-slate-400"
+                      isDone || isActive ? "text-slate-900 dark:text-slate-100" : "text-slate-600 dark:text-slate-400"
                     }`}
                   >
                     {step.title}
@@ -53,7 +53,7 @@ const CheckoutStepper = ({ currentStep = 2 }) => {
               {idx < steps.length - 1 && (
                 <div
                   className={`hidden sm:block h-0.5 flex-1 mx-2 rounded-full ${
-                    isDone ? "bg-emerald-400" : "bg-slate-200"
+                    isDone ? "bg-emerald-400" : "bg-slate-200 dark:bg-slate-700"
                   }`}
                 />
               )}

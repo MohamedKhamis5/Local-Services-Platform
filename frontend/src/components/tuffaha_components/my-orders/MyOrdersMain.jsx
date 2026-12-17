@@ -1,17 +1,23 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import OrdersHeaderStats from "./OrdersHeaderStats";
 import OrdersFilterBar from "./OrdersFilterBar";
 import OrderCard from "./OrderCard";
 import OrderOffersModal from "./OrderOffersModal";
 import OrdersGuaranteePagination from "./OrdersGuaranteePagination";
+import ReviewFormModal from "../../reviews/ReviewFormModal";
+import OpenDisputeModal from "../../disputes/OpenDisputeModal";
+import { ErrorState } from "../../common/States";
+import { api, errorMessage } from "../../../lib/api";
+import { useApi } from "../../../lib/useApi";
+import { orderCode } from "../../../lib/orders";
 
 const ITEMS_PER_PAGE = 4;
 
-const MyOrdersMain = ({ log }) => {
+const MyOrdersMain = () => {
   const navigate = useNavigate();
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, reload } = useApi("/api/orders/my", "تعذر تحميل طلباتك");
+  const orders = useMemo(() => data?.orders || [], [data]);
 
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -21,30 +27,14 @@ const MyOrdersMain = ({ log }) => {
 
   const [selectedOrderForOffers, setSelectedOrderForOffers] = useState(null);
   const [acceptingOfferId, setAcceptingOfferId] = useState(null);
+  const [ratingOrder, setRatingOrder] = useState(null);
+  const [reportingOrder, setReportingOrder] = useState(null);
+  const [notice, setNotice] = useState("");
 
-  const fetchMyOrders = useCallback(async () => {
-    if (!log) {
-      setLoading(false);
-      return;
-    }
-    try {
-      const res = await fetch("http://localhost:3000/api/orders/my", {
-        credentials: "include",
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setOrders(data.orders || []);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }, [log]);
-
-  useEffect(() => {
-    fetchMyOrders();
-  }, [fetchMyOrders]);
+  const flash = (text) => {
+    setNotice(text);
+    setTimeout(() => setNotice(""), 4000);
+  };
 
   const counts = useMemo(() => {
     return {
@@ -84,7 +74,7 @@ const MyOrdersMain = ({ log }) => {
     if (searchQuery.trim()) {
       const q = searchQuery.trim().toLowerCase();
       list = list.filter((o) => {
-        const code = `mh-${String(o._id).slice(-4).toLowerCase()}`;
+        const code = orderCode(o._id).toLowerCase();
         return (
           o.title?.toLowerCase().includes(q) ||
           o.location?.toLowerCase().includes(q) ||
@@ -102,9 +92,11 @@ const MyOrdersMain = ({ log }) => {
     return list;
   }, [orders, activeTab, searchQuery, sortBy]);
 
-  useEffect(() => {
+  // أي تغيير في التبويب أو البحث أو الترتيب بيرجّع لأول صفحة
+  const resetPage = (setter) => (value) => {
+    setter(value);
     setCurrentPage(1);
-  }, [activeTab, searchQuery, sortBy]);
+  };
 
   const totalPages = Math.max(
     1,
@@ -124,66 +116,43 @@ const MyOrdersMain = ({ log }) => {
     }
 
     setAcceptingOfferId(offerId);
-    try {
-      const res = await fetch(
-        `http://localhost:3000/api/offers/${offerId}/accept`,
-        {
-          method: "PATCH",
-          credentials: "include",
-        }
-      );
-      if (res.ok) {
-        await fetchMyOrders();
-        setSelectedOrderForOffers(null);
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setAcceptingOfferId(null);
+    const res = await api(`/api/offers/${offerId}/accept`, { method: "PATCH" });
+    setAcceptingOfferId(null);
+    if (res.ok) {
+      reload();
+      setSelectedOrderForOffers(null);
     }
   };
 
   const handleCancelOrder = async (orderId) => {
-    try {
-      const res = await fetch(
-        `http://localhost:3000/api/orders/${orderId}/cancel`,
-        {
-          method: "PATCH",
-          credentials: "include",
-        }
-      );
-      if (res.ok) {
-        await fetchMyOrders();
-      }
-    } catch (err) {
-      console.error(err);
-    }
+    if (!window.confirm("متأكد إنك عايز تلغي الطلب؟")) return;
+    const res = await api(`/api/orders/${orderId}/cancel`, { method: "PATCH" });
+    if (res.ok) reload();
+    else flash(errorMessage(res, "تعذر إلغاء الطلب"));
   };
 
-  const handleRateOrder = async (orderId) => {
-    try {
-      const res = await fetch(
-        `http://localhost:3000/api/orders/${orderId}/rate`,
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            rating: 5,
-            reviewComment: "عمل متقن، التزام تام بالموعد والنظافة",
-          }),
-          credentials: "include",
-        }
-      );
-      if (res.ok) {
-        await fetchMyOrders();
-      }
-    } catch (err) {
-      console.error(err);
+  // بعد نشر التقييم من النموذج الكامل (نجوم + تقييمات فرعية + صور)
+  const handleReviewDone = (message) => {
+    setRatingOrder(null);
+    flash(message || "شكرًا لتقييمك!");
+    reload();
+  };
+
+  // تأكيد إنهاء العمل ← المبلغ المحجوز يتحول للفني
+  const handleConfirm = async (order) => {
+    if (!window.confirm(`تأكيد إن "${order.title}" اتنفذ بالكامل؟ هيتم تحويل المستحقات للفني.`)) return;
+    const res = await api(`/api/orders/${order._id}/confirm-completion`, { method: "PATCH" });
+    if (res.ok) {
+      flash(res.data.message);
+      reload();
+      if (!order.rating) setRatingOrder(order);
+    } else {
+      flash(errorMessage(res, "تعذر تأكيد الإنهاء"));
     }
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#F8FAFC] pt-8 pb-14">
+    <div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 pt-8 pb-14">
       <div className="w-[92%] mx-auto">
         <OrdersHeaderStats
           stats={stats}
@@ -195,31 +164,39 @@ const MyOrdersMain = ({ log }) => {
 
         <OrdersFilterBar
           activeTab={activeTab}
-          setActiveTab={setActiveTab}
+          setActiveTab={resetPage(setActiveTab)}
           counts={counts}
           searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
+          setSearchQuery={resetPage(setSearchQuery)}
           sortBy={sortBy}
-          setSortBy={setSortBy}
+          setSortBy={resetPage(setSortBy)}
           viewMode={viewMode}
           setViewMode={setViewMode}
         />
 
-        {loading ? (
-          <div className="bg-white rounded-3xl border border-slate-100 p-12 text-center text-sm text-slate-400">
+        {notice && (
+          <div className="mb-4 bg-sky-50 dark:bg-sky-500/10 text-[#025988] dark:text-sky-400 text-sm font-semibold rounded-2xl px-4 py-3">
+            {notice}
+          </div>
+        )}
+
+        {loading && !data ? (
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-12 text-center text-sm text-slate-600 dark:text-slate-400">
             جاري تحميل طلبات الصيانة الخاصة بك...
           </div>
+        ) : error ? (
+          <ErrorState message={error} onRetry={reload} />
         ) : paginatedOrders.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-dashed border-slate-200 p-12 text-center space-y-3">
-            <p className="text-base font-extrabold text-slate-800">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 p-12 text-center space-y-3">
+            <p className="text-base font-extrabold text-slate-800 dark:text-slate-200">
               لا توجد طلبات مطابقة للبحث أو التصنيف الحالي
             </p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               يمكنك إنشاء طلب صيانة جديد الآن أو تغيير فلتر العرض.
             </p>
             <Link
               to="/create-request"
-              className="inline-block mt-2 px-6 py-2.5 rounded-xl bg-[#ff6b00] hover:bg-[#e55f00] text-white text-xs font-extrabold transition"
+              className="inline-block mt-2 px-6 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-extrabold transition"
             >
               + تقديم طلب صيانة جديد
             </Link>
@@ -236,7 +213,9 @@ const MyOrdersMain = ({ log }) => {
                 order={order}
                 onOpenOffers={(ord) => setSelectedOrderForOffers(ord)}
                 onCancelOrder={handleCancelOrder}
-                onRateOrder={handleRateOrder}
+                onRateOrder={setRatingOrder}
+                onConfirm={handleConfirm}
+                onReport={setReportingOrder}
               />
             ))}
           </div>
@@ -265,6 +244,26 @@ const MyOrdersMain = ({ log }) => {
         onAcceptOffer={handleAcceptOffer}
         acceptingOfferId={acceptingOfferId}
       />
+
+      {ratingOrder && (
+        <ReviewFormModal
+          order={ratingOrder}
+          onClose={() => setRatingOrder(null)}
+          onDone={handleReviewDone}
+        />
+      )}
+
+      {reportingOrder && (
+        <OpenDisputeModal
+          order={reportingOrder}
+          onClose={() => setReportingOrder(null)}
+          onDone={(message) => {
+            setReportingOrder(null);
+            flash(message);
+            reload();
+          }}
+        />
+      )}
     </div>
   );
 };

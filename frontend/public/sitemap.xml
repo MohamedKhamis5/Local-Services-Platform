@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- https://maharty.example.com دومين مؤقت: بيتبدل تلقائيًا وقت الـ build بقيمة VITE_SITE_URL أو دومين Vercel.
+     لو هتعدل بإيدك، بدّله بالدومين النهائي هنا وفي robots.txt و llms.txt و index.html -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://maharty.example.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://maharty.example.com/services</loc><priority>0.9</priority></url>
+  <url><loc>https://maharty.example.com/services/plumbing</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/services/electricity</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/services/cooling</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/services/carpentry</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/services/paint</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/services/devices</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/services/cleaning</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/services/gardening</loc><priority>0.8</priority></url>
+  <url><loc>https://maharty.example.com/join</loc><priority>0.7</priority></url>
+  <url><loc>https://maharty.example.com/about</loc><priority>0.6</priority></url>
+  <url><loc>https://maharty.example.com/faq</loc><priority>0.6</priority></url>
+  <url><loc>https://maharty.example.com/signup</loc><priority>0.5</priority></url>
+  <url><loc>https://maharty.example.com/login</loc><priority>0.4</priority></url>
+  <url><loc>https://maharty.example.com/terms</loc><priority>0.3</priority></url>
+</urlset>

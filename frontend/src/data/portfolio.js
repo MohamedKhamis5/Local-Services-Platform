@@ -1,74 +1,13 @@
-// بيانات تجريبية لمعرض الأعمال (لحد ما نربطها بالباك إند)
+// بيانات تجريبية تظهر فقط لو السيرفر مش متاح (وضع العرض بدون اتصال)
 // url فاضي = مفيش صورة لسه، فبيظهر مكانها مربع رمادي
+import { CATEGORIES } from "../config/categories";
 
-export const portfolioCategories = [
-  { key: "cooling", name: "تكييف وتبريد" },
-  { key: "plumbing", name: "سباكة وتمديدات" },
-  { key: "electricity", name: "كهرباء وإنارة" },
-];
+// نفس التصنيفات الـ 8 الموحدة في المنصة
+export const portfolioCategories = CATEGORIES.map((c) => ({ key: c.key, name: c.label }));
 
 // ألوان الشارة اللي فوق يمين الكارت
 export const badgeColors = {
-  orange: "bg-orange-100 text-orange-700",
-  sky: "bg-sky-50 text-[#00658f]",
-  slate: "bg-slate-100 text-slate-600",
+  orange: "bg-orange-100 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400",
+  sky: "bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400",
+  slate: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300",
 };
-
-const projects = [
-  {
-    id: 1,
-    title: "معالجة تسريب مياه مخفي وتركيب خلاط دش مدفون",
-    description:
-      "تم فحص التسريب بدون تكسير عشوائي باستخدام الكاميرا الحرارية الصوتية، واستبدال الأكواع المتضررة بمحابس إيطالية أصلية ذات ضمان 5 سنوات مع اختبار الضغط بالنيتروجين.",
-    category: "plumbing",
-    location: "فيلا النرجس، الرياض",
-    date: "14 فبراير 2025",
-    duration: "3 ساعات ونصف",
-    badge: { text: "مثبت بمقدمة الحساب", color: "orange" },
-    images: [
-      { url: "", label: "قبل الإصلاح" },
-      { url: "", label: "بعد الإنجاز" },
-    ],
-  },
-  {
-    id: 2,
-    title: "غسيل وصيانة متكاملة لـ 4 وحدات كونسيلد مع تعبئة فريون R410A",
-    description:
-      "غسيل كيميائي آمن للمبخرات ومجاري الهواء لمنع الروائح، تسليك مجاري تصريف التكثيف المسدودة، وضبط ضغط غاز الفريون الأمريكي R410A لرفع كفاءة التبريد في درجات الحرارة العالية.",
-    category: "cooling",
-    location: "حي حطين، الرياض",
-    date: "02 فبراير 2025",
-    duration: "ساعتان و15 دقيقة",
-    badge: { text: "★ 5.0 (تقييم موثق)", color: "orange" },
-    images: [
-      { url: "", label: "قبل التنظيف" },
-      { url: "", label: "بعد الغسيل والتعبئة" },
-    ],
-  },
-  {
-    id: 3,
-    title: "تجديد لوحة قواطع شنايدر وتوزيع الأحمال الكهربائية",
-    description:
-      "إعادة تنظيم الكوابل والأسلاك المتشابكة، استبدال القواطع القديمة بمنظومة شنايدر الذكية للحماية من زيادة الحمل، وفحص التوصيل الأرضي لسلامة الأجهزة الحساسة.",
-    category: "electricity",
-    location: "حي الصحافة، الرياض",
-    date: "26 يناير 2025",
-    duration: "5 ساعات عمل",
-    badge: { text: "فحص كود البناء", color: "slate" },
-    images: [{ url: "", label: "هندسة كهربائية معتمدة" }],
-  },
-  {
-    id: 4,
-    title: "تغيير مضخة مياه منزلية وتركيب جهاز ضغط أوتوماتيكي",
-    description:
-      "إزالة الدينمو الصاخب التالف وتثبيت مضخة إيطالية صامتة 1 حصان مع جهاز فلوماتك (Electronic Pressure Controller) لانتظام تدفق المياه لكافة دورات المياه العلوية.",
-    category: "plumbing",
-    location: "حي الياسمين، الرياض",
-    date: "18 يناير 2025",
-    duration: "ساعتان فقط",
-    badge: { text: "ضمان التركيب سنتان", color: "slate" },
-    images: [{ url: "", label: "تمديد مضخات أوتوماتيكية" }],
-  },
-];
-
-export default projects;

@@ -8,14 +8,14 @@ import {
 }
 
 from "react-icons/lu";
-import { num } from "../dashboard/helpers.jsx";
+import { num } from "../dashboard/format.js";
 import { statusColor } from "./usersdata.js";
 
 const Badge = ({ type, text }) => {
   return (
     <span className={
         "text-[10px] font-bold px-2 py-1 rounded-lg " +
-        (statusColor[type] || "bg-slate-100 text-slate-500")
+        (statusColor[type] || "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400")
       }
     >
       {text}
@@ -50,11 +50,12 @@ const Row = ({
   };
 
   return (
-    <tr className="border-t border-slate-100 hover:bg-slate-50/60">
+    <tr className="border-t border-slate-100 dark:border-slate-800 hover:bg-slate-50/60 dark:hover:bg-slate-800">
       <td className="px-3 py-3">
         <input
           type="checkbox"
           checked={checked}
+          aria-label={`تحديد ${u.name}`}
           onChange={() => onCheck(u.id)}
           className="cursor-pointer"
         />
@@ -62,22 +63,22 @@ const Row = ({
 
       <td className="px-3 py-3">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-extrabold">
+          <div className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center font-extrabold">
             {(u.name || "").trim().charAt(0)}
           </div>
 
           <div>
-            <div className="text-sm font-bold text-slate-800">{u.name}</div>
-            <div className="text-[11px] text-slate-400">{u.phone}</div>
+            <div className="text-sm font-bold text-slate-800 dark:text-slate-200">{u.name}</div>
+            <div className="text-[11px] text-slate-600 dark:text-slate-400">{u.phone}</div>
           </div>
         </div>
       </td>
 
-      <td className="px-3 py-3 text-xs text-slate-600">{u.roleText}</td>
-      <td className="px-3 py-3 text-xs text-slate-600">{u.job}</td>
-      <td className="px-3 py-3 text-xs text-slate-600">{u.area}</td>
+      <td className="px-3 py-3 text-xs text-slate-600 dark:text-slate-300">{u.roleText}</td>
+      <td className="px-3 py-3 text-xs text-slate-600 dark:text-slate-300">{u.job}</td>
+      <td className="px-3 py-3 text-xs text-slate-600 dark:text-slate-300">{u.area}</td>
 
-      <td className="px-3 py-3 text-xs font-bold text-slate-700">
+      <td className="px-3 py-3 text-xs font-bold text-slate-700 dark:text-slate-300">
         {num(u.balance)} {currency}
       </td>
 
@@ -85,14 +86,16 @@ const Row = ({
         <Badge type={u.statusType} text={u.status} />
       </td>
 
-      <td className="px-3 py-3 text-[11px] text-slate-400">{u.joined}</td>
+      <td className="px-3 py-3 text-[11px] text-slate-600 dark:text-slate-400">{u.joined}</td>
 
 
       <td className="px-3 py-3">
         <div className="relative flex items-center gap-1">
           <button
             onClick={() => setOpen(open ? null : u.id)}
-            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500 cursor-pointer"
+            aria-label={`إجراءات ${u.name}`}
+            aria-expanded={Boolean(open)}
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 cursor-pointer"
           >
             <LuEllipsisVertical />
           </button>
@@ -105,7 +108,7 @@ const Row = ({
                   setOpen(null);
                   onDetails(u);
                 }}
-                className="text-xs font-bold text-slate-700 px-2 py-2 rounded-lg hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                className="text-xs font-bold text-slate-700 dark:text-slate-300 px-2 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
               >
 
                 <LuEye />
@@ -117,7 +120,7 @@ const Row = ({
                     setOpen(null);
                     onAct(a, u);
                   }}
-                  className="text-xs font-bold text-slate-700 px-2 py-2 rounded-lg hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                  className="text-xs font-bold text-slate-700 dark:text-slate-300 px-2 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
                 >
                   {icon[a]} {label[a]}
                 </button>
@@ -127,10 +130,10 @@ const Row = ({
                   setOpen(null);
                   onCopy(u);
                 }}
-                className="text-xs font-bold text-slate-700 px-2 py-2 rounded-lg hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                className="text-xs font-bold text-slate-700 dark:text-slate-300 px-2 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
               >
                 <LuCopy />
-                نسخ رقم الجوال
+                نسخ رقم الموبايل
               </button>
             </div>
           )} 
@@ -158,17 +161,18 @@ const Table = ({
   return (
     <div className="card p-4 flex flex-col gap-3">
       <div className="overflow-x-auto">
-        <table className="w-full text-right">
+        <table className="w-full min-w-[820px] text-right">
           <thead>
-            <tr className="text-[11px] text-slate-400">
-              <th className="px-3 pb-2">
+            <tr className="text-[11px] text-slate-600 dark:text-slate-400">
+              <td className="px-3 pb-2">
                 <input
                   type="checkbox"
                   checked={every}
+                  aria-label="تحديد كل الحسابات المعروضة"
                   onChange={onCheckAll}
                   className="cursor-pointer"
                 />
-              </th>
+              </td>
 
               <th className="px-3 pb-2 font-normal">المستخدم</th>
               <th className="px-3 pb-2 font-normal">الدور</th>
@@ -199,7 +203,7 @@ const Table = ({
 
             {users.length === 0 && (
               <tr>
-                <td colSpan="9" className="text-center text-sm text-slate-400 py-10">
+                <td colSpan="9" className="text-center text-sm text-slate-600 dark:text-slate-400 py-10">
                   مفيش نتائج مطابقة للفلتر الحالي
                 </td>
               </tr>
@@ -209,11 +213,11 @@ const Table = ({
         </table>
       </div>
 
-      <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
-        <div className="flex items-center gap-2 text-[11px] text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-400">
           عرض
 
-          <select value={perPage}
+          <select aria-label="عدد الحسابات في الصفحة" value={perPage}
             onChange={(e) => setPerPage(Number(e.target.value))}
             className="chip px-2 py-1 bg-transparent cursor-pointer">
             <option value={5}>5</option>
@@ -225,25 +229,27 @@ const Table = ({
         </div>
 
         <div className="flex items-center gap-1">
-          <button onClick={() => goPage(page - 1)}
-            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer">
+          <button onClick={() => goPage(page - 1)} aria-label="الصفحة السابقة"
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer">
             <LuChevronRight />
           </button>
 
           {Array.from({ length: pages }).map((_, i) => (
             <button key={i}
               onClick={() => goPage(i + 1)}
+              aria-label={`الصفحة ${i + 1}`}
+              aria-current={page === i + 1 ? "page" : undefined}
               className={
                 "w-8 h-8 rounded-lg text-xs font-bold cursor-pointer " +
-                (page === i + 1 ? "bg-sky-500 text-white": "hover:bg-slate-100 text-slate-600")
+                (page === i + 1 ? "bg-sky-700 text-white": "hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300")
               }
             >
               {i + 1}
             </button>
           ))}
 
-          <button onClick={() => goPage(page + 1)}
-            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer" >
+          <button onClick={() => goPage(page + 1)} aria-label="الصفحة التالية"
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer" >
             <LuChevronLeft />
           </button>
         </div>

@@ -1,217 +1,221 @@
-import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { LuArrowRight, LuSend, LuInfo } from "react-icons/lu";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { LuArrowRight, LuInfo, LuSend, LuBadgeCheck } from "react-icons/lu";
 import Step1TitleCategory from "./Step1TitleCategory";
 import Step2ProblemDetails from "./Step2ProblemDetails";
 import Step3BudgetScheduleLocation from "./Step3BudgetScheduleLocation";
 import RequestSummarySidebar from "./RequestSummarySidebar";
+import { CATEGORY_KEYS } from "../../../config/categories";
+import { BUDGET_PRESETS, budgetLabel, budgetPayload, slotLabel } from "../../../config/requests";
+import { formatDate } from "../../../config/locale";
+import { api, errorMessage } from "../../../lib/api";
+import { useApi } from "../../../lib/useApi";
 
-const CreateRequestMain = ({ user, log }) => {
+// تاريخ اليوم بالتوقيت المحلي (YYYY-MM-DD) مش UTC
+const todayLocal = () => new Date().toLocaleDateString("en-CA");
+const DEFAULT_BUDGET = BUDGET_PRESETS.find((p) => p.key === "300-700");
+
+// إنشاء طلب خدمة (شاشة 10) — POST /api/services/post
+const CreateRequestMain = ({ user }) => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const today = todayLocal();
 
-  const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("plumbing");
+  // ?title= و ?date= و ?category= من الاستكشاف والملف العام، و ?urgent=1 من لوحة التحكم
+  const [title, setTitle] = useState(() => (searchParams.get("title") || "").slice(0, 120));
+  const [category, setCategory] = useState(() => {
+    const fromUrl = searchParams.get("category");
+    return CATEGORY_KEYS.includes(fromUrl) ? fromUrl : "plumbing";
+  });
   const [description, setDescription] = useState("");
-  const [images, setImages] = useState([]);
-  const [budget, setBudget] = useState("180");
-  const [date, setDate] = useState(() => new Date().toISOString().split("T")[0]);
-  const [timeSlot, setTimeSlot] = useState("صباحاً (8 ص - 12 م)");
-  const [isUrgent, setIsUrgent] = useState(false);
-  const [location, setLocation] = useState("");
-
-  const [submitting, setSubmitting] = useState(false);
+  const [media, setMedia] = useState([]);
+  const [budget, setBudget] = useState({ type: DEFAULT_BUDGET.type, min: DEFAULT_BUDGET.min, max: DEFAULT_BUDGET.max, amount: "" });
+  const [negotiable, setNegotiable] = useState(true);
+  const [pickedDate, setPickedDate] = useState(() => {
+    const fromUrl = searchParams.get("date") || "";
+    return /^\d{4}-\d{2}-\d{2}$/.test(fromUrl) && fromUrl >= today ? fromUrl : today;
+  });
+  const [timeSlot, setTimeSlot] = useState(searchParams.get("urgent") === "1" ? "urgent" : "morning");
+  const [pickedAddress, setPickedAddress] = useState(null);
+  const [submitting, setSubmitting] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const errorRef = useRef(null);
+
+  const { data, loading, error, reload, setData } = useApi("/api/user/addresses", "تعذر تحميل عناوينك المحفوظة");
+  const list = data?.addresses || [];
+  // العنوان الافتراضي لحد ما العميل يختار غيره
+  const address = list.find((a) => a._id === pickedAddress) || list.find((a) => a.isDefault) || list[0];
+
+  const urgent = timeSlot === "urgent";
+  const date = urgent ? today : pickedDate;
+  const budgetValid = budget.type !== "fixed" || Number(budget.amount) > 0;
+
+  // تحرير روابط المعاينة عند الخروج من الصفحة
+  const mediaRef = useRef(media);
+  useEffect(() => {
+    mediaRef.current = media;
+  }, [media]);
+  useEffect(() => () => mediaRef.current.forEach((m) => URL.revokeObjectURL(m.url)), []);
 
   useEffect(() => {
-    if (user?.city && !location) {
-      setLocation(`${user.city} - العنوان الرئيسي`);
-    }
-  }, [user, location]);
+    if (errorMsg) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [errorMsg]);
 
-  const calculateCompletion = () => {
-    let score = 20;
-    if (title.trim().length >= 5) score += 25;
-    if (description.trim().length >= 15) score += 25;
-    if (budget) score += 10;
-    if (location.trim()) score += 10;
-    if (images.length > 0) score += 10;
-    return Math.min(100, score);
+  const completion =
+    (title.trim().length >= 5 ? 20 : 0) +
+    (description.trim().length >= 15 ? 20 : 0) +
+    (media.length ? 15 : 0) +
+    (budgetValid ? 15 : 0) +
+    (date ? 15 : 0) +
+    (address ? 15 : 0);
+
+  const validate = (publish) => {
+    if (title.trim().length < 5) return "اكتب عنوانًا واضحًا للطلب (5 أحرف على الأقل)";
+    if (description.trim().length < (publish ? 15 : 1)) return publish ? "اوصف المشكلة في 15 حرفًا على الأقل" : "اكتب وصفًا ولو مختصرًا قبل حفظ المسودة";
+    if (!budgetValid) return "اكتب مبلغ الميزانية أو اختر نطاقًا";
+    if (!date || date < today) return "اختر تاريخ زيارة من النهارده فصاعدًا";
+    if (!address) return loading ? "استنى لحظة لحد ما عناوينك تتحمل" : "أضف عنوان تقديم الخدمة";
+    return "";
   };
 
-  const completion = calculateCompletion();
-
-  const handleSubmitRequest = async (e, isPublished = true) => {
-    if (e) e.preventDefault();
+  const submit = async (publish) => {
+    if (submitting) return;
     setErrorMsg("");
-
-    if (!log || !user?._id) {
-      navigate("/login");
+    const problem = validate(publish);
+    if (problem) {
+      setErrorMsg(problem);
       return;
     }
+    setSubmitting(publish ? "publish" : "draft");
+    const form = new FormData();
+    const fields = {
+      title: title.trim(),
+      category,
+      description: description.trim(),
+      ...budgetPayload(budget),
+      negotiable: String(negotiable && budget.type !== "inspection"),
+      date,
+      timeSlot,
+      addressId: address._id,
+      isPublished: String(publish),
+    };
+    Object.entries(fields).forEach(([key, value]) => form.append(key, value));
+    media.forEach((m) => form.append(m.kind === "video" ? "video" : "images", m.file));
 
-    if (!title.trim() || !description.trim()) {
-      setErrorMsg("يرجى إدخال عنوان الطلب ووصف المشكلة أولاً.");
+    const res = await api("/api/services/post", { method: "POST", form });
+    setSubmitting("");
+    if (!res.ok) {
+      setErrorMsg(res.status === 0 ? "تعذر الاتصال بالسيرفر، بياناتك لسه موجودة — حاول تاني" : errorMessage(res, "تعذر إرسال الطلب"));
       return;
     }
-
-    setSubmitting(true);
-    try {
-      const formData = new FormData();
-      formData.append("title", title.trim());
-      formData.append("category", category);
-      formData.append("description", description.trim());
-      formData.append("budget", budget || "150");
-      formData.append("date", date);
-      formData.append("time", timeSlot);
-      formData.append("location", location || user?.city || "غير محدد");
-      formData.append("isPublished", String(isPublished));
-      formData.append("isUrgent", String(isUrgent));
-
-      images.slice(0, 3).forEach((img) => {
-        if (img?.file) {
-          formData.append("images", img.file);
-        }
-      });
-
-      const res = await fetch("http://localhost:3000/api/services/post", {
-        method: "POST",
-        body: formData,
-        credentials: "include",
-      });
-
-      const data = await res.json();
-      if (res.ok) {
-        navigate("/dashboard");
-      } else {
-        setErrorMsg(data.message || "حدث خطأ أثناء إرسال الطلب.");
-      }
-    } catch (err) {
-      setErrorMsg("تعذر الاتصال بالسيرفر، تأكد من تشغيل الباك إند.");
-    } finally {
-      setSubmitting(false);
-    }
+    navigate("/dashboard");
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#F8FAFC] pb-14 pt-8">
-      <div className="w-[92%] mx-auto">
+    <div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 pb-14 pt-8">
+      <div className="w-[92%] max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
           <div className="text-right space-y-2">
-            <Link
-              to="/dashboard"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-[#0284c7] text-xs font-bold hover:bg-sky-100 transition"
-            >
-              <LuArrowRight className="text-sm" />
-              <span>العودة إلى لوحة التحكم</span>
+            <Link to="/dashboard" className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/10 text-[#0369a1] dark:text-sky-400 text-xs font-bold hover:bg-sky-100 dark:hover:bg-sky-500/25 transition">
+              <LuArrowRight /> العودة إلى لوحة التحكم
             </Link>
-
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              تقديم طلب خدمة وصيانة جديدة
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-2xl">
-              صف تفاصيل العطل وسنربطك بأفضل الفنيين المتخصصين في منطقتك لتلقي
-              عروض أسعار تنافسية خلال دقائق.
+            <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+              <LuBadgeCheck /> نموذج طلب خدمة فوري ومعتمد
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">تقديم طلب خدمة وصيانة جديدة</h1>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+              صف تفاصيل العطل، وطلبك هيظهر للمهنيين المعتمدين عشان يقدّموا لك عروض أسعار.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-100 px-5 py-3.5 shadow-xs flex items-center gap-3.5 shrink-0 self-start lg:self-center">
-            <div className="w-12 h-12 rounded-full border-4 border-[#0284c7] bg-sky-50/60 flex items-center justify-center text-xs font-extrabold text-[#025988]">
-              {completion}%
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 px-5 py-3.5 shadow-xs flex items-center gap-3.5 shrink-0 self-start lg:self-center">
+            <div
+              className="w-14 h-14 rounded-full flex items-center justify-center"
+              style={{ background: `conic-gradient(#0284c7 ${completion * 3.6}deg, var(--ring-track, #E0F2FE) 0deg)` }}
+              role="progressbar"
+              aria-valuenow={completion}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="اكتمال تفاصيل الطلب"
+            >
+              <span className="w-11 h-11 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center text-xs font-extrabold text-[#025988] dark:text-sky-400">{completion}%</span>
             </div>
             <div className="text-right">
-              <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                اكتمال تفاصيل الطلب
-              </div>
-              <div className="text-[11px] text-slate-400">
-                يزيد وضوح الطلب من دقة العروض
-              </div>
+              <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">اكتمال تفاصيل الطلب</div>
+              <div className="text-[11px] text-slate-600 dark:text-slate-400">يزيد وضوح الطلب من دقة العروض</div>
             </div>
           </div>
         </div>
 
         {errorMsg && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold">
+          <div ref={errorRef} role="alert" className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs sm:text-sm font-bold">
             {errorMsg}
           </div>
         )}
 
-        <form
-          onSubmit={(e) => handleSubmitRequest(e, true)}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-        >
-          <div className="lg:col-span-8 space-y-6">
-            <Step1TitleCategory
-              title={title}
-              setTitle={setTitle}
-              category={category}
-              setCategory={setCategory}
-            />
-
-            <Step2ProblemDetails
-              description={description}
-              setDescription={setDescription}
-              images={images}
-              setImages={setImages}
-            />
-
+        {/* div مش form: نافذة إضافة العنوان جواها form مستقل */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-8 space-y-6 min-w-0">
+            <Step1TitleCategory title={title} setTitle={setTitle} category={category} setCategory={setCategory} />
+            <Step2ProblemDetails description={description} setDescription={setDescription} media={media} setMedia={setMedia} />
             <Step3BudgetScheduleLocation
               budget={budget}
               setBudget={setBudget}
+              negotiable={negotiable}
+              setNegotiable={setNegotiable}
               date={date}
-              setDate={setDate}
+              setDate={setPickedDate}
+              minDate={today}
               timeSlot={timeSlot}
               setTimeSlot={setTimeSlot}
-              setIsUrgent={setIsUrgent}
-              location={location}
-              setLocation={setLocation}
-              userCity={user?.city}
+              addresses={{ list, loading, error, reload }}
+              addressId={address?._id}
+              setAddressId={setPickedAddress}
+              onAddressSaved={(all, saved) => {
+                setData({ addresses: all });
+                if (saved?._id) setPickedAddress(saved._id);
+              }}
+              defaultCity={user?.city}
             />
 
-            <div className="bg-white rounded-3xl border border-slate-100 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-xs text-slate-500 text-right">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 text-right">
                 <LuInfo className="text-amber-500 text-base shrink-0" />
-                <span>
-                  لن يتم خصم أي مبالغ الآن. الدفع يتم فقط بعد اعتمادك للعمل
-                  وتنفيذه.
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end shrink-0">
+                لن يتم خصم أي مبالغ الآن. الدفع بعد ما تختار العرض المناسب.
+              </p>
+              <div className="flex flex-col-reverse sm:flex-row items-stretch gap-2.5 w-full md:w-auto shrink-0">
                 <button
                   type="button"
-                  disabled={submitting}
-                  onClick={() => handleSubmitRequest(null, false)}
-                  className="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+                  disabled={Boolean(submitting)}
+                  onClick={() => submit(false)}
+                  className="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer disabled:opacity-60"
                 >
-                  حفظ كمسودة
+                  {submitting === "draft" ? "جاري الحفظ..." : "حفظ كمسودة"}
                 </button>
-
                 <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#ff6b00] hover:bg-[#e55f00] disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-orange-500/20 transition cursor-pointer"
+                  type="button"
+                  disabled={Boolean(submitting)}
+                  onClick={() => submit(true)}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-orange-500/20 transition cursor-pointer"
                 >
-                  <span>
-                    {submitting
-                      ? "جاري نشر الطلب..."
-                      : "نشر الطلب واستقبال العروض"}
-                  </span>
+                  {submitting === "publish" ? "جاري نشر الطلب..." : "نشر الطلب واستقبال العروض"}
                   <LuSend className="text-base" />
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 min-w-0">
             <RequestSummarySidebar
-              budget={budget}
-              date={date}
-              timeSlot={timeSlot}
               category={category}
-              location={location}
+              budgetText={budgetLabel(budget)}
+              dateText={date ? formatDate(`${date}T12:00:00`, { weekday: "long", day: "numeric", month: "long" }) : ""}
+              slotText={slotLabel(timeSlot)}
+              addressText={address ? [address.city, address.district].filter(Boolean).join(" - ") : ""}
+              urgent={urgent}
             />
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );

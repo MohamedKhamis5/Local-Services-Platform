@@ -14,8 +14,14 @@ npm install
 npm start        # node server.js — listens on port 3000
 ```
 
-Requirements: Node.js + a reachable MongoDB (connection is in `backend/db/db.js`).
-CORS allows only `http://localhost:5173` (the Vite frontend) with credentials.
+Requirements: Node.js 20.19+ and a reachable MongoDB. Copy `.env.example` to `.env` and fill in the values first.
+CORS allows only the origins in `CLIENT_URL` (default `http://localhost:5173`) with credentials.
+`GET /api/health` returns `{ "ok": true }` for hosting health checks.
+
+### Deploying
+
+Set the variables listed in `.env.example` on the host, with root directory `backend`, build command `npm ci` and start command `npm start`.
+Files in `uploads/` and `private/` are stored on the server's disk. On Railway, add a volume and set `STORAGE_DIR` to its mount path (for example `/data`), otherwise every deploy deletes them.
 
 ## 2. How authentication works
 

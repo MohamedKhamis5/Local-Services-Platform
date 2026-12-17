@@ -1,35 +1,3 @@
-import { useState } from "react";
-
-const num = (v) => {
-  if (v === undefined || v === null || v === "") return "-";
-
-  return Number(v).toLocaleString("en-US");
-};
-
-const dash = (v) => {
-  if (v === undefined || v === null || v === "") return "-";
-
-  return v;
-};
-
-const useToast = () => {
-  const [msg, setMsg] = useState("");
-
-  const show = (text) => {
-    setMsg(text);
-
-    setTimeout(() => setMsg(""), 2500);
-  };
-
-  const box = msg ? (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm rounded-xl px-5 py-3 z-[70]">
-      {msg}
-    </div>
-  ) : null;
-
-  return [box, show];
-};
-
 const StatTile = ({
   icon: Icon,color,title,value,note,noteColor,}) => {
   const hasNote = note !== undefined;
@@ -48,7 +16,7 @@ const StatTile = ({
       </div>
 
       <div className={hasNote ? "flex-1" : undefined}>
-        <div className="text-[11px] text-slate-500">
+        <div className="text-[11px] text-slate-600 dark:text-slate-400">
           {title}
         </div>
 
@@ -72,19 +40,23 @@ const StatTile = ({
   );
 };
 
-const Modal = ({ onClose, card, children }) => {
+// لو اتبعت onSubmit النافذة بتبقى form (زرار type="submit" مكانش بيعمل حاجة قبل كده)
+const Modal = ({ onClose, card, children, onSubmit }) => {
+  const Box = onSubmit ? "form" : "div";
   return (
     <div
-      className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+      className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50"
       onClick={onClose}
     >
-      <div
+      <Box
         className={card}
         onClick={(e) => e.stopPropagation()}
+        onSubmit={onSubmit}
+        dir="rtl"
       >
         {children}
-      </div>
+      </Box>
     </div>
   );
 };
-export { num, dash, useToast, StatTile, Modal };
+export { StatTile, Modal };

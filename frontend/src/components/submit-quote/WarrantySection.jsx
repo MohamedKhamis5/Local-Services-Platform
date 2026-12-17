@@ -4,12 +4,12 @@ import SectionTitle from "./SectionTitle";
 const options = [
   {
     days: 30,
-    text: "ضمان قياسي شامل لعدم حدوث أي تسريب جديد في الليات والمحبس.",
+    text: "ضمان قياسي لعدم تكرار نفس العطل بعد الإصلاح.",
     recommended: true,
   },
   {
     days: 60,
-    text: "ضمان موسع يرفع نسبة قبول عرضك لدى العميل بمقدار 40%.",
+    text: "ضمان موسع يطمّن العميل ويقوّي عرضك.",
   },
   {
     days: 90,
@@ -20,7 +20,7 @@ const options = [
 // القسم 3: فترة الضمان
 const WarrantySection = ({ value, onChange }) => {
   return (
-    <div className="bg-white rounded-3xl shadow-sm p-6">
+    <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-6">
       <SectionTitle
         num="3"
         title="فترة الضمان المقدمة على الإصلاح"
@@ -38,21 +38,21 @@ const WarrantySection = ({ value, onChange }) => {
               onClick={() => onChange("warranty", o.days)}
               className={
                 "relative text-right rounded-2xl p-4 border-2 cursor-pointer " +
-                (active ? "border-[#00658f] bg-sky-50" : "border-transparent bg-[#F0F3FF]")
+                (active ? "border-[#00658f] dark:border-sky-500 bg-sky-50 dark:bg-sky-500/10" : "border-transparent bg-[#F0F3FF] dark:bg-slate-800")
               }
             >
               {o.recommended && (
-                <span className="absolute -top-2.5 left-3 bg-orange-500 text-white text-[10px] px-2 py-0.5 rounded-md">
+                <span className="absolute -top-2.5 left-3 bg-[#C2410C] text-white text-[10px] px-2 py-0.5 rounded-md">
                   الموصى به
                 </span>
               )}
 
-              <div className="flex items-center gap-1.5 text-xl font-bold text-[#111C2D] mb-2">
-                <LuBadgeCheck className={active ? "text-[#00658f]" : "text-slate-400"} />
+              <div className="flex items-center gap-1.5 text-xl font-bold text-[#111C2D] dark:text-slate-100 mb-2">
+                <LuBadgeCheck className={active ? "text-[#00658f] dark:text-sky-400" : "text-slate-500 dark:text-slate-400"} />
                 {o.days} يوما
               </div>
-              <p className="text-xs text-slate-500 mb-3">{o.text}</p>
-              <div className={"flex items-center gap-1 text-[11px] " + (active ? "text-[#00658f]" : "text-slate-500")}>
+              <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">{o.text}</p>
+              <div className={"flex items-center gap-1 text-[11px] " + (active ? "text-[#00658f] dark:text-sky-400" : "text-slate-600 dark:text-slate-400")}>
                 {active && <LuCheck />}
                 {active ? "محدد حاليا" : "اختيار هذا الضمان"}
               </div>

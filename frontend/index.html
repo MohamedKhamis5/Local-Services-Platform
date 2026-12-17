@@ -2,18 +2,106 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>local-services-platform</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>مهارتي | منصة الخدمات المنزلية والمهنية</title>
+    <meta
+      name="description"
+      content="احجز سباك أو كهربائي أو فني تكييف أو نجار معتمد في مدينتك. انشر طلبك، قارن عروض الأسعار والتقييمات، وادفع بأمان مع ضمان مهارتي 30 يومًا على العمل."
+    />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- https://maharty.example.com دومين مؤقت بيتبدل تلقائيًا وقت الـ build (siteUrl في vite.config.js) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="مهارتي" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:url" content="https://maharty.example.com/" />
+    <meta
+      property="og:title"
+      content="مهارتي | منصة الخدمات المنزلية والمهنية"
+    />
+    <meta
+      property="og:description"
+      content="انشر طلبك، قارن عروض المهنيين المعتمدين في مدينتك، وادفع بأمان."
+    />
+    <meta
+      property="og:image"
+      content="https://maharty.example.com/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="شعار مهارتي: منصة الخدمات المنزلية والمهنية في مصر"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="مهارتي | منصة الخدمات المنزلية والمهنية"
+    />
+    <meta
+      name="twitter:description"
+      content="انشر طلبك، قارن عروض المهنيين المعتمدين في مدينتك، وادفع بأمان."
+    />
+    <meta
+      name="twitter:image"
+      content="https://maharty.example.com/og-image.png"
+    />
+
+    <link rel="preload" href="/src/assets/fonts/changa-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/changa-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- الثيم قبل أول رسم عشان مفيش وميض أبيض (نفس منطق lib/useTheme.js) -->
+    <script>
+      try {
+        var t = localStorage.getItem("maharty-theme");
+        if (
+          t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+        ) {
+          document.documentElement.classList.add("dark");
+          document.querySelector("[name=theme-color]").content = "#0f172a";
+        }
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://maharty.example.com/#organization",
+            "name": "مهارتي",
+            "alternateName": "Maharty",
+            "url": "https://maharty.example.com/",
+            "logo": "https://maharty.example.com/icon-512.png",
+            "description": "منصة مصرية لطلب خدمات الصيانة المنزلية من مهنيين معتمدين.",
+            "areaServed": { "@type": "Country", "name": "مصر" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://maharty.example.com/#website",
+            "name": "مهارتي",
+            "url": "https://maharty.example.com/",
+            "inLanguage": "ar-EG",
+            "publisher": { "@id": "https://maharty.example.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://maharty.example.com/services?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>فعّل JavaScript في المتصفح عشان تستخدم مهارتي.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

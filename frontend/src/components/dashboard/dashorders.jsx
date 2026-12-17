@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LuArrowLeft, LuWrench, LuX } from "react-icons/lu";
-import { num } from "./helpers.jsx";
+import { num } from "./format.js";
 
 const badge = {
-  blue: "bg-sky-50 text-sky-600",
-  amber: "bg-amber-50 text-amber-600",
-  green: "bg-emerald-50 text-emerald-600",
+  blue: "bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400",
+  amber: "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400",
+  green: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
 };
 
 const Box = ({ onClose, children }) => {
@@ -14,13 +14,13 @@ const Box = ({ onClose, children }) => {
 
   return (
     <div
-      className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+      className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50"
       onClick={onClose}
     >
 
 
       <div
-        className="card w-[420px] p-6 flex flex-col gap-2"
+        className="card w-full max-w-[420px] p-6 flex flex-col gap-2"
         onClick={stop}
       >
 
@@ -44,8 +44,8 @@ const Line = ({ name, val }) => {
 
 const Row = ({ o, currency, onView }) => {
   return (
-    <tr className="border-b border-slate-100 last:border-0">
-      <td className="p-3 font-bold text-sky-700">
+    <tr className="border-b border-slate-100 dark:border-slate-800 last:border-0">
+      <td className="p-3 font-bold text-sky-700 dark:text-sky-400">
         {o.id}
       </td>
 
@@ -53,9 +53,9 @@ const Row = ({ o, currency, onView }) => {
         {o.client}
       </td>
 
-      <td className="p-3 text-slate-500">
+      <td className="p-3 text-slate-600 dark:text-slate-400">
         <span className="inline-flex items-center gap-1">
-          <LuWrench className="text-sky-600" /> {o.pro}
+          <LuWrench className="text-sky-600 dark:text-sky-400" /> {o.pro}
         </span>
       </td>
 
@@ -84,7 +84,7 @@ const Row = ({ o, currency, onView }) => {
       <td className="p-3">
         <button
           onClick={() => onView(o)}
-          className="chip px-2 py-2 text-sky-700 font-bold cursor-pointer"
+          className="chip px-2 py-2 text-sky-700 dark:text-sky-400 font-bold cursor-pointer"
         >
           فحص تفصيلي
         </button>
@@ -97,18 +97,20 @@ const Details = ({ picked, currency, onClose }) => {
   return (
     <Box onClose={onClose}>
       <div className="flex justify-between items-center mb-2">
-        <h3 className="font-extrabold text-lg">
+        <h2 className="font-extrabold text-lg">
           تفاصيل الطلب {picked.id}
-        </h3>
+        </h2>
 
-        <button onClick={onClose} className="cursor-pointer">
+        <button onClick={onClose}
+          aria-label="إغلاق" className="cursor-pointer">
           <LuX />
         </button>
       </div>
 
       <Line name="العميل" val={picked.client} />
       <Line name="الفني المعين" val={picked.pro} />
-      <Line name="التخصص" val={picked.job} />
+      <Line name="الطلب" val={picked.job} />
+      <Line name="التخصص" val={picked.specialty} />
       <Line
         name="المبلغ"
         val={num(picked.price) + " " + currency}
@@ -133,17 +135,17 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
   };
 
   const allLink =
-    "text-sky-700 text-[11px] font-bold flex items-center gap-1 cursor-pointer";
+    "text-sky-700 dark:text-sky-400 text-[11px] font-bold flex items-center gap-1 cursor-pointer";
 
   return (
     <div className="card p-5">
-      <div className="flex justify-between items-start">
+      <div className="flex flex-wrap gap-2 justify-between items-start">
         <div>
           <h2 className="font-extrabold text-lg">
             أحدث العمليات والطلبات قيد المتابعة الحية
           </h2>
 
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
             مراقبة مسار التنفيذ بين العميل ومزود الخدمة المعتمد
           </p>
         </div>
@@ -154,7 +156,9 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
           </Link>
         ) : (
           <button
-            onClick={() => setMsg("صفحة كل الطلبات لسه مش جاهزة")}
+            onClick={() =>
+              setMsg("صفحة كل الطلبات للإدارة قيد التجهيز، استخدم \"فحص تفصيلي\" لكل طلب حاليًا")
+            }
             className={allLink}
           >
             <LuArrowLeft /> عرض كافة الطلبات ({num(total)})
@@ -163,14 +167,15 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
       </div>
 
       {msg && (
-        <div className="text-[11px] text-orange-500 mt-2">
+        <div className="text-[11px] text-orange-700 dark:text-orange-500 mt-2">
           {msg}
         </div>
       )}
 
-      <table className="w-full mt-4 text-[11px] text-right">
+      <div className="overflow-x-auto mt-4">
+      <table className="w-full min-w-[560px] text-[11px] text-right">
         <thead>
-          <tr className="bg-sky-50 text-slate-500">
+          <tr className="bg-sky-50 dark:bg-sky-500/10 text-slate-600 dark:text-slate-400">
             <th className="p-3 rounded-r-xl font-normal">
               رقم الطلب
             </th>
@@ -199,10 +204,11 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
           ))}
         </tbody>
       </table>
+      </div>
 
 
       {orders.length === 0 && (
-        <div className="text-center text-sm text-slate-400 py-8">
+        <div className="text-center text-sm text-slate-600 dark:text-slate-400 py-8">
           لا توجد طلبات حاليا
         </div>
       )}

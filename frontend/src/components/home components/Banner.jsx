@@ -2,59 +2,64 @@ import { MdVerified, MdOutlineVerifiedUser } from "react-icons/md";
 import { FaUserFriends } from "react-icons/fa";
 import { FaStar } from "react-icons/fa6";
 import SearchBar from "./SearchBar";
-const Banner = () => {
-  return (
-    <div className="bg-[#F0F3FF] flex flex-col gap-6 lg:gap-12 items-center w-full p-4 lg:p-12">
-      <div className="flex gap-3 p-1.5 items-center text-[11px] w-[90%] lg:p-3 lg:text-[14px] lg:gap-6 bg-white rounded-3xl">
-        <span>
-          <MdVerified color="#FD761A" size={16} />
-        </span>
 
-        <p className="text-[#006591] font-semibold">
-          المنصة الأولى المعتمدة لخدمات الصيانة والمهن المنزلية
-        </p>
-      </div>
-      <div >
-        <h1 className="text-[#111C2D] font-extrabold text-2xl lg:text-4xl text-center lg:mb-5">
-          أفضل الحرفيين والمهنيين في مدينتك..
+const num = (n) => Number(n).toLocaleString("ar-EG");
+
+// Hero الرئيسية — مؤشرات الثقة من GET /api/stats/public
+const Banner = ({ stats, loading }) => {
+  const indicators = [
+    {
+      icon: <FaUserFriends className="text-[#006591] dark:text-sky-400" size={18} />,
+      value: stats?.providers ? `+${num(stats.providers)}` : null,
+      text: "مهني معتمد ومفحوص",
+    },
+    {
+      icon: <FaStar color="#FD761A" size={18} />,
+      value: stats?.satisfaction != null ? `${num(stats.satisfaction)}%` : null,
+      text: "معدل رضا العملاء",
+    },
+    {
+      icon: <MdOutlineVerifiedUser className="text-[#006591] dark:text-sky-400" size={18} />,
+      value: "ضمان مهارتي",
+      text: "لمدة 30 يومًا على العمل",
+    },
+  ];
+
+  return (
+    <section className="bg-[#F0F3FF] dark:bg-slate-900/50 w-full px-4 py-10 lg:py-16">
+      <div className="max-w-6xl mx-auto flex flex-col items-center gap-6 lg:gap-10">
+        <div className="inline-flex gap-2 items-center px-4 py-2 bg-white dark:bg-slate-900 rounded-full shadow-sm text-[11px] lg:text-sm">
+          <MdVerified color="#FD761A" size={16} />
+          <p className="text-[#006591] dark:text-sky-400 font-semibold">المنصة الأولى المعتمدة لخدمات الصيانة والمهن المنزلية في مصر</p>
+        </div>
+
+        <h1 className="text-center font-extrabold leading-tight text-3xl sm:text-4xl lg:text-5xl">
+          <span className="block text-[#111C2D] dark:text-slate-100 mb-2 lg:mb-4">أفضل الحرفيين والمهنيين في مدينتك..</span>
+          <span className="block text-[#006591] dark:text-sky-400">بضغطة زر واحدة</span>
         </h1>
-        <h2 className="text-[#006591] lg:text-4xl font-extrabold text-2xl text-center">
-          بضغطة زر واحدة
-        </h2>
+
+        <p className="text-[#3E4850] dark:text-slate-400 font-medium text-sm lg:text-lg text-center max-w-3xl leading-relaxed">
+          احجز خدمات الصيانة المنزلية، السباكة، الكهرباء، والنجارة مع ضمان الجودة وسرعة الإنجاز والأسعار
+          الشفافة عبر مهنيين معتمدين في القاهرة والجيزة والإسكندرية ودمياط.
+        </p>
+
+        <SearchBar />
+
+        <ul className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 lg:gap-10">
+          {indicators.map((it) => (
+            <li key={it.text} className="flex gap-2 items-center">
+              {it.icon}
+              {it.value ? (
+                <span className="text-[#111C2D] dark:text-slate-100 text-base font-extrabold">{it.value}</span>
+              ) : (
+                loading && <span className="w-10 h-4 rounded bg-slate-200 dark:bg-slate-700 animate-pulse" aria-hidden="true" />
+              )}
+              <span className="text-[#3E4850] dark:text-slate-400 text-sm">{it.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <p className="text-[#3E4850] font-medium text-sm lg:text-lg text-center">
-        احجز خدمات الصيانة المنزلية، السباكة، الكهرباء، والنجارة مع ضمان الجودة
-        وسرعة الإنجاز والأسعار الشفافة عبر آلاف المهنيين المعتمدين.
-      </p>
-      <SearchBar />
-      <div className="flex flex-col lg:flex-row  items-center lg:justify-center gap-4 lg:gap-8">
-        {/* هنجيب هنا عدد المهنيين لما نعملهم الاسكيما */}
-        <p className="flex gap-2 items-center">
-          <span className="">
-            <FaUserFriends color="#006591" size={18} />
-          </span>
-          <span className="text-[#111C2D] text-base">+15000</span>
-          <span className="text-[#3E4850] text-sm"> مهني معتمد ومفحوص</span>
-        </p>
-        <p className="flex gap-2 items-center">
-          <span className="">
-            <FaStar color="#FD761A" size={18} />
-          </span>
-          <span className="text-[#111C2D] text-base">98%</span>
-          <span className="text-[#3E4850] text-sm"> معدل رضا العملاء</span>
-        </p>
-        <p className="flex gap-2 items-center">
-          <span className="">
-            <MdOutlineVerifiedUser color="#006591" size={18} />
-          </span>
-          <span className="text-[#111C2D] text-base">ضمان مهارتي</span>{" "}
-          <span className="text-[#3E4850] text-sm">
-            {" "}
-            لمدة 30 يوماً على العمل
-          </span>
-        </p>
-      </div>
-    </div>
+    </section>
   );
 };
 

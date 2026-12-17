@@ -58,7 +58,7 @@ const Area = ({ pts, line }) => {
   if (pts.length < 2) {
     return (
       <div dir="ltr" className="mt-6 relative h-[200px]">
-        <div className="h-full flex items-center justify-center text-sm text-slate-400">
+        <div className="h-full flex items-center justify-center text-sm text-slate-600 dark:text-slate-400">
           لا توجد بيانات
         </div>
       </div>
@@ -95,8 +95,8 @@ const Area = ({ pts, line }) => {
           className={
             "absolute w-3 h-3 rounded-full border-2 " +
             (i === pts.length - 1
-              ? "bg-orange-500 border-white"
-              : "bg-white border-sky-500")
+              ? "bg-orange-500 border-white dark:border-slate-900"
+              : "bg-white dark:bg-slate-900 border-sky-500")
           }
           style={{
             left: p[0] / 6 + "%",
@@ -123,13 +123,13 @@ const RevenueChart = ({ chart = {} }) => {
 
   return (
     <div className="card p-5 flex flex-col">
-      <div className="flex justify-between items-start">
+      <div className="flex flex-wrap gap-3 justify-between items-start">
         <div>
           <h2 className="font-extrabold text-xl leading-7">
             حجم العمليات والتدفقات المالية الأسبوعية
           </h2>
 
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
             مقارنة أداء الأسابيع الأربعة الماضية مع ذروة عطلات نهاية الأسبوع
           </p>
         </div>
@@ -142,8 +142,8 @@ const RevenueChart = ({ chart = {} }) => {
               className={
                 "rounded-lg px-3 py-2 cursor-pointer " +
                 (tab === t.key
-                  ? "bg-white shadow text-sky-700"
-                  : "text-slate-500")
+                  ? "bg-white dark:bg-slate-700 shadow text-sky-700 dark:text-sky-400"
+                  : "text-slate-600 dark:text-slate-400")
               }
             >
               {t.name}
@@ -156,7 +156,7 @@ const RevenueChart = ({ chart = {} }) => {
 
       <div
         dir="ltr"
-        className="flex justify-between text-[10px] text-slate-600 mt-2"
+        className="flex justify-between text-[10px] text-slate-600 dark:text-slate-300 mt-2"
       >
         {labels.map((l) => (
           <span key={l}>{l}</span>
@@ -164,9 +164,9 @@ const RevenueChart = ({ chart = {} }) => {
       </div>
 
       {chart.peak && (
-        <div className="chip mt-4 p-3 flex items-center justify-between text-[11px] text-slate-600">
+        <div className="chip mt-4 p-3 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300">
           <div className="flex items-center gap-3">
-            <span className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-orange-500">
+            <span className="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 flex items-center justify-center text-orange-500">
               <LuFlame />
             </span>
 
@@ -176,7 +176,7 @@ const RevenueChart = ({ chart = {} }) => {
           {chart.peakDetails && (
             <button
               onClick={() => setPeak(!peak)}
-              className="text-sky-700 font-bold cursor-pointer"
+              className="text-sky-700 dark:text-sky-400 font-bold cursor-pointer"
             >
               {peak ? "إخفاء التفاصيل" : "عرض تفاصيل الذروة"}
             </button>
@@ -185,7 +185,7 @@ const RevenueChart = ({ chart = {} }) => {
       )}
 
       {peak && (
-        <div className="text-[11px] text-slate-600 mt-2 px-3 whitespace-pre-line">
+        <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-2 px-3 whitespace-pre-line">
           {chart.peakDetails}
         </div>
       )}
@@ -205,7 +205,7 @@ const Donut = ({ services }) => {
 
   const bg = parts.length
     ? "conic-gradient(" + parts.join(", ") + ")"
-    : "#e5e7eb";
+    : "var(--ring-track, #e5e7eb)";
 
   return (
     <div className="flex justify-center my-6">
@@ -213,12 +213,12 @@ const Donut = ({ services }) => {
         className="w-[190px] h-[190px] rounded-full flex items-center justify-center"
         style={{ background: bg }}
       >
-        <div className="w-[130px] h-[130px] rounded-full bg-white flex flex-col items-center justify-center">
+        <div className="w-[130px] h-[130px] rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center">
           <div className="font-extrabold text-xl">
             {services.length ? "100%" : "-"}
           </div>
 
-          <div className="text-[10px] text-slate-500">
+          <div className="text-[10px] text-slate-600 dark:text-slate-400">
             تغطية القطاعات
           </div>
         </div>
@@ -243,12 +243,12 @@ const ServicesChart = ({ services = [] }) => {
           </h2>
 
 
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
             توزيع حصة الطلبات المكتملة حسب التخصص
           </p>
         </div>
 
-        <LuChartPie className="text-slate-500" />
+        <LuChartPie className="text-slate-500 dark:text-slate-400" />
       </div>
 
       <Donut services={services} />

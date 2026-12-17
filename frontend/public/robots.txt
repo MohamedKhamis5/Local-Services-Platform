@@ -1,0 +1,17 @@
+# الدومين تحت (في سطر Sitemap) بيتبدل تلقائيًا وقت الـ build — شوف siteUrl في vite.config.js
+User-agent: *
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /create-request
+Disallow: /orders
+Disallow: /checkout
+Disallow: /browse-orders
+Disallow: /submit-quote
+Disallow: /pro/
+Disallow: /manage-services
+Disallow: /portfolio
+Disallow: /reviews
+Allow: /
+
+Sitemap: https://maharty.example.com/sitemap.xml

@@ -7,50 +7,43 @@ import ProjectCard from "../components/portfolio/ProjectCard";
 import ImageViewer from "../components/portfolio/ImageViewer";
 import ExpertTips from "../components/portfolio/ExpertTips";
 
-import projectsData, { portfolioCategories } from "../data/portfolio";
+import { portfolioCategories } from "../data/portfolio";
+import { ErrorState } from "../components/common/States";
+import { api, errorMessage } from "../lib/api";
 
-const STORAGE_KEY = "maharty_portfolio_projects";
-
+// معرض الأعمال — مربوط بـ /api/pro/portfolio (رفع فعلي للصور)
 const Portfolio = () => {
-  const [projects, setProjects] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : projectsData;
-    } catch {
-      return projectsData;
-    }
-  });
+  const [projects, setProjects] = useState([]);
+  const [views, setViews] = useState(0);
+  const [loadError, setLoadError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState("");
   const [category, setCategory] = useState("all");
   const [view, setView] = useState("grid");
   const [viewing, setViewing] = useState(null); // المشروع اللي صوره مفتوحة
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/craftsman/portfolio", {
-      credentials: "include",
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && Array.isArray(data.projects) && data.projects.length > 0) {
-          setProjects(data.projects);
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.projects));
-          } catch {}
-        }
-      })
-      .catch(() => {});
-  }, []);
+    let alive = true;
+    api("/api/pro/portfolio").then((res) => {
+      if (!alive) return;
+      if (res.ok) {
+        setProjects(res.data.projects || []);
+        setViews(res.data.stats?.views || 0);
+      } else {
+        setLoadError(errorMessage(res, "تعذر تحميل المعرض"));
+      }
+      setLoading(false);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [attempt]);
 
-  const syncProjects = (next) => {
-    setProjects(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {}
-    fetch("http://localhost:3000/api/craftsman/portfolio", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ projects: next }),
-    }).catch(() => {});
+  const retry = () => {
+    setLoadError("");
+    setLoading(true);
+    setAttempt((n) => n + 1);
   };
 
   const categoryName = (key) => {
@@ -63,83 +56,86 @@ const Portfolio = () => {
   const stats = {
     projects: projects.length,
     images: projects.reduce((sum, p) => sum + p.images.length, 0),
-    views: 1280,
+    views,
     beforeAfter: projects.length
       ? Math.round((withBeforeAfter / projects.length) * 100)
       : 0,
   };
 
-  // التابات مع العدد
+  // التابات مع العدد (بنعرض بس التصنيفات اللي فيها مشاريع + الكل)
   const tabs = [{ key: "all", name: "الكل", count: projects.length }];
   portfolioCategories.forEach((c) => {
-    tabs.push({
-      key: c.key,
-      name: c.name,
-      count: projects.filter((p) => p.category === c.key).length,
-    });
+    const count = projects.filter((p) => p.category === c.key).length;
+    if (count || category === c.key) tabs.push({ key: c.key, name: c.name, count });
   });
 
   const shown = projects.filter(
     (p) => category === "all" || p.category === category
   );
 
-  const publish = (data) => {
-    const images = data.images.map((url, i) => {
-      let label = "";
-      if (data.beforeAfter && data.images.length >= 2) {
-        if (i === 0) label = "قبل";
-        if (i === 1) label = "بعد";
-      }
-      return { url, label };
-    });
+  // يرجّع رسالة خطأ أو null
+  const publish = async (data) => {
+    const form = new FormData();
+    form.append("title", data.title);
+    form.append("description", data.description);
+    form.append("category", data.category);
+    form.append("beforeAfter", String(data.beforeAfter));
+    data.files.forEach((file) => form.append("images", file));
 
-    const newProject = {
-      id: Date.now(),
-      title: data.title,
-      description: "",
-      category: data.category,
-      location: "-",
-      date: new Date().toLocaleDateString("ar-EG", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }),
-      duration: "-",
-      badge: null,
-      images: images,
-    };
-
-    syncProjects([newProject, ...projects]);
+    const res = await api("/api/pro/portfolio", { method: "POST", form });
+    if (!res.ok) return errorMessage(res, "تعذر نشر المشروع");
+    setProjects((list) => [res.data.project, ...list]);
     setCategory("all");
-    alert("تم نشر المشروع في المعرض");
+    setNotice("تم نشر المشروع في المعرض");
+    return null;
   };
 
-  const edit = (project) => {
+  const edit = async (project) => {
     const title = window.prompt("عنوان المشروع الجديد:", project.title);
-    if (!title || !title.trim()) return;
-    syncProjects(
-      projects.map((p) => (p.id === project.id ? { ...p, title: title } : p))
-    );
+    if (!title || !title.trim() || title.trim() === project.title) return;
+    const res = await api(`/api/pro/portfolio/${project.id}`, {
+      method: "PATCH",
+      body: { title: title.trim() },
+    });
+    if (!res.ok) {
+      setNotice(errorMessage(res, "تعذر تعديل المشروع"));
+      return;
+    }
+    setProjects((list) => list.map((p) => (p.id === project.id ? res.data.project : p)));
   };
 
-  const remove = (project) => {
+  const remove = async (project) => {
     if (!window.confirm("متأكد إنك عايز تحذف مشروع: " + project.title + "؟"))
       return;
-    syncProjects(projects.filter((p) => p.id !== project.id));
+    const res = await api(`/api/pro/portfolio/${project.id}`, { method: "DELETE" });
+    if (!res.ok) {
+      setNotice(errorMessage(res, "تعذر حذف المشروع"));
+      return;
+    }
+    setProjects((list) => list.filter((p) => p.id !== project.id));
   };
 
   const share = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      alert("تم نسخ رابط المعرض");
+      setNotice("تم نسخ رابط المعرض");
     } catch {
-      alert("مقدرتش أنسخ الرابط");
+      setNotice("تعذر نسخ الرابط");
     }
   };
 
   return (
-    <div dir="rtl" className="bg-[#F7F9FC] min-h-screen px-4 py-8">
+    <div dir="rtl" className="bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-4 py-8">
       <div className="max-w-7xl mx-auto flex flex-col gap-6">
+        {notice && (
+          <div className="bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 text-sm rounded-2xl px-4 py-3 flex justify-between">
+            <span>{notice}</span>
+            <button type="button" onClick={() => setNotice("")} className="cursor-pointer">
+              ✕
+            </button>
+          </div>
+        )}
+
         <PortfolioHero stats={stats} onShare={share} />
 
         <UploadProject categories={portfolioCategories} onPublish={publish} />
@@ -170,9 +166,11 @@ const Portfolio = () => {
           ))}
         </div>
 
-        {shown.length === 0 && (
-          <div className="bg-white rounded-3xl p-10 text-center text-slate-500">
-            لا توجد مشاريع في هذا التصنيف
+        {loadError && <ErrorState message={loadError} onRetry={retry} />}
+
+        {!loading && !loadError && shown.length === 0 && (
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400">
+            {projects.length ? "لا توجد مشاريع في هذا التصنيف" : "لسه مفيش مشاريع — ارفع أول شغل ليك من فوق"}
           </div>
         )}
 

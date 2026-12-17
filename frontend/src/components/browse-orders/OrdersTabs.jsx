@@ -1,19 +1,10 @@
-import {
-  LuLayoutGrid,
-  LuZap,
-  LuWrench,
-  LuSnowflake,
-  LuNavigation,
-  LuHammer,
-} from "react-icons/lu";
+import { LuLayoutGrid, LuZap } from "react-icons/lu";
+import { CATEGORIES } from "../../config/categories";
 
 const icons = {
   all: <LuLayoutGrid />,
   urgent: <LuZap />,
-  plumbing: <LuWrench />,
-  cooling: <LuSnowflake />,
-  near: <LuNavigation />,
-  carpentry: <LuHammer />,
+  ...Object.fromEntries(CATEGORIES.map((c) => [c.key, <c.icon key={c.key} />])),
 };
 
 // التابات (جميع الطلبات - عاجلة - سباكة ...)
@@ -21,11 +12,11 @@ const OrdersTabs = ({ tabs, active, counts, onChange }) => {
   return (
     <div className="flex flex-wrap gap-2">
       {tabs.map((t) => {
-        let style = "bg-white text-slate-700 border border-slate-200";
+        let style = "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800";
         if (active === t.key) {
-          style = "bg-[#00658f] text-white";
+          style = "bg-[#00658f] dark:bg-[#0077a8] text-white";
         } else if (t.key === "urgent") {
-          style = "bg-orange-100 text-orange-700";
+          style = "bg-orange-100 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400";
         }
 
         return (

@@ -1,0 +1,17 @@
+{
+  "name": "مهارتي | منصة الخدمات المنزلية والمهنية",
+  "short_name": "مهارتي",
+  "description": "احجز سباك أو كهربائي أو فني تكييف معتمد وقارن عروض الأسعار.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#006591",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

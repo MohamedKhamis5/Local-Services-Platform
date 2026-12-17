@@ -11,14 +11,15 @@ const ImageViewer = ({ project, onClose }) => {
       <div
         dir="rtl"
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl p-5 w-full max-w-4xl max-h-[90vh] overflow-y-auto"
+        className="bg-white dark:bg-slate-900 rounded-3xl p-5 w-full max-w-4xl max-h-[90vh] overflow-y-auto"
       >
         <div className="flex justify-between items-center mb-4">
-          <h2 className="font-bold text-[#111C2D]">{project.title}</h2>
+          <h2 className="font-bold text-[#111C2D] dark:text-slate-100">{project.title}</h2>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center cursor-pointer"
+          aria-label="إغلاق"
+            className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer"
           >
             <LuX />
           </button>

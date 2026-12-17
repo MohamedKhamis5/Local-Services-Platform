@@ -29,9 +29,9 @@ const tabList = [
 ];
 
 const statusColor = {
-  green: "bg-emerald-50 text-emerald-600",
-  amber: "bg-orange-50 text-orange-600",
-  red: "bg-red-50 text-red-600",
+  green: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+  amber: "bg-orange-50 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400",
+  red: "bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400",
 };
 
 const actText = {
@@ -57,20 +57,30 @@ const kindText = {
   supervisors: "مشرف",
 };
 
+const DAY = 24 * 60 * 60 * 1000;
+
 const buildStats = (list) => {
   const count = (kind) => list.filter((u) => u.kind === kind).length;
+  // نمو التسجيلات: آخر 30 يوم مقارنة بالـ 30 يوم اللي قبلها (كانت 8% ثابتة)
+  const joinedBetween = (from, to) =>
+    list.filter((u) => {
+      const t = new Date(u.createdAt).getTime();
+      return t >= Date.now() - from * DAY && t < Date.now() - to * DAY;
+    }).length;
+  const recent = joinedBetween(30, 0);
+  const before = joinedBetween(60, 30);
 
   return {
     total: list.length,
     pros: count("pros"),
     pending: count("pending"),
     restricted: list.filter((u) => u.statusType === "red").length,
-    growth: 8,
+    growth: before ? Math.round(((recent - before) / before) * 100) : undefined,
   };
 };
 
 const exportUsers = (list) => {
-  const head = ["الاسم", "الدور", "التخصص", "الجوال", "البريد", "الرصيد", "الحالة", "المنطقة"];
+  const head = ["الاسم", "الدور", "التخصص", "الموبايل", "البريد", "الرصيد", "الحالة", "المنطقة"];
 
   const rows = list.map((u) => [u.name, u.roleText, u.job, u.phone, u.email, u.balance, u.status, u.area]);
 

@@ -1,161 +1,170 @@
-import { useRef } from "react";
-import { LuImagePlus, LuX, LuInfo, LuImage } from "react-icons/lu";
+import { useRef, useState } from "react";
+import { LuImagePlus, LuX, LuInfo, LuVideo, LuFilm } from "react-icons/lu";
 
 const MAX_CHARS = 500;
+const MAX_FILES = 5;
+const MAX_MB = 15;
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-const Step2ProblemDetails = ({
-  description,
-  setDescription,
-  images,
-  setImages,
-}) => {
+// وصف المشكلة + مرفقات: حتى 5 ملفات (صور + فيديو MP4 واحد) بحد 15 ميجا للملف
+// media: [{ file, url, kind: "image" | "video" }]
+const Step2ProblemDetails = ({ description, setDescription, media, setMedia }) => {
   const fileInputRef = useRef(null);
+  const [error, setError] = useState("");
+  const remaining = MAX_FILES - media.length;
+  const hasVideo = media.some((m) => m.kind === "video");
 
-  const handleFilesChange = (fileList) => {
-    const selected = Array.from(fileList || []).slice(0, 3 - images.length);
-    const mapped = selected.map((file) => ({
-      file,
-      preview: URL.createObjectURL(file),
-      name: file.name,
-    }));
-    setImages((prev) => [...prev, ...mapped].slice(0, 3));
+  const addFiles = (fileList) => {
+    const files = Array.from(fileList || []);
+    const problems = [];
+    let videoTaken = hasVideo;
+    const accepted = [];
+    for (const file of files) {
+      if (accepted.length >= remaining) {
+        problems.push(`الحد الأقصى ${MAX_FILES} ملفات`);
+        break;
+      }
+      const isVideo = file.type === "video/mp4";
+      if (!isVideo && !IMAGE_TYPES.includes(file.type)) {
+        problems.push(`"${file.name}" صيغة غير مدعومة`);
+        continue;
+      }
+      if (file.size > MAX_MB * 1024 * 1024) {
+        problems.push(`"${file.name}" أكبر من ${MAX_MB} ميجا`);
+        continue;
+      }
+      if (isVideo && videoTaken) {
+        problems.push("مسموح بفيديو واحد فقط");
+        continue;
+      }
+      if (isVideo) videoTaken = true;
+      accepted.push({ file, url: URL.createObjectURL(file), kind: isVideo ? "video" : "image" });
+    }
+    setError([...new Set(problems)].join(" • "));
+    if (accepted.length) setMedia((prev) => [...prev, ...accepted]);
   };
 
-  const handleDrop = (e) => {
-    e.preventDefault();
-    handleFilesChange(e.dataTransfer.files);
-  };
-
-  const removeImage = (index) => {
-    setImages((prev) => prev.filter((_, idx) => idx !== index));
+  const remove = (url) => {
+    URL.revokeObjectURL(url);
+    setMedia((prev) => prev.filter((m) => m.url !== url));
+    setError("");
   };
 
   return (
-    <section
-      dir="rtl"
-      className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm"
-    >
-      {/* شريط عنوان الخطوة */}
-      <div className="bg-slate-50/90 border border-slate-100 rounded-2xl p-4 flex items-center gap-3.5 mb-6">
-        <span className="w-8 h-8 rounded-full bg-[#025988] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
-          2
-        </span>
+    <section dir="rtl" className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+      <div className="bg-slate-50/90 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-2xl p-4 flex items-center gap-3.5 mb-6">
+        <span className="w-8 h-8 rounded-full bg-[#025988] dark:bg-[#0077a8] text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
         <div className="text-right">
-          <h2 className="text-base font-extrabold text-slate-900">
-            وصف تفاصيل المشكلة وتوثيقها
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            الشرح الواضح والصور تساعد الفني في تقدير التكلفة بدقة
-          </p>
+          <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">وصف تفاصيل المشكلة وتوثيقها</h2>
+          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">الشرح الواضح والصور بيساعدوا الفني يقدّر التكلفة بدقة</p>
         </div>
       </div>
 
-      {/* وصف الأعراض */}
       <div className="mb-6 text-right">
         <div className="flex items-center justify-between mb-2">
-          <label className="text-xs sm:text-sm font-bold text-slate-800">
-            وصف الأعراض والآثار الملاحظة <span className="text-rose-500">*</span>
+          <label htmlFor="req-description" className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+            وصف الأعراض والآثار الملاحظة <span className="text-rose-500 dark:text-rose-400">*</span>
           </label>
-          <span className="text-[11px] font-medium text-slate-400">
+          <span className={`text-[11px] font-medium ${description.length >= MAX_CHARS ? "text-rose-500 dark:text-rose-400" : "text-slate-600 dark:text-slate-400"}`}>
             {description.length} / {MAX_CHARS} حرف
           </span>
         </div>
-
         <textarea
-          required
+          id="req-description"
           rows={4}
           maxLength={MAX_CHARS}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="صف المشكلة بدقة: متى بدأت؟ هل هناك أصوات غير اعتيادية أو روائح أو تسريب مستمر؟ وهل سبق إجراء إصلاح أو محاولة سابقة لنفس المشكلة؟"
-          className="w-full p-4 rounded-2xl border border-slate-200 bg-slate-50/40 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0284c7] transition leading-relaxed"
+          placeholder="صف المشكلة بدقة: بدأت إمتى؟ فيه صوت أو ريحة أو تسريب مستمر؟ اتصلحت قبل كده؟"
+          className="w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/60 text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-[#0284c7] dark:focus:border-sky-500 transition leading-relaxed"
         />
-
-        <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-2">
-          <LuInfo className="text-sky-500 shrink-0 text-sm" />
-          <span>
-            كلما كان الشرح مفصلاً، حصلت على عروض أسعار أكثر دقة بدون مفاجآت عند الزيارة.
-          </span>
-        </div>
+        <p className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-400 mt-2">
+          <LuInfo className="text-sky-500 dark:text-sky-400 shrink-0 text-sm" />
+          كل ما الشرح يكون مفصل، العروض بتكون أدق ومن غير مفاجآت وقت الزيارة.
+        </p>
       </div>
 
-      {/* منطقة رفع الصور */}
       <div className="text-right">
-        <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-2.5">
-          إرفاق صور أو مقاطع فيديو للعطل{" "}
-          <span className="font-normal text-slate-400 text-xs">
-            (اختياري ولكن مفيد جداً)
+        <div className="flex items-center justify-between mb-2.5">
+          <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
+            إرفاق صور أو فيديو للعطل <span className="font-normal text-slate-600 dark:text-slate-400 text-xs">(اختياري لكن مفيد جدًا)</span>
           </span>
-        </label>
-
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-slate-200 hover:border-[#0284c7] bg-slate-50/50 hover:bg-sky-50/30 rounded-2xl p-6 text-center cursor-pointer transition"
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/*"
-            multiple
-            className="hidden"
-            onChange={(e) => handleFilesChange(e.target.files)}
-          />
-
-          <div className="w-12 h-12 rounded-2xl bg-sky-100/80 text-[#0284c7] flex items-center justify-center mx-auto mb-3">
-            <LuImagePlus className="text-2xl" />
-          </div>
-
-          <p className="text-xs sm:text-sm font-bold text-slate-700">
-            اسحب الصور هنا أو{" "}
-            <span className="text-[#0284c7] underline underline-offset-4">
-              اضغط للاختيار من جهازك
-            </span>
-          </p>
-          <p className="text-[11px] text-slate-400 mt-1">
-            صيغ مدعومة: JPG, PNG, WEBP • بحد أقصى 3 صور (حتى 5 ميجابايت للصورة)
-          </p>
+          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">متبقي ({remaining})</span>
         </div>
 
-        {/* معاينة الصور المرفوعة */}
-        <div className="grid grid-cols-3 gap-3 mt-3">
-          {images.map((img, idx) => (
-            <div
-              key={idx}
-              className="relative h-24 rounded-xl overflow-hidden border border-slate-200 group"
-            >
-              <img
-                src={img.preview}
-                alt={img.name}
-                className="w-full h-full object-cover"
-              />
+        {remaining > 0 && (
+          <div
+            role="button"
+            tabIndex={0}
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              addFiles(e.dataTransfer.files);
+            }}
+            onClick={() => fileInputRef.current?.click()}
+            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && fileInputRef.current?.click()}
+            className="border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-[#0284c7] dark:hover:border-sky-500 bg-slate-50/50 dark:bg-slate-800/60 hover:bg-sky-50/30 dark:hover:bg-sky-500/20 rounded-2xl p-6 text-center cursor-pointer transition"
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,video/mp4"
+              multiple
+              className="hidden"
+              onChange={(e) => {
+                addFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
+            <div className="w-12 h-12 rounded-2xl bg-sky-100/80 dark:bg-sky-500/15 text-[#0284c7] dark:text-sky-400 flex items-center justify-center mx-auto mb-3">
+              <LuImagePlus className="text-2xl" />
+            </div>
+            <p className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
+              اسحب الملفات هنا أو <span className="text-[#0369a1] dark:text-sky-400 underline underline-offset-4">اضغط للاختيار من جهازك</span>
+            </p>
+            <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
+              JPG, PNG, WEBP, MP4 • حتى {MAX_FILES} ملفات (فيديو واحد) • بحد أقصى {MAX_MB} ميجابايت للملف
+            </p>
+          </div>
+        )}
+
+        {error && <p role="alert" className="mt-2 text-[11px] font-semibold text-rose-700 dark:text-rose-400">{error}</p>}
+
+        {media.length > 0 && (
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-3">
+            {media.map((m) => (
+              <div key={m.url} className="relative h-24 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900">
+                {m.kind === "video" ? (
+                  <>
+                    <video src={m.url} className="w-full h-full object-cover opacity-80" muted preload="metadata" />
+                    <LuFilm className="absolute inset-0 m-auto text-2xl text-white" />
+                  </>
+                ) : (
+                  <img loading="lazy" decoding="async" src={m.url} alt={m.file.name} className="w-full h-full object-cover" />
+                )}
+                <button
+                  type="button"
+                  onClick={() => remove(m.url)}
+                  aria-label={`حذف ${m.file.name}`}
+                  className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-rose-600 transition cursor-pointer"
+                >
+                  <LuX className="text-xs" />
+                </button>
+                <span className="absolute bottom-0 inset-x-0 bg-slate-900/60 text-white text-[10px] px-2 py-0.5 truncate">{m.file.name}</span>
+              </div>
+            ))}
+            {remaining > 0 && !hasVideo && (
               <button
                 type="button"
-                onClick={() => removeImage(idx)}
-                aria-label="حذف الصورة"
-                className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-rose-600 transition cursor-pointer"
+                onClick={() => fileInputRef.current?.click()}
+                className="h-24 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-400 text-[11px] font-bold cursor-pointer transition"
               >
-                <LuX className="text-xs" />
+                <LuVideo className="text-base" />
+                + إضافة فيديو
               </button>
-              <span className="absolute bottom-0 inset-x-0 bg-slate-900/60 text-white text-[10px] px-2 py-0.5 truncate">
-                {img.name}
-              </span>
-            </div>
-          ))}
-
-          {Array.from({ length: Math.max(0, 3 - images.length) }).map((_, i) => (
-            <button
-              key={`placeholder-${i}`}
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="h-24 rounded-xl border border-dashed border-slate-200 bg-slate-50/40 hover:bg-slate-50 flex flex-col items-center justify-center gap-1 text-slate-400 text-[11px] cursor-pointer transition"
-            >
-              <LuImage className="text-base" />
-              <span>مرفق {images.length + i + 1}</span>
-            </button>
-          ))}
-        </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

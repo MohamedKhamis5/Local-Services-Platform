@@ -1,74 +1,62 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LuWrench,
   LuLayoutDashboard,
   LuUsers,
   LuGavel,
+  LuLogOut,
+  LuHouse,
+  LuSun,
+  LuMoon,
 } from "react-icons/lu";
+import { logout } from "../../lib/api";
+import { useTheme } from "../../lib/useTheme";
 
 const menu = [
-  {
-    key: "overview",
-    name: "نظرة عامة والتحليلات",
-    to: "/admin",
-    icon: LuLayoutDashboard,
-  },
-
-
-  {
-    key: "users",
-    name: "إدارة المستخدمين",
-    to: "/admin/users",
-    icon: LuUsers,
-  },
-
-
-  {
-    key: "disputes",
-    name: "بلاغات النزاعات",
-    to: "/admin/disputes",
-    icon: LuGavel,
-  },
+  { key: "overview", name: "نظرة عامة والتحليلات", to: "/admin", icon: LuLayoutDashboard },
+  { key: "users", name: "إدارة المستخدمين", to: "/admin/users", icon: LuUsers },
+  { key: "disputes", name: "بلاغات النزاعات", to: "/admin/disputes", icon: LuGavel },
 ];
 
-
 const AdminBar = ({ active }) => {
+  const [leaving, setLeaving] = useState(false);
+  const { dark, toggle } = useTheme();
+
+  // كان مجرد رابط لصفحة الدخول بدون إنهاء الجلسة
+  const handleLogout = async () => {
+    if (leaving) return;
+    setLeaving(true);
+    await logout();
+    // إعادة تحميل كاملة لتصفير حالة المستخدم في التطبيق
+    window.location.assign("/login");
+  };
+
   const cls = (key) => {
     const on = key === active;
-
-
     return (
-      "flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-bold w-full text-right " +
+      "flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-bold w-full text-right transition-colors " +
       (on
-        ? "bg-sky-500 text-white"
-        : "text-slate-700 hover:bg-slate-50")
+        ? "bg-sky-700 text-white"
+        : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800")
     );
   };
 
-
-
   return (
     <aside
-      className="print:hidden card w-[240px] shrink-0 p-4 sticky top-4 flex flex-col gap-3"
-      style={{ minHeight: 560 }}
+      className="print:hidden card w-full lg:w-[240px] shrink-0 p-4 lg:sticky lg:top-4 lg:min-h-[560px] flex flex-col gap-3"
     >
       <div className="flex items-center gap-2">
         <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl">
           <LuWrench />
         </div>
-
         <div>
-          <div className="font-extrabold text-lg leading-5 text-sky-700">
-            مهارتي
-          </div>
-
-          <div className="text-[10px] text-slate-400">
-            لوحة الإدارة العليا
-          </div>
+          <div className="font-extrabold text-lg leading-5 text-sky-700 dark:text-sky-400">مهارتي</div>
+          <div className="text-[10px] text-slate-600 dark:text-slate-400">لوحة الإدارة العليا</div>
         </div>
       </div>
 
-      <nav className="flex flex-col gap-1 mt-2">
+      <nav aria-label="أقسام الإدارة" className="flex flex-col gap-1 mt-2">
         {menu.map((m) => (
           <Link key={m.key} to={m.to} className={cls(m.key)}>
             <m.icon />
@@ -77,9 +65,35 @@ const AdminBar = ({ active }) => {
         ))}
       </nav>
 
-      <Link to="/login" className="mt-auto text-sm font-bold text-slate-500">
-        تسجيل الخروج
-      </Link>
+      <div className="lg:mt-auto flex flex-row flex-wrap lg:flex-col gap-1">
+        {/* زرار الدارك مود */}
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={dark ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"}
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors"
+        >
+          {dark ? <LuSun size={16} /> : <LuMoon size={16} />}
+          {dark ? "الوضع الفاتح" : "الوضع الداكن"}
+        </button>
+
+        <Link
+          to="/"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+        >
+          <LuHouse />
+          الموقع الرئيسي
+        </Link>
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={leaving}
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-bold text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/20 cursor-pointer disabled:opacity-60 text-right transition-colors"
+        >
+          <LuLogOut />
+          {leaving ? "جارٍ الخروج..." : "تسجيل الخروج"}
+        </button>
+      </div>
     </aside>
   );
 };

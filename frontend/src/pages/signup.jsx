@@ -1,737 +1,222 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { LuUser, LuPhone, LuMail, LuCalendar, LuMapPin, LuHouse, LuHardHat, LuCircleCheck, LuShieldCheck, LuBellRing, LuArrowLeft } from "react-icons/lu";
+import AuthLayout, { SocialLogin } from "../components/auth/AuthLayout";
+import { AuthField, AuthSelect, PasswordField, SubmitButton, FormError } from "../components/auth/AuthFields";
+import { api, errorMessage } from "../lib/api";
+import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, isEgyptianMobile, normalizePhone } from "../config/locale";
 
+const ROLES = [
+  { key: "customer", icon: LuHouse, title: "عميل (مستخدم)", text: "اطلب خدمات الصيانة واستقبل عروض أسعار من مهنيين معتمدين." },
+  { key: "worker", icon: LuHardHat, title: "مهني (عامل)", text: "استقبل طلبات قريبة منك، قدّم عروضك، وابنِ ملف أعمال وتقييمات." },
+];
+
+const EMPTY = {
+  fname: "",
+  lname: "",
+  phone: "",
+  email: "",
+  bdate: "",
+  city: "",
+  district: "",
+  address: "",
+  password: "",
+  confirmPassword: "",
+};
+
+// التحقق في الواجهة قبل الإرسال — رسالة تحت كل حقل
+const validate = (f) => {
+  const e = {};
+  if (f.fname.trim().length < 2) e.fname = "أدخل الاسم الأول";
+  if (f.lname.trim().length < 2) e.lname = "أدخل اسم العائلة";
+  if (!isEgyptianMobile(f.phone)) e.phone = "أدخل رقم موبايل مصري صحيح (010 / 011 / 012 / 015)";
+  if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = "أدخل بريدًا إلكترونيًا صحيحًا";
+  if (f.bdate && new Date(f.bdate) > new Date()) e.bdate = "تاريخ الميلاد غير صحيح";
+  if (!f.city) e.city = "اختر المحافظة";
+  if (f.password.length < 6) e.password = "كلمة المرور 6 أحرف على الأقل";
+  if (f.confirmPassword !== f.password) e.confirmPassword = "كلمتا المرور غير متطابقتين";
+  return e;
+};
+
+// إنشاء حساب جديد (شاشة 8) — POST /api/user/register
 const Signup = () => {
-  const [role, setRole] = useState("customer");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [params] = useSearchParams();
   const navigate = useNavigate();
+  const [role, setRole] = useState(params.get("role") === "worker" ? "worker" : "customer");
+  const [form, setForm] = useState(EMPTY);
+  const [notifyEnabled, setNotifyEnabled] = useState(true);
+  const [errors, setErrors] = useState({});
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const set = (key) => (e) => {
+    const value = e.target.value;
+    setForm((f) => ({ ...f, [key]: value, ...(key === "city" && { district: "" }) }));
+    setErrors((er) => ({ ...er, [key]: undefined }));
+    setError("");
+  };
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    setError("");
-
-    const formData = new FormData(e.target);
-    const entries = Object.fromEntries(formData.entries());
-
-    if (entries.password !== entries.confirmPassword) {
-      setError("كلمة المرور وتأكيد كلمة المرور غير متطابقتين");
+    const found = validate(form);
+    setErrors(found);
+    if (Object.keys(found).length) {
+      setError("راجع الحقول المظللة بالأحمر");
       return;
     }
-
-    const Payload = {
-      fname: entries.fname,
-      lname: entries.lname,
-      phone: entries.phone,
-      city: entries.city,
-      email: entries.email,
-      bdate: entries.bdate,
-      password: entries.password,
-      role: entries.role,
-    };
-
-    setSubmitting(true);
-    try {
-      const response = await fetch("http://localhost:3000/api/user/register", {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        method: "POST",
-        body: JSON.stringify(Payload),
-      });
-      const data = await response.json();
-      if (response.ok) {
-        navigate("/login");
-      } else {
-        setError(data.message || "تعذر إنشاء الحساب، تأكد من البيانات");
-      }
-    } catch (err) {
-      console.log(err);
-      setError("تعذر الاتصال بالسيرفر");
-    } finally {
-      setSubmitting(false);
+    setBusy(true);
+    const res = await api("/api/user/register", {
+      method: "POST",
+      body: {
+        fname: form.fname.trim(),
+        lname: form.lname.trim(),
+        phone: normalizePhone(form.phone),
+        email: form.email.trim(),
+        bdate: form.bdate || undefined,
+        city: form.city,
+        district: form.district,
+        address: [form.district, form.address.trim()].filter(Boolean).join(" - "),
+        password: form.password,
+        role,
+        notifyEnabled,
+      },
+    });
+    setBusy(false);
+    if (!res.ok) {
+      setError(res.status === 0 ? "تعذر الاتصال بالسيرفر، حاول مرة أخرى" : errorMessage(res, "تعذر إنشاء الحساب، تأكد من البيانات"));
+      if (res.status === 409) setErrors((er) => ({ ...er, email: errorMessage(res) }));
+      return;
     }
+    navigate("/login", { state: { registered: role } });
   };
 
   return (
-    <div
-      dir="rtl"
-      className="min-h-screen bg-gradient-to-b from-[#f3f7fa] to-[#edf3f7] py-8 px-4 font-sans text-slate-800"
-    >
-      <div className="max-w-2xl mx-auto text-center mb-6">
-        <div className="inline-flex items-center justify-center gap-3 mb-2">
-          <div className="w-11 h-11 rounded-xl bg-[#006699] flex items-center justify-center shadow-sm text-white">
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
-              />
-            </svg>
+    <AuthLayout active="signup" width="max-w-2xl">
+      <form onSubmit={submitHandler} className="space-y-7" noValidate>
+        <fieldset>
+          <legend className="text-sm font-extrabold text-slate-900 dark:text-slate-100 mb-3">اختر نوع الحساب</legend>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
+            {ROLES.map(({ key, icon: Icon, title, text }) => {
+              const active = role === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setRole(key)}
+                  className={`relative text-right rounded-2xl border-2 p-4 transition cursor-pointer ${
+                    active ? "border-[#006591] dark:border-sky-500 bg-sky-50/60 dark:bg-sky-500/10" : "border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-600"
+                  }`}
+                >
+                  <span className={`absolute top-4 left-4 w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? "border-[#006591] dark:border-sky-500" : "border-slate-300 dark:border-slate-600"}`}>
+                    {active && <span className="w-2.5 h-2.5 rounded-full bg-[#006591] dark:bg-sky-500" />}
+                  </span>
+                  <span className={`w-11 h-11 rounded-xl flex items-center justify-center text-xl mb-3 ${active ? "bg-[#006591] dark:bg-[#0077a8] text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"}`}>
+                    <Icon />
+                  </span>
+                  <span className="block font-extrabold text-slate-900 dark:text-slate-100 text-sm">{title}</span>
+                  <span className="block text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">{text}</span>
+                </button>
+              );
+            })}
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
-            مهارتي
-          </h1>
-        </div>
-        <p className="text-sm text-slate-500">
-          بوابتك الموثوقة لأفضل الكفاءات والخدمات المهنية في المملكة
-        </p>
-      </div>
+        </fieldset>
 
-      <div className="max-w-2xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-100 p-6 sm:p-8">
-        <div className="bg-slate-100/90 p-1 rounded-xl grid grid-cols-2 gap-1 mb-7">
-          <button
-            type="button"
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-white text-[#006699] font-semibold text-sm shadow-xs cursor-pointer"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
-              />
-              <circle cx="9" cy="7" r="4" />
-              <line x1="19" y1="8" x2="19" y2="14" />
-              <line x1="22" y1="11" x2="16" y2="11" />
-            </svg>
-            <span>حساب جديد</span>
-          </button>
-
-          <Link
-            to="/login"
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-slate-600 hover:text-slate-800 font-medium text-sm transition-colors"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"
-              />
-              <polyline points="10 17 15 12 10 7" />
-              <line x1="15" y1="12" x2="3" y2="12" />
-            </svg>
-            <span>تسجيل الدخول</span>
-          </Link>
-        </div>
-
-        <form onSubmit={submitHandler} className="space-y-6">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <label className="text-sm font-bold text-slate-800">
-                اختر نوع الحساب <span className="text-red-500">*</span>
-              </label>
-              <span className="text-xs text-slate-400">
-                حدد دورك في منصة مهارتي
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setRole("customer")}
-                className={`relative flex items-start gap-3 p-4 rounded-2xl border text-right transition-all cursor-pointer ${
-                  role === "customer"
-                    ? "border-[#006699] bg-[#f0f7fa] ring-1 ring-[#006699]/20"
-                    : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
-                }`}
-              >
-                <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                    role === "customer"
-                      ? "bg-[#006699] text-white"
-                      : "bg-slate-200/80 text-slate-600"
-                  }`}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
-                    />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                </div>
-
-                <div className="flex-1 pl-5">
-                  <div className="text-sm font-bold text-slate-900">
-                    عميل (مستخدم)
-                  </div>
-                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                    طلب خدمات الصيانة والمهن المنزلية بسهولة
-                  </p>
-                </div>
-
-                <span
-                  className={`absolute top-3.5 left-3.5 w-4 h-4 rounded-full flex items-center justify-center ${
-                    role === "customer"
-                      ? "bg-[#006699] text-white"
-                      : "border border-slate-400 bg-white"
-                  }`}
-                >
-                  {role === "customer" && (
-                    <svg
-                      className="w-2.5 h-2.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      viewBox="0 0 24 24"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  )}
-                </span>
-              </button>
-
-              {/* Worker Option */}
-              <button
-                type="button"
-                onClick={() => setRole("worker")}
-                className={`relative flex items-start gap-3 p-4 rounded-2xl border text-right transition-all cursor-pointer ${
-                  role === "worker"
-                    ? "border-[#006699] bg-[#f0f7fa] ring-1 ring-[#006699]/20"
-                    : "border-slate-200 bg-slate-50/60 hover:bg-slate-50"
-                }`}
-              >
-                <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                    role === "worker"
-                      ? "bg-[#006699] text-white"
-                      : "bg-slate-200/80 text-slate-600"
-                  }`}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
-                    />
-                    <circle cx="9" cy="7" r="4" />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M22 21v-2a4 4 0 0 0-3-3.87"
-                    />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M16 3.13a4 4 0 0 1 0 7.75"
-                    />
-                  </svg>
-                </div>
-
-                <div className="flex-1 pl-5">
-                  <div className="text-sm font-bold text-slate-900">
-                    مهني (عامل)
-                  </div>
-                  <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                    انضم كفني معتمد واستقبل طلبات العملاء
-                  </p>
-                </div>
-
-                <span
-                  className={`absolute top-3.5 left-3.5 w-4 h-4 rounded-full flex items-center justify-center ${
-                    role === "worker"
-                      ? "bg-[#006699] text-white"
-                      : "border border-slate-400 bg-white"
-                  }`}
-                >
-                  {role === "worker" && (
-                    <svg
-                      className="w-2.5 h-2.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      viewBox="0 0 24 24"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  )}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* Section Header */}
-          <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-800">
-              <svg
-                className="w-4 h-4 text-[#006699]"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <circle cx="9" cy="10" r="2" />
-                <path d="M15 8h2M15 12h2M7 16h10" />
-              </svg>
-              <span>البيانات الشخصية والاتصال</span>
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#006699] bg-sky-50 px-3 py-1 rounded-full">
-              <svg
-                className="w-3.5 h-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              بيانات مشفرة
+        <fieldset className="space-y-4">
+          <div className="flex items-center justify-between">
+            <legend className="text-sm font-extrabold text-slate-900 dark:text-slate-100">البيانات الشخصية والاتصال</legend>
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 rounded-full px-2.5 py-1">
+              <LuShieldCheck /> بيانات مشفرة
             </span>
           </div>
-
-          {/* Form Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* First Name */}
-            <div>
-              <label
-                htmlFor="fname"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                الاسم الأول <span className="text-red-500">*</span>
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
-                    />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                </span>
-                <input
-                  id="fname"
-                  name="fname"
-                  type="text"
-                  required
-                  placeholder="اسمك الاول"
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Last Name */}
-            <div>
-              <label
-                htmlFor="lname"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                اسم العائلة <span className="text-red-500">*</span>
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
-                    />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                </span>
-                <input
-                  id="lname"
-                  name="lname"
-                  type="text"
-                  required
-                  placeholder="اسمك التاني"
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Phone */}
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label
-                  htmlFor="phone"
-                  className="text-xs font-semibold text-slate-700"
-                >
-                  رقم الجوال <span className="text-red-500">*</span>
-                </label>
-                <span className="text-[11px] font-medium text-[#006699]">
-                  يدعم التحقق عبر نفاذ
-                </span>
-              </div>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-                    <line x1="12" y1="18" x2="12.01" y2="18" />
-                  </svg>
-                </span>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  required
-                  dir="ltr"
-                  placeholder="+2012345678"
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-right text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Email */}
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                البريد الإلكتروني <span className="text-red-500">*</span>
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
-                  </svg>
-                </span>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  dir="ltr"
-                  placeholder="example@gmail.com"
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-right text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Birth Date */}
-            <div>
-              <label
-                htmlFor="bdate"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                تاريخ الميلاد{" "}
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
-                  </svg>
-                </span>
-                <input
-                  id="bdate"
-                  name="bdate"
-                  type="date"
-                  required
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-              </div>
-            </div>
-
-            {/* City */}
-            <div>
-              <label
-                htmlFor="city"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                المدينة والحي <span className="text-red-500">*</span>
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </span>
-                <input
-                  id="city"
-                  name="city"
-                  type="text"
-                  required
-                  placeholder="المدينة - الحي"
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Main Address (Full Width) */}
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="address"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                العنوان الرئيسي (الشارع، رقم المبنى، الرمز البريدي)
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                    <polyline points="9 22 9 12 15 12 15 22" />
-                  </svg>
-                </span>
-                <input
-                  id="address"
-                  name="address"
-                  type="text"
-                  placeholder="الشارع - رقم المبنى - الرمز البريدي "
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-3.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-              </div>
-              <p className="text-[11px] text-slate-400 mt-1.5">
-                يستخدم لتسهيل سرعة وصول المهنيين لعنوانك الافتراضي
-              </p>
-            </div>
-
-            {/* Password */}
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                كلمة المرور <span className="text-red-500">*</span>
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                </span>
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  placeholder="••••••••"
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-10 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute left-3 text-slate-400 hover:text-slate-600 cursor-pointer"
-                  aria-label={
-                    showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"
-                  }
-                >
-                  {showPassword ? (
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
-                  ) : (
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="confirmPassword"
-                className="block text-xs font-semibold text-slate-700 mb-1.5"
-              >
-                تأكيد كلمة المرور <span className="text-red-500">*</span>
-              </label>
-              <div className="relative flex items-center">
-                <span className="absolute right-3.5 text-slate-400 pointer-events-none">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                    <path d="M3 3v5h5" />
-                    <rect x="9" y="11" width="6" height="5" rx="1" />
-                  </svg>
-                </span>
-                <input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type={showConfirmPassword ? "text" : "password"}
-                  required
-                  placeholder="••••••••"
-                  className="w-full bg-slate-100/80 border border-transparent focus:border-[#006699]/40 focus:bg-white rounded-xl py-2.5 pr-10 pl-10 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-all"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword((prev) => !prev)}
-                  className="absolute left-3 text-slate-400 hover:text-slate-600 cursor-pointer"
-                  aria-label={
-                    showConfirmPassword
-                      ? "إخفاء تأكيد كلمة المرور"
-                      : "إظهار تأكيد كلمة المرور"
-                  }
-                >
-                  {showConfirmPassword ? (
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
-                  ) : (
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  )}
-                </button>
-              </div>
-            </div>
+            <AuthField id="fname" label="الاسم الأول" icon={LuUser} autoComplete="given-name" value={form.fname} onChange={set("fname")} error={errors.fname} placeholder="أحمد" />
+            <AuthField id="lname" label="اسم العائلة" icon={LuUser} autoComplete="family-name" value={form.lname} onChange={set("lname")} error={errors.lname} placeholder="مصطفى" />
+            <AuthField
+              id="phone"
+              label="رقم الموبايل"
+              icon={LuPhone}
+              type="tel"
+              dir="ltr"
+              inputMode="numeric"
+              autoComplete="tel"
+              value={form.phone}
+              onChange={set("phone")}
+              error={errors.phone}
+              placeholder={PHONE_PLACEHOLDER}
+              hint="010 / 011 / 012 / 015 — هتقدر تسجّل دخول بيه"
+            />
+            <AuthField id="email" label="البريد الإلكتروني" icon={LuMail} type="email" dir="ltr" autoComplete="email" value={form.email} onChange={set("email")} error={errors.email} placeholder="name@example.com" />
+            <AuthField id="bdate" label="تاريخ الميلاد" optional icon={LuCalendar} type="date" value={form.bdate} max={new Date().toISOString().split("T")[0]} onChange={set("bdate")} error={errors.bdate} />
+            <AuthField id="city" label="المحافظة" icon={LuMapPin} error={errors.city}>
+              <AuthSelect id="city" value={form.city} onChange={set("city")} error={errors.city}>
+                <option value="">اختر المحافظة</option>
+                {CITY_NAMES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </AuthSelect>
+            </AuthField>
+            <AuthField id="district" label="الحي / المنطقة" icon={LuMapPin}>
+              <AuthSelect id="district" value={form.district} onChange={set("district")} disabled={!form.city}>
+                <option value="">{form.city ? "اختر الحي" : "اختر المحافظة أولًا"}</option>
+                {(CITIES[form.city] || []).map((d) => (
+                  <option key={d} value={d}>{d}</option>
+                ))}
+              </AuthSelect>
+            </AuthField>
+            <AuthField
+              id="address"
+              label="العنوان الرئيسي"
+              optional
+              icon={LuHouse}
+              autoComplete="street-address"
+              value={form.address}
+              onChange={set("address")}
+              placeholder="الشارع، رقم العمارة، الدور"
+              hint="بيسهّل وصول المهنيين لعنوانك"
+            />
           </div>
+        </fieldset>
 
-          <input type="hidden" name="role" value={role} />
+        <fieldset className="space-y-4">
+          <legend className="text-sm font-extrabold text-slate-900 dark:text-slate-100 mb-1">كلمة المرور</legend>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <PasswordField autoComplete="new-password" value={form.password} onChange={set("password")} error={errors.password} placeholder="6 أحرف على الأقل" />
+            <PasswordField id="confirmPassword" label="تأكيد كلمة المرور" autoComplete="new-password" value={form.confirmPassword} onChange={set("confirmPassword")} error={errors.confirmPassword} placeholder="أعد كتابة كلمة المرور" />
+          </div>
+        </fieldset>
 
-          {error && (
-            <p className="text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
-              {error}
-            </p>
-          )}
+        <label className="flex items-center justify-between gap-4 rounded-2xl bg-slate-50 dark:bg-slate-800 p-4 cursor-pointer">
+          <span className="flex items-start gap-3">
+            <LuBellRing className="text-xl text-[#006591] dark:text-sky-400 mt-0.5 shrink-0" />
+            <span>
+              <span className="block text-sm font-bold text-slate-900 dark:text-slate-100">التنبيه المباشر بحالة الطلبات والزيارات</span>
+              <span className="block text-xs text-slate-600 dark:text-slate-400 mt-0.5">إشعار فوري بالعروض الجديدة ومواعيد وصول الفني</span>
+            </span>
+          </span>
+          <input type="checkbox" className="sr-only peer" checked={notifyEnabled} onChange={(e) => setNotifyEnabled(e.target.checked)} />
+          <span className="relative w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-600 peer-checked:bg-[#006591] dark:peer-checked:bg-sky-500 transition shrink-0 after:absolute after:top-0.5 after:right-0.5 after:w-5 after:h-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:-translate-x-5" aria-hidden="true" />
+        </label>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full bg-[#b44d00] hover:bg-[#994100] disabled:opacity-60 text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
-          >
-            <span>{submitting ? "جاري إنشاء الحساب..." : "إنشاء الحساب"}</span>
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              viewBox="0 0 24 24"
-            >
-              <line x1="19" y1="12" x2="5" y2="12" />
-              <polyline points="12 19 5 12 12 5" />
-            </svg>
-          </button>
-        </form>
+        <FormError message={error} />
+
+        <SubmitButton busy={busy} busyText="جاري إنشاء الحساب...">
+          <LuCircleCheck /> إنشاء الحساب {role === "worker" ? "المهني" : ""} <LuArrowLeft />
+        </SubmitButton>
+      </form>
+
+      <div className="mt-6">
+        <SocialLogin />
       </div>
-    </div>
+
+      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-300">
+        لديك حساب بالفعل؟{" "}
+        <Link to="/login" className="font-bold text-[#006591] dark:text-sky-400 hover:underline">
+          تسجيل الدخول
+        </Link>
+      </p>
+    </AuthLayout>
   );
 };
 

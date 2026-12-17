@@ -1,29 +1,46 @@
 import { LuClock, LuCircleCheck, LuZap, LuCalendar, LuTimer } from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 
-// اختيارات الموعد السريعة
-const slots = [
-  { key: "same", label: "في نفس موعد العميل (غدا 04:00 م)", time: "16:00", icon: <LuClock /> },
-  { key: "later", label: "بعد الموعد بنصف ساعة (غدا 04:30 م)", time: "16:30", icon: <LuCircleCheck /> },
-  { key: "early", label: "أبكر بساعة (غدا 03:00 م)", time: "15:00", icon: <LuZap /> },
-];
+// "16:00" + 30 دقيقة ← "16:30"
+const shift = (time, minutes) => {
+  const [h, m] = time.split(":").map(Number);
+  const total = (h * 60 + m + minutes + 1440) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+};
+
+// "16:30" ← "04:30 م"
+const label12 = (time) => {
+  const [h, m] = time.split(":").map(Number);
+  return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${h < 12 ? "ص" : "م"}`;
+};
+
+// اختيارات الموعد السريعة محسوبة من موعد العميل (16:00 لو الموعد "فوري")
+const buildSlots = (baseTime) => {
+  const base = /^([01]\d|2[0-3]):[0-5]\d$/.test(baseTime || "") ? baseTime : "16:00";
+  return [
+    { key: "same", label: `في نفس موعد العميل (${label12(base)})`, time: base, icon: <LuClock /> },
+    { key: "later", label: `بعد الموعد بنصف ساعة (${label12(shift(base, 30))})`, time: shift(base, 30), icon: <LuCircleCheck /> },
+    { key: "early", label: `أبكر بساعة (${label12(shift(base, -60))})`, time: shift(base, -60), icon: <LuZap /> },
+  ];
+};
 
 // القسم 2: موعد الحضور
-const ScheduleSection = ({ form, onChange }) => {
+const ScheduleSection = ({ form, onChange, baseTime }) => {
+  const slots = buildSlots(baseTime);
   const pickSlot = (slot) => {
     onChange("slot", slot.key);
     onChange("time", slot.time);
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-sm p-6">
+    <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-6">
       <SectionTitle
         num="2"
         title="موعد الحضور والمدة التقديرية"
         subtitle="الدقة في التوقيت من أهم معايير تقييمك كفني محترف"
       />
 
-      <div className="text-sm text-slate-700 mb-2">خيارات سريعة للموعد:</div>
+      <div className="text-sm text-slate-700 dark:text-slate-300 mb-2">خيارات سريعة للموعد:</div>
       <div className="flex flex-wrap gap-2 mb-5">
         {slots.map((s) => (
           <button
@@ -32,7 +49,7 @@ const ScheduleSection = ({ form, onChange }) => {
             onClick={() => pickSlot(s)}
             className={
               "flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer " +
-              (form.slot === s.key ? "bg-[#00658f] text-white" : "bg-[#F0F3FF] text-slate-700")
+              (form.slot === s.key ? "bg-[#00658f] dark:bg-[#0077a8] text-white" : "bg-[#F0F3FF] dark:bg-slate-800 text-slate-700 dark:text-slate-300")
             }
           >
             {s.icon}
@@ -43,12 +60,12 @@ const ScheduleSection = ({ form, onChange }) => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-bold text-slate-800 mb-1.5">
+          <label className="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">
             موعد وتاريخ الزيارة الدقيق
           </label>
-          <div className="flex items-center gap-2 bg-[#F0F3FF] rounded-xl px-4 py-3">
-            <LuCalendar className="text-slate-500" />
-            <input
+          <div className="flex items-center gap-2 bg-[#F0F3FF] dark:bg-slate-800 rounded-xl px-4 py-3">
+            <LuCalendar className="text-slate-500 dark:text-slate-400" />
+            <input aria-label="موعد وتاريخ الزيارة الدقيق"
               type="time"
               value={form.time}
               onChange={(e) => {
@@ -61,12 +78,12 @@ const ScheduleSection = ({ form, onChange }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-slate-800 mb-1.5">
+          <label className="block text-sm font-bold text-slate-800 dark:text-slate-200 mb-1.5">
             الوقت المتوقع لإنهاء العمل
           </label>
-          <div className="flex items-center gap-2 bg-[#F0F3FF] rounded-xl px-4 py-3">
-            <LuTimer className="text-slate-500" />
-            <select
+          <div className="flex items-center gap-2 bg-[#F0F3FF] dark:bg-slate-800 rounded-xl px-4 py-3">
+            <LuTimer className="text-slate-500 dark:text-slate-400" />
+            <select aria-label="الوقت المتوقع لإنهاء العمل"
               value={form.duration}
               onChange={(e) => onChange("duration", e.target.value)}
               className="bg-transparent outline-none w-full cursor-pointer"

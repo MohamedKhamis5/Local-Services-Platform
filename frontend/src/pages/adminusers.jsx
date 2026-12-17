@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import AdminBar from "../components/dashboard/adminbar.jsx";
+import { api, errorMessage } from "../lib/api";
+import { CURRENCY } from "../config/locale";
 
 
 import { useToast }
-from "../components/dashboard/helpers.jsx";
+from "../components/dashboard/useToast.jsx";
 
 import UsersHead, {UsersStats,UsersFilters,} 
 from "../components/users/usersheader.jsx";
@@ -27,22 +29,64 @@ const first = {
   area: "all",
 };
 
+// حالة الحساب في قاعدة البيانات -> شكل العرض في الجدول
+const statusView = {
+  active: { status: "نشط وفعال", statusType: "green" },
+  pending: { status: "بانتظار الاعتماد", statusType: "amber" },
+  warning: { status: "عليه عقوبة", statusType: "amber" },
+  suspended: { status: "موقوف", statusType: "red" },
+};
+
+// إجراء الأدمن -> الحالة اللي بتتحفظ في الباك اند
+const actStatus = {
+  suspend: "suspended",
+  penalize: "warning",
+  approve: "active",
+  reject: "rejected",
+  unban: "active",
+};
+
+// مرحلة ملف المهني تحت المراجعة (معالج الاعتماد)
+const onboardingView = {
+  submitted: { status: "جاهز للمراجعة", statusType: "amber" },
+  rejected: { status: "مرفوض", statusType: "red" },
+};
+
 const toUser = (u) => {
-  const kind = u.role === "worker" ? "pros" : "clients";
+  const isPro = u.role === "worker" || u.role === "craftsman";
+  const kind =
+    u.role === "admin"
+      ? "supervisors"
+      : isPro
+      ? u.status === "pending"
+        ? "pending"
+        : "pros"
+      : "clients";
+  const activity = u.activity || {};
+
+  // التخصص والنشاط والرصيد من السيرفر (كانت "-" و 0 ثابتين)
+  const job = isPro
+    ? `${u.specialty || "فني"} • ★ ${Number(u.rating || 0).toFixed(1)} • ${activity.completedJobs || 0} مهمة`
+    : u.role === "admin"
+    ? "إدارة المنصة"
+    : `${activity.ordersCount || 0} طلب`;
 
   return {
     id: u._id,
     name: ((u.fname || "") + " " + (u.lname || "")).trim(),
     kind: kind,
     roleText: kindText[kind],
-    job: "-",
+    job,
     phone: u.phone,
     email: u.email,
     area: u.city,
-
-    balance: 0,
-    status: "نشط وفعال",
-    statusType: "green",
+    balance: isPro ? activity.balance || 0 : activity.spent || 0,
+    statusReason: u.statusReason || "",
+    openDispute: u.openDispute,
+    isPro,
+    documents: u.documents || {},
+    createdAt: u.createdAt,
+    ...((u.status === "pending" && onboardingView[u.onboardingStatus]) || statusView[u.status] || statusView.active),
     joined: u.createdAt? "انضم: " + new Date(u.createdAt).toLocaleDateString("ar-EG"): "-",
   };
 };
@@ -55,24 +99,25 @@ const AdminUsers = () => {
   const [adding, setAdding] = useState(false);
   const [picked, setPicked] = useState(null);
   const [changes, setChanges] = useState({});
-  const [extra, setExtra] = useState([]);
   const [server, setServer] = useState([]);
   const [toast, show] = useToast();
 
+  const loadUsers = useCallback(
+    () =>
+      api("/api/getusers").then((res) => {
+        setServer(res.ok ? (res.data.users || []).map(toUser) : []);
+        setChanges({});
+      }),
+    []
+  );
+
   useEffect(() => {
-    fetch("http://localhost:3000/api/getusers", {
-      credentials: "include",
-    })
-      .then((res) => res.json())
-      .then((data) => setServer((data.users || []).map(toUser)))
-      .catch(() => setServer([]));
-  }, []);
+    loadUsers();
+  }, [loadUsers]);
 
-  const currency = "ج.م";
+  const currency = CURRENCY;
 
-  const all = extra
-    .concat(server)
-    .map((u) => Object.assign({}, u, changes[u.id]));
+  const all = server.map((u) => Object.assign({}, u, changes[u.id]));
 
   const areas = Array.from(
     new Set(all.map((u) => u.area).filter(Boolean))
@@ -143,13 +188,32 @@ const AdminUsers = () => {
     show("تم تنزيل " + exportUsers(list) + " صف");
   };
 
-  const act = (action, u) => {
+  const act = async (action, u) => {
     if (!window.confirm(actText[action] + " " + u.name + "؟")) return;
 
-    setChanges(
-      Object.assign({}, changes, { [u.id]: actResult[action] })
-    );
+    // سبب التقييد يُحفظ مع الحالة (اختياري)
+    const reason = ["suspend", "penalize", "reject"].includes(action)
+      ? window.prompt("سبب الإجراء (اختياري):", "") || ""
+      : "";
 
+    const res = await api(`/api/admin/users/${u.id}/status`, {
+      method: "PATCH",
+      body: { status: actStatus[action], reason },
+    });
+    if (!res.ok) {
+      show(errorMessage(res, "تعذر تحديث الحالة"));
+      return;
+    }
+    setChanges((prev) =>
+      Object.assign({}, prev, {
+        [u.id]: Object.assign(
+          {},
+          actResult[action],
+          { statusReason: res.data.user?.statusReason || "" },
+          action === "approve" ? { kind: "pros", roleText: kindText.pros } : {}
+        ),
+      })
+    );
     show("تم تحديث حالة " + u.name);
   };
 
@@ -162,36 +226,23 @@ const AdminUsers = () => {
     }
   };
 
-  const save = (form) => {
-    const pros = form.kind === "pros";
-
-    const local = {
-      id: "new" + Date.now(),
-      name: form.name,
-      phone: form.phone,
-      email: form.email,
-      area: form.area || "-",
-      kind: pros ? "pending" : form.kind,
-      roleText: kindText[form.kind],
-      job: "-",
-      joined: "انضم: اليوم",
-      balance: 0,
-      status: pros ? "بانتظار الاعتماد" : "نشط وفعال",
-      statusType: pros ? "amber" : "green",
-    };
-
-    setExtra([local].concat(extra));
+  // إضافة حقيقية في قاعدة البيانات (كانت محلية وتختفي بعد التحديث)
+  const save = async (form) => {
+    const res = await api("/api/admin/users", { method: "POST", body: form });
+    if (!res.ok) return errorMessage(res, "تعذر إضافة الحساب");
+    await loadUsers();
     show("تمت إضافة " + form.name);
+    return { tempPassword: res.data.tempPassword };
   };
   
   return (
     <div
       dir="rtl"
-      className="adminPage min-h-screen p-4 flex gap-4 items-start text-slate-800"
+      className="adminPage min-h-screen p-4 flex flex-col lg:flex-row gap-4 lg:items-start text-slate-800 dark:text-slate-200"
     >
       <AdminBar active="users" />
 
-      <main className="flex-1 min-w-0 flex flex-col gap-4">
+      <main className="w-full flex-1 min-w-0 flex flex-col gap-4">
         <UsersStats stats={buildStats(all)} />
 
         <UsersHead
