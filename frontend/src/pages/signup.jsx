@@ -7,9 +7,9 @@ import { api, errorMessage } from "../lib/api";
 import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, isEgyptianMobile, normalizePhone } from "../config/locale";
 
 const ROLES = [
-  { key: "customer", icon: LuHouse, title: "عميل (مستخدم)", text: "اطلب خدمات الصيانة واستقبل عروض أسعار من مهنيين معتمدين." },
-  { key: "worker", icon: LuHardHat, title: "مهني (عامل)", text: "استقبل طلبات قريبة منك، قدّم عروضك، وابنِ ملف أعمال وتقييمات." },
-];
+{ key: "customer", icon: LuHouse, title: "عميل (مستخدم)", text: "اطلب خدمات الصيانة واستقبل عروض أسعار من مهنيين معتمدين." },
+{ key: "worker", icon: LuHardHat, title: "مهني (عامل)", text: "استقبل طلبات قريبة منك، قدّم عروضك، وابنِ ملف أعمال وتقييمات." }];
+
 
 const EMPTY = {
   fname: "",
@@ -21,10 +21,10 @@ const EMPTY = {
   district: "",
   address: "",
   password: "",
-  confirmPassword: "",
+  confirmPassword: ""
 };
 
-// التحقق في الواجهة قبل الإرسال — رسالة تحت كل حقل
+
 const validate = (f) => {
   const e = {};
   if (f.fname.trim().length < 2) e.fname = "أدخل الاسم الأول";
@@ -38,7 +38,7 @@ const validate = (f) => {
   return e;
 };
 
-// إنشاء حساب جديد (شاشة 8) — POST /api/user/register
+
 const Signup = () => {
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -78,8 +78,8 @@ const Signup = () => {
         address: [form.district, form.address.trim()].filter(Boolean).join(" - "),
         password: form.password,
         role,
-        notifyEnabled,
-      },
+        notifyEnabled
+      }
     });
     setBusy(false);
     if (!res.ok) {
@@ -106,8 +106,8 @@ const Signup = () => {
                   aria-checked={active}
                   onClick={() => setRole(key)}
                   className={`relative text-right rounded-2xl border-2 p-4 transition cursor-pointer ${
-                    active ? "border-[#006591] dark:border-sky-500 bg-sky-50/60 dark:bg-sky-500/10" : "border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-600"
-                  }`}
+                  active ? "border-[#006591] dark:border-sky-500 bg-sky-50/60 dark:bg-sky-500/10" : "border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-600"}`
+                  }
                 >
                   <span className={`absolute top-4 left-4 w-5 h-5 rounded-full border-2 flex items-center justify-center ${active ? "border-[#006591] dark:border-sky-500" : "border-slate-300 dark:border-slate-600"}`}>
                     {active && <span className="w-2.5 h-2.5 rounded-full bg-[#006591] dark:bg-sky-500" />}
@@ -117,8 +117,8 @@ const Signup = () => {
                   </span>
                   <span className="block font-extrabold text-slate-900 dark:text-slate-100 text-sm">{title}</span>
                   <span className="block text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">{text}</span>
-                </button>
-              );
+                </button>);
+
             })}
           </div>
         </fieldset>
@@ -152,17 +152,17 @@ const Signup = () => {
             <AuthField id="city" label="المحافظة" icon={LuMapPin} error={errors.city}>
               <AuthSelect id="city" value={form.city} onChange={set("city")} error={errors.city}>
                 <option value="">اختر المحافظة</option>
-                {CITY_NAMES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
+                {CITY_NAMES.map((c) =>
+                <option key={c} value={c}>{c}</option>
+                )}
               </AuthSelect>
             </AuthField>
             <AuthField id="district" label="الحي / المنطقة" icon={LuMapPin}>
               <AuthSelect id="district" value={form.district} onChange={set("district")} disabled={!form.city}>
                 <option value="">{form.city ? "اختر الحي" : "اختر المحافظة أولًا"}</option>
-                {(CITIES[form.city] || []).map((d) => (
-                  <option key={d} value={d}>{d}</option>
-                ))}
+                {(CITIES[form.city] || []).map((d) =>
+                <option key={d} value={d}>{d}</option>
+                )}
               </AuthSelect>
             </AuthField>
             <AuthField
@@ -216,8 +216,8 @@ const Signup = () => {
           تسجيل الدخول
         </Link>
       </p>
-    </AuthLayout>
-  );
+    </AuthLayout>);
+
 };
 
 export default Signup;

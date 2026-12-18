@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-// كارت تصنيف في الرئيسية ← /services/:category
+
 const ServiceCard = ({ slug, Icon, color, title, overview, count, loading }) => {
   return (
     <Link
@@ -16,16 +16,16 @@ const ServiceCard = ({ slug, Icon, color, title, overview, count, loading }) => 
       </div>
 
       <div className="w-full py-2.5 px-4 rounded-full bg-[#eaf1ff] dark:bg-sky-500/10 text-[#0c6c8d] dark:text-sky-400 font-bold text-sm text-center">
-        {loading ? (
-          <span className="inline-block w-20 h-3 rounded bg-sky-100 dark:bg-sky-500/15 animate-pulse align-middle" aria-hidden="true" />
-        ) : count ? (
-          `${Number(count).toLocaleString("ar-EG")} مهني متاح`
-        ) : (
-          "اطلب الخدمة واستقبل العروض"
-        )}
+        {loading ?
+        <span className="inline-block w-20 h-3 rounded bg-sky-100 dark:bg-sky-500/15 animate-pulse align-middle" aria-hidden="true" /> :
+        count ?
+        `${Number(count).toLocaleString("ar-EG")} مهني متاح` :
+
+        "اطلب الخدمة واستقبل العروض"
+        }
       </div>
-    </Link>
-  );
+    </Link>);
+
 };
 
 export default ServiceCard;

@@ -8,10 +8,10 @@ import { useApi } from "../../lib/useApi";
 import { api, errorMessage } from "../../lib/api";
 import { hasPoint } from "../../lib/addresses";
 
-// العناوين المسجلة + خريطة بكل النقاط — /api/user/addresses
+
 export default function AddressesSection({ city, onCountChange }) {
   const { data, loading, error, reload, setData } = useApi("/api/user/addresses", "تعذر تحميل العناوين");
-  const [editing, setEditing] = useState(undefined); // undefined مقفول، null إضافة، object تعديل
+  const [editing, setEditing] = useState(undefined);
   const [busyId, setBusyId] = useState(null);
   const [notice, setNotice] = useState("");
   const addresses = data?.addresses || [];
@@ -27,8 +27,8 @@ export default function AddressesSection({ city, onCountChange }) {
     setBusyId(a._id);
     const res = await api(path, { method });
     setBusyId(null);
-    if (res.ok) update(res.data.addresses, msg);
-    else setNotice(errorMessage(res, "تعذر تنفيذ العملية"));
+    if (res.ok) update(res.data.addresses, msg);else
+    setNotice(errorMessage(res, "تعذر تنفيذ العملية"));
   };
 
   return (
@@ -50,56 +50,56 @@ export default function AddressesSection({ city, onCountChange }) {
 
       {notice && <p role="status" className="text-xs font-bold text-[#006591] dark:text-sky-400 bg-sky-50 dark:bg-sky-500/10 rounded-xl px-3 py-2">{notice}</p>}
 
-      {loading ? (
-        <LoadingState text="جاري تحميل العناوين..." />
-      ) : error ? (
-        <ErrorState message={error} onRetry={reload} />
-      ) : !addresses.length ? (
-        <EmptyState
-          icon={LuMapPinOff}
-          title="مفيش عناوين محفوظة"
-          text="ضيف عنوان بيتك وحدده على الخريطة عشان الفني يوصلك من غير مكالمات."
-          action={
-            <button type="button" onClick={() => setEditing(null)} className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold cursor-pointer">
+      {loading ?
+      <LoadingState text="جاري تحميل العناوين..." /> :
+      error ?
+      <ErrorState message={error} onRetry={reload} /> :
+      !addresses.length ?
+      <EmptyState
+        icon={LuMapPinOff}
+        title="مفيش عناوين محفوظة"
+        text="ضيف عنوان بيتك وحدده على الخريطة عشان الفني يوصلك من غير مكالمات."
+        action={
+        <button type="button" onClick={() => setEditing(null)} className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold cursor-pointer">
               أضف أول عنوان
             </button>
-          }
+        }
+      /> :
+
+      <>
+          {addresses.some(hasPoint) &&
+        <MapView
+          city={city}
+          height="h-56"
+          points={addresses.map((a) => ({ id: a._id, lat: a.lat, lng: a.lng, label: a.label, active: a.isDefault }))}
         />
-      ) : (
-        <>
-          {addresses.some(hasPoint) && (
-            <MapView
-              city={city}
-              height="h-56"
-              points={addresses.map((a) => ({ id: a._id, lat: a.lat, lng: a.lng, label: a.label, active: a.isDefault }))}
-            />
-          )}
+        }
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {addresses.map((a) => (
-              <AddressCard
-                key={a._id}
-                address={a}
-                busy={busyId === a._id}
-                onEdit={setEditing}
-                onDelete={(x) => act(x, `/api/user/addresses/${x._id}`, "DELETE", "تم حذف العنوان", `حذف عنوان "${x.label}"؟`)}
-                onSetDefault={(x) => act(x, `/api/user/addresses/${x._id}/default`, "PATCH", `"${x.label}" بقى العنوان الافتراضي`)}
-              />
-            ))}
+            {addresses.map((a) =>
+          <AddressCard
+            key={a._id}
+            address={a}
+            busy={busyId === a._id}
+            onEdit={setEditing}
+            onDelete={(x) => act(x, `/api/user/addresses/${x._id}`, "DELETE", "تم حذف العنوان", `حذف عنوان "${x.label}"؟`)}
+            onSetDefault={(x) => act(x, `/api/user/addresses/${x._id}/default`, "PATCH", `"${x.label}" بقى العنوان الافتراضي`)}
+          />
+          )}
           </div>
         </>
-      )}
+      }
 
-      {editing !== undefined && (
-        <AddressFormModal
-          address={editing}
-          defaultCity={city}
-          onClose={() => setEditing(undefined)}
-          onSaved={(list) => {
-            update(list, editing ? "تم تعديل العنوان" : "تمت إضافة العنوان");
-            setEditing(undefined);
-          }}
-        />
-      )}
-    </section>
-  );
+      {editing !== undefined &&
+      <AddressFormModal
+        address={editing}
+        defaultCity={city}
+        onClose={() => setEditing(undefined)}
+        onSaved={(list) => {
+          update(list, editing ? "تم تعديل العنوان" : "تمت إضافة العنوان");
+          setEditing(undefined);
+        }}
+      />
+      }
+    </section>);
+
 }

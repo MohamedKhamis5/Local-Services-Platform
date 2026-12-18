@@ -6,8 +6,8 @@ import {
   LuTriangleAlert,
   LuGavel,
   LuX,
-  LuRefreshCw,
-} from "react-icons/lu";
+  LuRefreshCw } from
+"react-icons/lu";
 import AdminBar from "../components/dashboard/adminbar.jsx";
 import { ErrorState } from "../components/common/States";
 import { api, errorMessage } from "../lib/api";
@@ -17,27 +17,27 @@ import { DISPUTE_STATUS, DISPUTE_DECISIONS } from "../config/disputes";
 import "./admindashboard.css";
 
 const TABS = [
-  { key: "all", label: "الكل" },
-  { key: "open", label: "جديدة" },
-  { key: "investigating", label: "قيد التحقيق" },
-  { key: "awaiting_parties", label: "بانتظار الطرفين" },
-  { key: "resolved", label: "تم الفصل" },
-];
+{ key: "all", label: "الكل" },
+{ key: "open", label: "جديدة" },
+{ key: "investigating", label: "قيد التحقيق" },
+{ key: "awaiting_parties", label: "بانتظار الطرفين" },
+{ key: "resolved", label: "تم الفصل" }];
+
 
 const Evidence = ({ list }) =>
-  list?.length ? (
-    <div className="flex flex-wrap gap-2 mt-2">
-      {list.map((src) => (
-        <a key={src} href={fileUrl(src)} target="_blank" rel="noopener noreferrer">
+list?.length ?
+<div className="flex flex-wrap gap-2 mt-2">
+      {list.map((src) =>
+  <a key={src} href={fileUrl(src)} target="_blank" rel="noopener noreferrer">
           <img loading="lazy" decoding="async" src={fileUrl(src)} alt="دليل" className="w-20 h-16 object-cover rounded-lg border border-slate-200 dark:border-slate-700" />
         </a>
-      ))}
-    </div>
-  ) : (
-    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">لا توجد أدلة مرفقة</p>
-  );
+  )}
+    </div> :
 
-// نافذة تفاصيل البلاغ والحكم النهائي في المبلغ المحجوز
+<p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2">لا توجد أدلة مرفقة</p>;
+
+
+
 const DisputeDetails = ({ id, onClose, onChanged }) => {
   const { data, error: loadError, reload } = useApi(`/api/admin/disputes/${id}`, "تعذر تحميل البلاغ");
   const [notes, setNotes] = useState("");
@@ -83,8 +83,8 @@ const DisputeDetails = ({ id, onClose, onChanged }) => {
 
         {(error || loadError) && <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-xl px-3 py-2">{error || loadError}</p>}
 
-        {data && (
-          <>
+        {data &&
+        <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
               <div className="chip p-3">
                 <div className="text-slate-600 dark:text-slate-400">مبلغ الضمان المحتجز</div>
@@ -121,111 +121,111 @@ const DisputeDetails = ({ id, onClose, onChanged }) => {
                   {data.provider?.name}{" "}
                   <span className="text-[10px] text-slate-600 dark:text-slate-400">★ {Number(data.provider?.rating || 0).toFixed(1)}</span>
                 </div>
-                {d.response?.text ? (
-                  <>
+                {d.response?.text ?
+              <>
                     <p className="text-xs text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">{d.response.text}</p>
                     <Evidence list={d.response.evidence} />
-                  </>
-                ) : (
-                  <p className="text-xs text-amber-700 dark:text-amber-400 mt-2">لم يرد المهني بعد</p>
-                )}
+                  </> :
+
+              <p className="text-xs text-amber-700 dark:text-amber-400 mt-2">لم يرد المهني بعد</p>
+              }
               </div>
             </div>
 
             <div className="chip p-4 text-xs text-slate-600 dark:text-slate-300">
               <div className="font-extrabold text-slate-800 dark:text-slate-200 mb-1">تقرير التحقق التلقائي</div>
               <ul className="list-disc pr-5 space-y-0.5">
-                {data.report.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
+                {data.report.map((line) =>
+              <li key={line}>{line}</li>
+              )}
               </ul>
             </div>
 
-            {resolved ? (
-              <div className="bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-xl p-4 text-sm">
+            {resolved ?
+          <div className="bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-xl p-4 text-sm">
                 <b>تم الفصل:</b> {DISPUTE_DECISIONS[d.decision]}
                 {d.adminNotes && <p className="text-xs mt-1">ملاحظات: {d.adminNotes}</p>}
-              </div>
-            ) : (
-              <div className="flex flex-col gap-3">
+              </div> :
+
+          <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap gap-2">
-                  {["investigating", "awaiting_parties"].map((st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      disabled={busy || d.status === st}
-                      onClick={() => run(`/api/admin/disputes/${id}/status`, { status: st })}
-                      className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer disabled:opacity-50"
-                    >
+                  {["investigating", "awaiting_parties"].map((st) =>
+              <button
+                key={st}
+                type="button"
+                disabled={busy || d.status === st}
+                onClick={() => run(`/api/admin/disputes/${id}/status`, { status: st })}
+                className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer disabled:opacity-50"
+              >
                       نقل إلى: {DISPUTE_STATUS[st].text}
                     </button>
-                  ))}
-                  {data.provider && data.provider.status !== "suspended" && (
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() =>
-                        run(
-                          `/api/admin/users/${data.provider.id}/status`,
-                          { status: "suspended", reason: `للتحقيق في البلاغ ${d.number}` },
-                          `إيقاف حساب ${data.provider.name} مؤقتًا للتحقيق؟`
-                        )
-                      }
-                      className="px-3 py-2 rounded-xl text-xs font-bold bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 cursor-pointer disabled:opacity-50"
-                    >
+              )}
+                  {data.provider && data.provider.status !== "suspended" &&
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() =>
+                run(
+                  `/api/admin/users/${data.provider.id}/status`,
+                  { status: "suspended", reason: `للتحقيق في البلاغ ${d.number}` },
+                  `إيقاف حساب ${data.provider.name} مؤقتًا للتحقيق؟`
+                )
+                }
+                className="px-3 py-2 rounded-xl text-xs font-bold bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 cursor-pointer disabled:opacity-50"
+              >
                       إيقاف حساب الفني مؤقتًا للتحقيق
                     </button>
-                  )}
+              }
                 </div>
 
                 <textarea
-                  rows={3}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  aria-label="ملاحظات التدقيق الداخلي"
-            placeholder="ملاحظات التدقيق الداخلي (تظهر للطرفين مع الحكم)"
-                  className="chip p-3 text-sm outline-none resize-none"
-                />
+              rows={3}
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              aria-label="ملاحظات التدقيق الداخلي"
+              placeholder="ملاحظات التدقيق الداخلي (تظهر للطرفين مع الحكم)"
+              className="chip p-3 text-sm outline-none resize-none"
+            />
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                   <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() =>
-                      run(`/api/admin/disputes/${id}/resolve`, { decision: "refund_customer", notes }, "استرداد كامل المبلغ للعميل؟")
-                    }
-                    className="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
-                  >
+                type="button"
+                disabled={busy}
+                onClick={() =>
+                run(`/api/admin/disputes/${id}/resolve`, { decision: "refund_customer", notes }, "استرداد كامل المبلغ للعميل؟")
+                }
+                className="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+              >
                     استرداد كامل للعميل ({formatMoney(d.escrowAmount)})
                   </button>
                   <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() =>
-                      run(`/api/admin/disputes/${id}/resolve`, { decision: "release_to_pro", notes }, "صرف المبلغ للفني؟")
-                    }
-                    className="py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
-                  >
+                type="button"
+                disabled={busy}
+                onClick={() =>
+                run(`/api/admin/disputes/${id}/resolve`, { decision: "release_to_pro", notes }, "صرف المبلغ للفني؟")
+                }
+                className="py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+              >
                     صرف المبلغ للفني
                   </button>
                   <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() =>
-                      run(`/api/admin/disputes/${id}/resolve`, { decision: "split", notes }, "تسوية ودية بقسمة المبلغ 50% لكل طرف؟")
-                    }
-                    className="py-3 rounded-xl bg-[#006699] dark:bg-[#0077a8] hover:bg-[#00557f] dark:hover:bg-[#00557f] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
-                  >
+                type="button"
+                disabled={busy}
+                onClick={() =>
+                run(`/api/admin/disputes/${id}/resolve`, { decision: "split", notes }, "تسوية ودية بقسمة المبلغ 50% لكل طرف؟")
+                }
+                className="py-3 rounded-xl bg-[#006699] dark:bg-[#0077a8] hover:bg-[#00557f] dark:hover:bg-[#00557f] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+              >
                     تسوية ودية (50% لكل طرف)
                   </button>
                 </div>
               </div>
-            )}
+          }
           </>
-        )}
+        }
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default function AdminDisputes() {
@@ -235,7 +235,7 @@ export default function AdminDisputes() {
   const [picked, setPicked] = useState(null);
   const [toast, setToast] = useState("");
 
-  const shown = data.disputes.filter((d) => (filter === "all" ? true : d.status === filter));
+  const shown = data.disputes.filter((d) => filter === "all" ? true : d.status === filter);
 
   return (
     <div
@@ -273,20 +273,20 @@ export default function AdminDisputes() {
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            {TABS.map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => setFilter(t.key)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${
-                  filter === t.key
-                    ? "bg-[#006699] dark:bg-[#0077a8] text-white"
-                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
-                }`}
-              >
+            {TABS.map((t) =>
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => setFilter(t.key)}
+              className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${
+              filter === t.key ?
+              "bg-[#006699] dark:bg-[#0077a8] text-white" :
+              "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"}`
+              }
+            >
                 {t.label} ({data.counts[t.key] || 0})
               </button>
-            ))}
+            )}
           </div>
           <button
             type="button"
@@ -302,26 +302,26 @@ export default function AdminDisputes() {
 
         <div className="grid grid-cols-1 gap-3">
           {loading && <div className="card p-8 text-center text-sm text-slate-600 dark:text-slate-400">جاري تحميل البلاغات...</div>}
-          {!loading && !error && shown.length === 0 && (
-            <div className="card p-8 text-center text-sm text-slate-600 dark:text-slate-400">لا توجد بلاغات في هذا القسم</div>
-          )}
-          {shown.map((item) => (
-            <div
-              key={item._id}
-              className="card p-5 flex flex-wrap items-center justify-between gap-4"
-            >
+          {!loading && !error && shown.length === 0 &&
+          <div className="card p-8 text-center text-sm text-slate-600 dark:text-slate-400">لا توجد بلاغات في هذا القسم</div>
+          }
+          {shown.map((item) =>
+          <div
+            key={item._id}
+            className="card p-5 flex flex-wrap items-center justify-between gap-4"
+          >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-extrabold text-[#006699] dark:text-sky-400">{item.number}</span>
                   <span className="text-xs text-slate-600 dark:text-slate-400">• طلب {item.orderCode}</span>
-                  {item.severity === "urgent" && item.status !== "resolved" && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400">
+                  {item.severity === "urgent" && item.status !== "resolved" &&
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400">
                       <LuTriangleAlert /> عاجل
                     </span>
-                  )}
+                }
                   <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${DISPUTE_STATUS[item.status]?.cls}`}
-                  >
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${DISPUTE_STATUS[item.status]?.cls}`}
+                >
                     {item.status === "resolved" ? <LuCircleCheck /> : <LuClock />}
                     {DISPUTE_STATUS[item.status]?.text}
                   </span>
@@ -332,38 +332,38 @@ export default function AdminDisputes() {
                   العميل: <strong>{item.customerName}</strong> — الفني:{" "}
                   <strong>{item.providerName}</strong> • {formatMoney(item.escrowAmount)} ({timeAgo(item.createdAt)})
                 </p>
-                {item.decisionText && (
-                  <p className="text-xs text-emerald-700 dark:text-emerald-400 font-bold">الحكم: {item.decisionText}</p>
-                )}
+                {item.decisionText &&
+              <p className="text-xs text-emerald-700 dark:text-emerald-400 font-bold">الحكم: {item.decisionText}</p>
+              }
               </div>
 
               <button
-                type="button"
-                onClick={() => setPicked(item._id)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${
-                  item.status === "resolved"
-                    ? "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
-                    : "bg-emerald-700 hover:bg-emerald-800 text-white"
-                }`}
-              >
+              type="button"
+              onClick={() => setPicked(item._id)}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${
+              item.status === "resolved" ?
+              "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600" :
+              "bg-emerald-700 hover:bg-emerald-800 text-white"}`
+              }
+            >
                 {item.status === "resolved" ? <LuShieldAlert /> : <LuGavel />}
                 <span>{item.status === "resolved" ? "عرض التفاصيل" : "مراجعة وإصدار الحكم"}</span>
               </button>
             </div>
-          ))}
+          )}
         </div>
       </main>
 
-      {picked && (
-        <DisputeDetails
-          id={picked}
-          onClose={() => setPicked(null)}
-          onChanged={(message) => {
-            if (message) setToast(message);
-            reload();
-          }}
-        />
-      )}
-    </div>
-  );
+      {picked &&
+      <DisputeDetails
+        id={picked}
+        onClose={() => setPicked(null)}
+        onChanged={(message) => {
+          if (message) setToast(message);
+          reload();
+        }}
+      />
+      }
+    </div>);
+
 }

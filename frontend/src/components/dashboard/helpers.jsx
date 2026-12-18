@@ -1,5 +1,5 @@
 const StatTile = ({
-  icon: Icon,color,title,value,note,noteColor,}) => {
+  icon: Icon, color, title, value, note, noteColor }) => {
   const hasNote = note !== undefined;
 
 
@@ -8,8 +8,8 @@ const StatTile = ({
     <div className="card p-4 flex items-center gap-3">
       <div
         className={
-          "w-11 h-11 rounded-xl flex items-center justify-center text-xl " +
-          color
+        "w-11 h-11 rounded-xl flex items-center justify-center text-xl " +
+        color
         }
       >
         <Icon />
@@ -20,8 +20,8 @@ const StatTile = ({
           {title}
         </div>
 
-        {hasNote ? (
-          <div className="flex items-end justify-between gap-2">
+        {hasNote ?
+        <div className="flex items-end justify-between gap-2">
             <span className="text-3xl font-extrabold leading-9">
               {value}
             </span>
@@ -29,18 +29,18 @@ const StatTile = ({
             <span className={"text-[10px] " + noteColor}>
               {note}
             </span>
-          </div>
-        ) : (
-          <div className="text-3xl font-extrabold leading-9">
+          </div> :
+
+        <div className="text-3xl font-extrabold leading-9">
             {value}
           </div>
-        )}
+        }
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
-// لو اتبعت onSubmit النافذة بتبقى form (زرار type="submit" مكانش بيعمل حاجة قبل كده)
+
 const Modal = ({ onClose, card, children, onSubmit }) => {
   const Box = onSubmit ? "form" : "div";
   return (
@@ -56,7 +56,7 @@ const Modal = ({ onClose, card, children, onSubmit }) => {
       >
         {children}
       </Box>
-    </div>
-  );
+    </div>);
+
 };
 export { StatTile, Modal };

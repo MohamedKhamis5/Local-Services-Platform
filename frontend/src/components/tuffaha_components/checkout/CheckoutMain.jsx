@@ -59,12 +59,12 @@ const CheckoutMain = () => {
     setErrorMsg("");
     const res = await api(`/api/offers/${offer._id}/accept`, {
       method: "PATCH",
-      // paymentType يحدد حالة الدفع في السيرفر (نقدي = عند الإنجاز، غيره = محجوز)
-      body: { paymentType: paymentMethod, visitDate, visitTime, notes, location },
+
+      body: { paymentType: paymentMethod, visitDate, visitTime, notes, location }
     });
     setSubmitting(false);
-    if (res.ok) setConfirmed(true);
-    else setErrorMsg(errorMessage(res, "تعذر تأكيد الحجز، حاول مرة أخرى."));
+    if (res.ok) setConfirmed(true);else
+    setErrorMsg(errorMessage(res, "تعذر تأكيد الحجز، حاول مرة أخرى."));
   };
 
   if (loading) {
@@ -74,16 +74,16 @@ const CheckoutMain = () => {
         className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 flex items-center justify-center text-sm text-slate-600 dark:text-slate-400"
       >
         جاري تحميل بيانات الحجز والدفع...
-      </div>
-    );
+      </div>);
+
   }
 
   if (loadError) {
     return (
       <div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 p-6">
         <ErrorState message={loadError} onRetry={retry} className="max-w-2xl mx-auto mt-10" />
-      </div>
-    );
+      </div>);
+
   }
 
   if (!order || !offer) {
@@ -101,8 +101,8 @@ const CheckoutMain = () => {
         >
           العودة إلى طلباتي
         </Link>
-      </div>
-    );
+      </div>);
+
   }
 
   if (confirmed) {
@@ -144,8 +144,8 @@ const CheckoutMain = () => {
             </div>
           </div>
         </div>
-      </div>
-    );
+      </div>);
+
   }
 
   return (
@@ -154,11 +154,11 @@ const CheckoutMain = () => {
         <h1 className="sr-only">تأكيد الحجز والدفع</h1>
         <CheckoutStepper currentStep={2} />
 
-        {errorMsg && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs sm:text-sm font-bold">
+        {errorMsg &&
+        <div className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs sm:text-sm font-bold">
             {errorMsg}
           </div>
-        )}
+        }
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8">
@@ -186,8 +186,8 @@ const CheckoutMain = () => {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default CheckoutMain;

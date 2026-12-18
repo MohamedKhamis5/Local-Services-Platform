@@ -9,20 +9,20 @@ const OrdersFilterBar = ({
   sortBy,
   setSortBy,
   viewMode,
-  setViewMode,
+  setViewMode
 }) => {
   const tabs = [
-    { key: "all", label: "جميع الطلبات", count: counts.all },
-    { key: "open", label: "مفتوح ويستقبل عروض", count: counts.open },
-    { key: "scheduled", label: "تم الاتفاق وتحديد فني", count: counts.scheduled },
-    { key: "in_progress", label: "قيد التنفيذ والزيارة", count: counts.in_progress },
-    { key: "completed", label: "مكتملة ومنفذة", count: counts.completed },
-    { key: "cancelled", label: "ملغاة", count: counts.cancelled },
-  ];
+  { key: "all", label: "جميع الطلبات", count: counts.all },
+  { key: "open", label: "مفتوح ويستقبل عروض", count: counts.open },
+  { key: "scheduled", label: "تم الاتفاق وتحديد فني", count: counts.scheduled },
+  { key: "in_progress", label: "قيد التنفيذ والزيارة", count: counts.in_progress },
+  { key: "completed", label: "مكتملة ومنفذة", count: counts.completed },
+  { key: "cancelled", label: "ملغاة", count: counts.cancelled }];
+
 
   return (
     <div dir="rtl" className="space-y-4 mb-6">
-      {/* شريط التابات */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-2 shadow-2xs flex items-center gap-2 overflow-x-auto">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.key;
@@ -32,31 +32,31 @@ const OrdersFilterBar = ({
               type="button"
               onClick={() => setActiveTab(tab.key)}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-                isActive
-                  ? "bg-[#025988] dark:bg-[#0077a8] text-white shadow-xs"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-              }`}
+              isActive ?
+              "bg-[#025988] dark:bg-[#0077a8] text-white shadow-xs" :
+              "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`
+              }
             >
               <span>{tab.label}</span>
               <span
                 className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
-                  isActive
-                    ? "bg-white/20 text-white"
-                    : tab.key === "open" && tab.count > 0
-                    ? "bg-orange-100 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-                }`}
+                isActive ?
+                "bg-white/20 text-white" :
+                tab.key === "open" && tab.count > 0 ?
+                "bg-orange-100 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400" :
+                "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}`
+                }
               >
                 {tab.count}
               </span>
-            </button>
-          );
+            </button>);
+
         })}
       </div>
 
-      {/* شريط البحث والترتيب وطريقة العرض */}
+      
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-        {/* حقل البحث */}
+        
         <div className="relative flex-1 max-w-xl">
           <input
             type="text"
@@ -69,14 +69,14 @@ const OrdersFilterBar = ({
           <LuSearch className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 text-base pointer-events-none" />
         </div>
 
-        {/* الترتيب وأزرار Grid / List */}
+        
         <div className="flex items-center justify-end gap-2.5">
           <div className="flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
             <span className="text-slate-600 dark:text-slate-400 whitespace-nowrap">الترتيب:</span>
             <select aria-label="ترتيب الطلبات"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="font-bold text-slate-700 dark:text-slate-300 bg-transparent focus:outline-none cursor-pointer"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="font-bold text-slate-700 dark:text-slate-300 bg-transparent focus:outline-none cursor-pointer"
             >
               <option value="newest">الأحدث أولاً</option>
               <option value="oldest">الأقدم أولاً</option>
@@ -90,10 +90,10 @@ const OrdersFilterBar = ({
               aria-label="عرض شبكي"
               onClick={() => setViewMode("grid")}
               className={`p-1.5 rounded-lg transition cursor-pointer ${
-                viewMode === "grid"
-                  ? "bg-[#025988] dark:bg-[#0077a8] text-white"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-              }`}
+              viewMode === "grid" ?
+              "bg-[#025988] dark:bg-[#0077a8] text-white" :
+              "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}`
+              }
             >
               <LuLayoutGrid className="text-base" />
             </button>
@@ -102,18 +102,18 @@ const OrdersFilterBar = ({
               aria-label="عرض قائمة"
               onClick={() => setViewMode("list")}
               className={`p-1.5 rounded-lg transition cursor-pointer ${
-                viewMode === "list"
-                  ? "bg-[#025988] dark:bg-[#0077a8] text-white"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"
-              }`}
+              viewMode === "list" ?
+              "bg-[#025988] dark:bg-[#0077a8] text-white" :
+              "text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}`
+              }
             >
               <LuList className="text-base" />
             </button>
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default OrdersFilterBar;

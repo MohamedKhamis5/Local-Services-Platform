@@ -1,6 +1,6 @@
 import { LuLightbulb, LuArrowLeft } from "react-icons/lu";
 
-// شريط إرشادات الخبراء (آخر الصفحة)
+
 const ExpertTips = () => {
   return (
     <div className="bg-[#F0F3FF] dark:bg-slate-900 rounded-3xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -28,8 +28,8 @@ const ExpertTips = () => {
         دليل التصوير الاحترافي
         <LuArrowLeft />
       </button>
-    </div>
-  );
+    </div>);
+
 };
 
 export default ExpertTips;

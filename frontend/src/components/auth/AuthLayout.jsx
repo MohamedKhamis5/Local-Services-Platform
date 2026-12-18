@@ -4,27 +4,27 @@ import { FcGoogle } from "react-icons/fc";
 import ComingSoonButton from "../common/ComingSoonButton";
 import { useTheme } from "../../lib/useTheme";
 
-// البطاقة المشتركة بين تسجيل الدخول وإنشاء الحساب (شاشتا 5 و8) — بدون هيدر/فوتر
+
 export default function AuthLayout({ active, children, width = "max-w-xl" }) {
   const { dark, toggle } = useTheme();
 
-  const tab = (key, to, Icon, label) => (
-    <Link
-      to={to}
-      aria-current={active === key ? "page" : undefined}
-      className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm transition-colors ${
-        active === key
-          ? "bg-white dark:bg-slate-700 text-[#006591] dark:text-sky-400 font-bold shadow-sm"
-          : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 font-medium"
-      }`}
-    >
+  const tab = (key, to, Icon, label) =>
+  <Link
+    to={to}
+    aria-current={active === key ? "page" : undefined}
+    className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm transition-colors ${
+    active === key ?
+    "bg-white dark:bg-slate-700 text-[#006591] dark:text-sky-400 font-bold shadow-sm" :
+    "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 font-medium"}`
+    }
+  >
       <Icon /> {label}
-    </Link>
-  );
+    </Link>;
+
 
   return (
     <div dir="rtl" className="relative min-h-screen bg-linear-to-b from-[#eef4fb] dark:from-slate-950 via-[#f3f7fa] dark:via-slate-900 to-[#fff4ec] dark:to-slate-950 py-8 sm:py-12 px-4 text-slate-800 dark:text-slate-200">
-      {/* زرار الدارك مود */}
+      
       <button
         type="button"
         aria-label={dark ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"}
@@ -63,11 +63,11 @@ export default function AuthLayout({ active, children, width = "max-w-xl" }) {
           </Link>
         </footer>
       </div>
-    </div>
-  );
+    </div>);
+
 }
 
-// قرار 3 (معدّل): Google فقط كزر شكلي — "قريبًا". زر النفاذ الوطني اتشال لأنه سعودي
+
 export function SocialLogin() {
   return (
     <div className="space-y-4">
@@ -83,6 +83,6 @@ export function SocialLogin() {
       >
         <FcGoogle className="text-lg" /> المتابعة عبر Google
       </ComingSoonButton>
-    </div>
-  );
+    </div>);
+
 }

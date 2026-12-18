@@ -1,7 +1,7 @@
 import { LuAward } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 
-// كارت مؤشر كفاءة الحرفي
+
 const ProStats = ({ stats }) => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-5">
@@ -36,8 +36,8 @@ const ProStats = ({ stats }) => {
           <div className="text-[11px] text-slate-600 dark:text-slate-400">نسبة القبول</div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default ProStats;

@@ -3,7 +3,7 @@ const express = require("express");
 const cookieParser = require("cookie-parser");
 const multer = require("multer");
 const { conn } = require("./db/db");
-const { UPLOADS_DIR } = require("./lib/common"); // بيعمل فولدر uploads لو مش موجود
+const { UPLOADS_DIR } = require("./lib/common");
 const { applySecurity, applyRateLimits } = require("./lib/security");
 
 const PORT = process.env.PORT || 3000;
@@ -17,7 +17,7 @@ const app = express();
 
 applySecurity(app);
 
-// فحص الاستضافة إن السيرفر شغال (قبل حدود الطلبات)
+
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 app.use(express.urlencoded({ extended: true }));
@@ -26,30 +26,30 @@ app.use(cookieParser());
 app.use("/uploads", express.static(UPLOADS_DIR));
 applyRateLimits(app);
 
-// ================= ROUTES =================
-// كل ملف مسؤول عن جزء من المنصة — نفس مسارات الـ API القديمة بدون تغيير
-app.use(require("./routes/meta")); //      /api/categories, /api/config
-app.use(require("./routes/auth")); //      /api/user/*, /api/me
-app.use(require("./routes/account")); //   /api/user/profile|avatar|addresses, /api/me/summary
-app.use(require("./routes/onboarding")); // /api/pro/onboarding, /api/pro/documents (وثائق خاصة)
-app.use(require("./routes/orders")); //    /api/services/*, /api/offers/*, /api/orders/*, /api/dashboard/customer
-app.use(require("./routes/pro")); //       /api/pro/*
-app.use(require("./routes/providers")); // /api/providers/*, /api/catalog, /api/stats/public (عامة)
-app.use(require("./routes/reviews")); //   /api/reviews/*
-app.use(require("./routes/disputes")); //  /api/disputes/*, /api/admin/disputes/*
-app.use(require("./routes/admin")); //     /api/admin/*, /api/getusers
+
+
+app.use(require("./routes/meta"));
+app.use(require("./routes/auth"));
+app.use(require("./routes/account"));
+app.use(require("./routes/onboarding"));
+app.use(require("./routes/orders"));
+app.use(require("./routes/pro"));
+app.use(require("./routes/providers"));
+app.use(require("./routes/reviews"));
+app.use(require("./routes/disputes"));
+app.use(require("./routes/admin"));
 
 app.use("/api", (req, res) => res.status(404).json({ message: "المسار غير موجود" }));
 
-// ================= ERRORS =================
-// Express 5 يمرّر أخطاء الدوال async إلى هنا تلقائيًا
+
+
 app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
     return res.status(400).json({
       message:
-        err.code === "LIMIT_FILE_SIZE"
-          ? "حجم الصورة أكبر من الحد المسموح"
-          : "تحقق من عدد الصور المرفوعة",
+      err.code === "LIMIT_FILE_SIZE" ?
+      "حجم الصورة أكبر من الحد المسموح" :
+      "تحقق من عدد الصور المرفوعة"
     });
   }
   if (err.type === "entity.parse.failed") {
@@ -66,7 +66,7 @@ app.use((err, req, res, next) => {
   res.status(status).json({ message: status < 500 ? err.message : "تعذر تنفيذ العملية" });
 });
 
-// ================= START SERVER =================
+
 const run = async () => {
   try {
     await conn();

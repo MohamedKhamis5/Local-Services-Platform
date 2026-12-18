@@ -6,17 +6,17 @@ import { CITY_NAMES, CURRENCY } from "../../config/locale";
 const PRICE_MAX = 3000;
 
 const RATINGS = [
-  { value: "4.5", label: "4.5 نجوم فأكثر" },
-  { value: "4", label: "4 نجوم فأكثر" },
-  { value: "", label: "الكل" },
-];
+{ value: "4.5", label: "4.5 نجوم فأكثر" },
+{ value: "4", label: "4 نجوم فأكثر" },
+{ value: "", label: "الكل" }];
 
-// الفلاتر الجانبية — تعدّل مسودة محلية وتُطبّق بزر "تطبيق التخصيص"
+
+
 export default function ExploreFilters({ value, counts, onApply, onReset }) {
   const [draft, setDraft] = useState(value);
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
   const toggleCat = (key) =>
-    set({ category: draft.category.includes(key) ? draft.category.filter((c) => c !== key) : [...draft.category, key] });
+  set({ category: draft.category.includes(key) ? draft.category.filter((c) => c !== key) : [...draft.category, key] });
 
   const box = "rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5 space-y-3";
   const title = "text-sm font-extrabold text-slate-900 dark:text-slate-100";
@@ -36,15 +36,15 @@ export default function ExploreFilters({ value, counts, onApply, onReset }) {
 
       <fieldset className={box}>
         <legend className={`${title} float-right w-full mb-3`}>فئة الخدمة</legend>
-        {CATEGORIES.map((c) => (
-          <label key={c.key} className="flex items-center justify-between gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer clear-both">
+        {CATEGORIES.map((c) =>
+        <label key={c.key} className="flex items-center justify-between gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer clear-both">
             <span className="flex items-center gap-2">
               <input type="checkbox" className={check} checked={draft.category.includes(c.key)} onChange={() => toggleCat(c.key)} />
               {c.label}
             </span>
             <span className="text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 rounded-full px-2 py-0.5">{counts?.[c.key] || 0}</span>
           </label>
-        ))}
+        )}
       </fieldset>
 
       <fieldset className={box}>
@@ -89,25 +89,25 @@ export default function ExploreFilters({ value, counts, onApply, onReset }) {
       <fieldset className={box}>
         <legend className={`${title} float-right w-full mb-3`}>المدينة</legend>
         <select aria-label="المدينة"
-          value={draft.city}
-          onChange={(e) => set({ city: e.target.value })}
-          className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none cursor-pointer clear-both"
+        value={draft.city}
+        onChange={(e) => set({ city: e.target.value })}
+        className="w-full rounded-xl bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm text-slate-800 dark:text-slate-200 outline-none cursor-pointer clear-both"
         >
           <option value="">كل المدن</option>
-          {CITY_NAMES.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
+          {CITY_NAMES.map((c) =>
+          <option key={c} value={c}>{c}</option>
+          )}
         </select>
       </fieldset>
 
       <fieldset className={box}>
         <legend className={`${title} float-right w-full mb-3`}>تقييم المهني الأدنى</legend>
-        {RATINGS.map((r) => (
-          <label key={r.label} className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer clear-both">
+        {RATINGS.map((r) =>
+        <label key={r.label} className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer clear-both">
             <input type="radio" name="minRating" className={check} checked={draft.minRating === r.value} onChange={() => set({ minRating: r.value })} />
             {r.label}
           </label>
-        ))}
+        )}
       </fieldset>
 
       <fieldset className={box}>
@@ -134,6 +134,6 @@ export default function ExploreFilters({ value, counts, onApply, onReset }) {
           <LuRotateCcw /> تفريغ الفلاتر
         </button>
       </div>
-    </form>
-  );
+    </form>);
+
 }

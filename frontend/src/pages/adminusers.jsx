@@ -4,21 +4,21 @@ import { api, errorMessage } from "../lib/api";
 import { CURRENCY } from "../config/locale";
 
 
-import { useToast }
-from "../components/dashboard/useToast.jsx";
+import { useToast } from
+"../components/dashboard/useToast.jsx";
 
-import UsersHead, {UsersStats,UsersFilters,} 
-from "../components/users/usersheader.jsx";
+import UsersHead, { UsersStats, UsersFilters } from
+"../components/users/usersheader.jsx";
 import Table from "../components/users/userstable.jsx";
 
-import { UserDetails, AddUser } 
-from "../components/users/usersmodals.jsx";
+import { UserDetails, AddUser, DeleteUser } from
+"../components/users/usersmodals.jsx";
 
 
 import {
-  tabList,actText,actResult,
-  kindText, buildStats,exportUsers,} 
-  from "../components/users/usersdata.js";
+  tabList, actText, actResult,
+  kindText, buildStats, exportUsers } from
+"../components/users/usersdata.js";
 
 import "./admindashboard.css";
 
@@ -26,54 +26,55 @@ const first = {
   tab: "all",
   search: "",
   status: "all",
-  area: "all",
+  area: "all"
 };
 
-// حالة الحساب في قاعدة البيانات -> شكل العرض في الجدول
+
 const statusView = {
   active: { status: "نشط وفعال", statusType: "green" },
   pending: { status: "بانتظار الاعتماد", statusType: "amber" },
   warning: { status: "عليه عقوبة", statusType: "amber" },
-  suspended: { status: "موقوف", statusType: "red" },
+  suspended: { status: "موقوف", statusType: "red" }
 };
 
-// إجراء الأدمن -> الحالة اللي بتتحفظ في الباك اند
+
 const actStatus = {
   suspend: "suspended",
   penalize: "warning",
   approve: "active",
   reject: "rejected",
-  unban: "active",
+  unban: "active"
 };
 
-// مرحلة ملف المهني تحت المراجعة (معالج الاعتماد)
+
 const onboardingView = {
   submitted: { status: "جاهز للمراجعة", statusType: "amber" },
-  rejected: { status: "مرفوض", statusType: "red" },
+  rejected: { status: "مرفوض", statusType: "red" }
 };
 
 const toUser = (u) => {
   const isPro = u.role === "worker" || u.role === "craftsman";
   const kind =
-    u.role === "admin"
-      ? "supervisors"
-      : isPro
-      ? u.status === "pending"
-        ? "pending"
-        : "pros"
-      : "clients";
+  u.role === "admin" ?
+  "supervisors" :
+  isPro ?
+  u.status === "pending" ?
+  "pending" :
+  "pros" :
+  "clients";
   const activity = u.activity || {};
 
-  // التخصص والنشاط والرصيد من السيرفر (كانت "-" و 0 ثابتين)
-  const job = isPro
-    ? `${u.specialty || "فني"} • ★ ${Number(u.rating || 0).toFixed(1)} • ${activity.completedJobs || 0} مهمة`
-    : u.role === "admin"
-    ? "إدارة المنصة"
-    : `${activity.ordersCount || 0} طلب`;
+
+  const job = isPro ?
+  `${u.specialty || "فني"} • ★ ${Number(u.rating || 0).toFixed(1)} • ${activity.completedJobs || 0} مهمة` :
+  u.role === "admin" ?
+  "إدارة المنصة" :
+  `${activity.ordersCount || 0} طلب`;
 
   return {
     id: u._id,
     name: ((u.fname || "") + " " + (u.lname || "")).trim(),
+    isAdmin: u.role === "admin",
     kind: kind,
     roleText: kindText[kind],
     job,
@@ -86,28 +87,29 @@ const toUser = (u) => {
     isPro,
     documents: u.documents || {},
     createdAt: u.createdAt,
-    ...((u.status === "pending" && onboardingView[u.onboardingStatus]) || statusView[u.status] || statusView.active),
-    joined: u.createdAt? "انضم: " + new Date(u.createdAt).toLocaleDateString("ar-EG"): "-",
+    ...(u.status === "pending" && onboardingView[u.onboardingStatus] || statusView[u.status] || statusView.active),
+    joined: u.createdAt ? "انضم: " + new Date(u.createdAt).toLocaleDateString("ar-EG") : "-"
   };
 };
 
-const AdminUsers = () => {
+const AdminUsers = ({ user }) => {
   const [filters, setFilters] = useState(first);
   const [selected, setSelected] = useState([]);
   const [perPage, setPerPage] = useState(5);
   const [page, setPage] = useState(1);
   const [adding, setAdding] = useState(false);
   const [picked, setPicked] = useState(null);
+  const [deleting, setDeleting] = useState(null);
   const [changes, setChanges] = useState({});
   const [server, setServer] = useState([]);
   const [toast, show] = useToast();
 
   const loadUsers = useCallback(
     () =>
-      api("/api/getusers").then((res) => {
-        setServer(res.ok ? (res.data.users || []).map(toUser) : []);
-        setChanges({});
-      }),
+    api("/api/getusers").then((res) => {
+      setServer(res.ok ? (res.data.users || []).map(toUser) : []);
+      setChanges({});
+    }),
     []
   );
 
@@ -123,9 +125,9 @@ const AdminUsers = () => {
     new Set(all.map((u) => u.area).filter(Boolean))
   );
 
-  const word = filters.search.trim().toLowerCase()
+  const word = filters.search.trim().toLowerCase();
 
-    const filtered = all.filter((u) => {
+  const filtered = all.filter((u) => {
     const text = [u.name, u.phone, u.email].join(" ").toLowerCase();
 
     if (filters.tab !== "all" && u.kind !== filters.tab) return false;
@@ -160,7 +162,7 @@ const AdminUsers = () => {
   };
 
   const toggle = (id) => {
-    const next = selected.includes(id)? selected.filter((x) => x !== id): selected.concat(id);
+    const next = selected.includes(id) ? selected.filter((x) => x !== id) : selected.concat(id);
 
     setSelected(next);
   };
@@ -170,7 +172,7 @@ const AdminUsers = () => {
     const every = ids.every((id) => selected.includes(id));
 
     setSelected(
-      every? selected.filter((id) => ids.indexOf(id) === -1): Array.from(new Set(selected.concat(ids)))
+      every ? selected.filter((id) => ids.indexOf(id) === -1) : Array.from(new Set(selected.concat(ids)))
     );
   };
 
@@ -181,9 +183,9 @@ const AdminUsers = () => {
   };
 
   const exportCsv = () => {
-    const list = selected.length
-      ? filtered.filter((u) => selected.includes(u.id))
-      : filtered;
+    const list = selected.length ?
+    filtered.filter((u) => selected.includes(u.id)) :
+    filtered;
 
     show("تم تنزيل " + exportUsers(list) + " صف");
   };
@@ -191,28 +193,28 @@ const AdminUsers = () => {
   const act = async (action, u) => {
     if (!window.confirm(actText[action] + " " + u.name + "؟")) return;
 
-    // سبب التقييد يُحفظ مع الحالة (اختياري)
-    const reason = ["suspend", "penalize", "reject"].includes(action)
-      ? window.prompt("سبب الإجراء (اختياري):", "") || ""
-      : "";
+
+    const reason = ["suspend", "penalize", "reject"].includes(action) ?
+    window.prompt("سبب الإجراء (اختياري):", "") || "" :
+    "";
 
     const res = await api(`/api/admin/users/${u.id}/status`, {
       method: "PATCH",
-      body: { status: actStatus[action], reason },
+      body: { status: actStatus[action], reason }
     });
     if (!res.ok) {
       show(errorMessage(res, "تعذر تحديث الحالة"));
       return;
     }
     setChanges((prev) =>
-      Object.assign({}, prev, {
-        [u.id]: Object.assign(
-          {},
-          actResult[action],
-          { statusReason: res.data.user?.statusReason || "" },
-          action === "approve" ? { kind: "pros", roleText: kindText.pros } : {}
-        ),
-      })
+    Object.assign({}, prev, {
+      [u.id]: Object.assign(
+        {},
+        actResult[action],
+        { statusReason: res.data.user?.statusReason || "" },
+        action === "approve" ? { kind: "pros", roleText: kindText.pros } : {}
+      )
+    })
     );
     show("تم تحديث حالة " + u.name);
   };
@@ -226,7 +228,23 @@ const AdminUsers = () => {
     }
   };
 
-  // إضافة حقيقية في قاعدة البيانات (كانت محلية وتختفي بعد التحديث)
+  const confirmDelete = async () => {
+    const res = await api(`/api/admin/users/${deleting.id}`, { method: "DELETE" });
+    if (!res.ok) return errorMessage(res, "تعذر حذف الحساب");
+
+    setServer((previous) => previous.filter((u) => u.id !== deleting.id));
+    setChanges((previous) => {
+      const next = Object.assign({}, previous);
+      delete next[deleting.id];
+      return next;
+    });
+    setSelected((previous) => previous.filter((id) => id !== deleting.id));
+    show(res.data.warning ? res.data.message : `تم حذف حساب ${deleting.name}`);
+    setDeleting(null);
+    return "";
+  };
+
+
   const save = async (form) => {
     const res = await api("/api/admin/users", { method: "POST", body: form });
     if (!res.ok) return errorMessage(res, "تعذر إضافة الحساب");
@@ -234,7 +252,7 @@ const AdminUsers = () => {
     show("تمت إضافة " + form.name);
     return { tempPassword: res.data.tempPassword };
   };
-  
+
   return (
     <div
       dir="rtl"
@@ -273,26 +291,36 @@ const AdminUsers = () => {
           onAct={act}
           onDetails={setPicked}
           onCopy={copy}
+          onDelete={setDeleting}
+          currentUserId={user?._id}
         />
       </main>
 
-      {adding && (
-        <AddUser
-          onClose={() => setAdding(false)}
-          onSave={save}
-        />
-      )}
+      {adding &&
+      <AddUser
+        onClose={() => setAdding(false)}
+        onSave={save}
+      />
+      }
 
-      {picked && (
-        <UserDetails
-          u={picked}
-          currency={currency}
-          onClose={() => setPicked(null)}
-        />
-      )}
+      {picked &&
+      <UserDetails
+        u={picked}
+        currency={currency}
+        onClose={() => setPicked(null)}
+      />
+      }
+
+      {deleting &&
+      <DeleteUser
+        u={deleting}
+        onClose={() => setDeleting(null)}
+        onConfirm={confirmDelete}
+      />
+      }
 
       {toast}
-    </div>
-  );
+    </div>);
+
 };
 export default AdminUsers;

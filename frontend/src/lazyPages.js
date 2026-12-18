@@ -1,6 +1,6 @@
 import { lazyPage } from "./lib/lazyPage";
 
-// الرئيسية بس في التحميل الأول، وكل صفحة تانية بتتحمل لما المستخدم يفتحها
+
 export const Login = lazyPage(() => import("./pages/login"));
 export const Signup = lazyPage(() => import("./pages/signup"));
 export const ServicesExplore = lazyPage(() => import("./pages/servicesexplore"));
@@ -31,7 +31,7 @@ export const AdminDashboard = lazyPage(() => import("./pages/admindashboard"));
 export const AdminUsers = lazyPage(() => import("./pages/adminusers"));
 export const AdminDisputes = lazyPage(() => import("./pages/admindisputes"));
 
-// الصفحات العامة اللي ممكن يبدأ منها الزائر (نفس ROUTE_CHUNKS في vite.config.js)
+
 const ENTRY_PAGES = {
   services: ServicesExplore,
   providers: ProviderProfile,
@@ -40,9 +40,9 @@ const ENTRY_PAGES = {
   about: AboutPage,
   join: JoinCraftsmanPage,
   faq: FaqTermsPage,
-  terms: FaqTermsPage,
+  terms: FaqTermsPage
 };
 
-// تجهيز الصفحة المفتوحة قبل أول رسم، ولو التحميل فشل الـ ErrorBoundary بيتعامل معاه
+
 export const preloadPage = (pathname) =>
-  ENTRY_PAGES[pathname.split("/")[1]]?.preload().catch(() => {}) ?? Promise.resolve();
+ENTRY_PAGES[pathname.split("/")[1]]?.preload().catch(() => {}) ?? Promise.resolve();

@@ -4,33 +4,33 @@ import StepCard from "./StepCard";
 import { categoryLabel } from "../../config/categories";
 import { formatMoney } from "../../config/locale";
 
-const Row = ({ label, children }) => (
-  <div className="flex flex-col sm:flex-row sm:gap-4 py-2 text-sm">
+const Row = ({ label, children }) =>
+<div className="flex flex-col sm:flex-row sm:gap-4 py-2 text-sm">
     <dt className="text-slate-600 dark:text-slate-400 sm:w-36 shrink-0 text-xs sm:text-sm">{label}</dt>
     <dd className="font-semibold text-slate-800 dark:text-slate-200 min-w-0 break-words">{children || "—"}</dd>
-  </div>
-);
+  </div>;
 
-const Section = ({ title, ok, onEdit, children }) => (
-  <div className="rounded-2xl border border-slate-100 dark:border-slate-800 p-4">
+
+const Section = ({ title, ok, onEdit, children }) =>
+<div className="rounded-2xl border border-slate-100 dark:border-slate-800 p-4">
     <div className="flex items-center justify-between gap-2 mb-1">
       <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-sm">{title}</h3>
-      {onEdit && (
-        <button type="button" onClick={onEdit} className="inline-flex items-center gap-1 text-xs font-bold text-[#006591] dark:text-sky-400 hover:underline cursor-pointer">
+      {onEdit &&
+    <button type="button" onClick={onEdit} className="inline-flex items-center gap-1 text-xs font-bold text-[#006591] dark:text-sky-400 hover:underline cursor-pointer">
           <LuPencil /> تعديل
         </button>
-      )}
+    }
     </div>
-    {!ok && (
-      <p className="flex items-center gap-1 text-xs font-bold text-rose-700 dark:text-rose-400 mb-1">
+    {!ok &&
+  <p className="flex items-center gap-1 text-xs font-bold text-rose-700 dark:text-rose-400 mb-1">
         <LuCircleAlert /> القسم ده لسه ناقص بيانات
       </p>
-    )}
+  }
     <dl className="divide-y divide-slate-50 dark:divide-slate-800">{children}</dl>
-  </div>
-);
+  </div>;
 
-// القسم 4: مراجعة البيانات المحفوظة على السيرفر + الإقرار — onStep = null للعرض فقط
+
+
 export default function ReviewSubmitStep({ onboarding, onStep, terms, setTerms }) {
   const { data: d, documents, sections } = onboarding;
   const edit = (n) => onStep && (() => onStep(n));
@@ -58,15 +58,15 @@ export default function ReviewSubmitStep({ onboarding, onStep, terms, setTerms }
           <Row label="وثيقة الاعتماد">{documents.license ? "تم الرفع" : "لم تُرفع (اختيارية)"}</Row>
         </Section>
       </div>
-      {onStep && (
-        <label className="flex items-start gap-3 rounded-2xl bg-sky-50/60 dark:bg-sky-500/10 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed cursor-pointer">
+      {onStep &&
+      <label className="flex items-start gap-3 rounded-2xl bg-sky-50/60 dark:bg-sky-500/10 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed cursor-pointer">
           <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="w-4 h-4 mt-1 accent-[#006591] dark:accent-sky-500 shrink-0" />
           <span>
             أقر بأن كل البيانات والوثائق صحيحة وتخصني، وأوافق على{" "}
             <Link to="/terms" target="_blank" rel="noopener noreferrer" className="font-bold text-[#006591] dark:text-sky-400 hover:underline">الشروط والأحكام والخصوصية</Link>.
           </span>
         </label>
-      )}
-    </StepCard>
-  );
+      }
+    </StepCard>);
+
 }

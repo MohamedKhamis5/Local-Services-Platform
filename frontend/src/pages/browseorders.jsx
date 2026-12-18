@@ -9,6 +9,7 @@ import OrderCard from "../components/browse-orders/OrderCard";
 import WalletCard from "../components/browse-orders/WalletCard";
 import ProStats from "../components/browse-orders/ProStats";
 import SupportCard from "../components/browse-orders/SupportCard";
+import EditProfileModal from "../components/browse-orders/EditProfileModal";
 
 import { tabs, categories, currency } from "../data/orders";
 import { ErrorState } from "../components/common/States";
@@ -23,14 +24,14 @@ const emptyWallet = {
   weekEarnings: 0,
   activeOffers: 0,
   offersUsed: 0,
-  offersLimit: DAILY_OFFERS_LIMIT,
+  offersLimit: DAILY_OFFERS_LIMIT
 };
 
 const firstFilters = {
   search: "",
   category: "all",
   city: "all",
-  sort: "newest",
+  sort: "newest"
 };
 
 const PAGE_SIZE = 3;
@@ -41,7 +42,7 @@ const matchTab = (order, tab) => {
   return order.category === tab;
 };
 
-const BrowseOrders = ({ user }) => {
+const BrowseOrders = ({ user, onUserUpdate }) => {
   const services = useApi("/api/services/get", "تعذر تحميل الطلبات");
   const { data: dashboard, setData: setDashboard, reload: reloadDashboard } = useApi("/api/pro/dashboard");
   const { loading } = services;
@@ -53,6 +54,8 @@ const BrowseOrders = ({ user }) => {
   const [filters, setFilters] = useState(firstFilters);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [toggling, setToggling] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [toast, setToast] = useState("");
   const navigate = useNavigate();
 
   const changeFilter = (key, value) => {
@@ -79,12 +82,12 @@ const BrowseOrders = ({ user }) => {
     const next = !dashboard.profile.acceptingInstant;
     const res = await api("/api/pro/availability", {
       method: "PATCH",
-      body: { acceptingInstant: next },
+      body: { acceptingInstant: next }
     });
     if (res.ok) {
       setDashboard({
         ...dashboard,
-        profile: { ...dashboard.profile, acceptingInstant: res.data.acceptingInstant },
+        profile: { ...dashboard.profile, acceptingInstant: res.data.acceptingInstant }
       });
     }
     setToggling(false);
@@ -92,6 +95,18 @@ const BrowseOrders = ({ user }) => {
 
   const quote = (order) => {
     navigate("/submit-quote/" + (order._id || order.id));
+  };
+
+  const profileSaved = (updatedUser) => {
+    onUserUpdate?.(updatedUser);
+    setDashboard((current) => current ? {
+      ...current,
+      profile: { ...current.profile, city: updatedUser.city }
+    } : current);
+    setProfileOpen(false);
+    setToast("تم تحديث بيانات الملف الشخصي بنجاح");
+    window.setTimeout(() => setToast(""), 3200);
+    reloadDashboard();
   };
 
   const counts = {};
@@ -119,20 +134,20 @@ const BrowseOrders = ({ user }) => {
   const remaining = sorted.length - shown.length;
 
   const profile = dashboard?.profile || { status: user?.status, city: user?.city, acceptingInstant: true };
-  // قرار 9: المهني غير المعتمد لا يقدم عروض
+
   const canQuote = ["active", "warning"].includes(profile.status);
   const stats = dashboard?.stats || {
     rating: user?.rating || 0,
     jobs: 0,
     acceptance: null,
-    level: "مهني جديد",
+    level: "مهني جديد"
   };
 
   return (
-    <div dir="rtl" className="bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-4 py-6">
-      <div className="max-w-7xl mx-auto flex flex-col gap-5">
+    <div dir="rtl" className="w-full min-w-0 overflow-x-clip bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-3 sm:px-4 py-4 sm:py-6">
+      <div className="max-w-7xl mx-auto flex min-w-0 flex-col gap-4 sm:gap-5">
         <WelcomeBar
-          name={user?.fname || ""}
+          name={[user?.fname, user?.lname].filter(Boolean).join(" ")}
           count={ordersList.length}
           city={profile.city}
           status={profile.status}
@@ -141,6 +156,7 @@ const BrowseOrders = ({ user }) => {
           online={profile.acceptingInstant !== false}
           onToggle={toggleAvailability}
           toggling={toggling}
+          onEditProfile={() => setProfileOpen(true)}
         />
 
         <OrdersTabs tabs={tabs} active={tab} counts={counts} onChange={changeTab} />
@@ -153,52 +169,54 @@ const BrowseOrders = ({ user }) => {
           onRefresh={refresh}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5 items-start">
-          <div className="flex flex-col gap-5">
-            {loading ? (
-              <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400 text-sm">
+        <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-4 sm:gap-5 items-start">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
+            {loading ?
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400 text-sm">
                 جاري تحميل الطلبات المتاحة...
-              </div>
-            ) : (
-              shown.map((order) => (
-                <OrderCard
-                  key={order._id || order.id}
-                  order={order}
-                  onQuote={quote}
-                  canQuote={canQuote}
-                />
-              ))
-            )}
+              </div> :
+
+            shown.map((order) =>
+            <OrderCard
+              key={order._id || order.id}
+              order={order}
+              onQuote={quote}
+              canQuote={canQuote}
+            />
+            )
+            }
 
             {services.error && <ErrorState message={services.error} onRetry={refresh} />}
 
-            {!loading && !services.error && sorted.length === 0 && (
-              <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400">
+            {!loading && !services.error && sorted.length === 0 &&
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400">
                 لا توجد طلبات تطابق البحث الحالي
               </div>
-            )}
+            }
 
-            {remaining > 0 && (
-              <button
-                type="button"
-                onClick={() => setVisible(visible + PAGE_SIZE)}
-                className="mx-auto flex items-center gap-2 bg-sky-100 dark:bg-sky-500/15 text-[#00658f] dark:text-sky-400 font-bold text-sm px-8 py-3 rounded-xl cursor-pointer hover:bg-sky-200 dark:hover:bg-sky-500/30"
-              >
+            {remaining > 0 &&
+            <button
+              type="button"
+              onClick={() => setVisible(visible + PAGE_SIZE)}
+              className="mx-auto flex items-center gap-2 bg-sky-100 dark:bg-sky-500/15 text-[#00658f] dark:text-sky-400 font-bold text-sm px-8 py-3 rounded-xl cursor-pointer hover:bg-sky-200 dark:hover:bg-sky-500/30"
+            >
                 <LuCircleChevronDown />
                 تحميل المزيد من الطلبات ({remaining} طلبًا متبقيًا)
               </button>
-            )}
+            }
           </div>
 
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
+          <aside className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:sticky lg:top-20">
             <WalletCard wallet={dashboard?.wallet || emptyWallet} currency={currency} />
             <ProStats stats={stats} />
             <SupportCard />
           </aside>
         </div>
       </div>
-    </div>
-  );
+      {profileOpen && <EditProfileModal user={user} onClose={() => setProfileOpen(false)} onSaved={profileSaved} />}
+      {toast && <div role="status" className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-[70] rounded-xl bg-emerald-700 px-4 py-3 text-center text-sm font-semibold text-white shadow-lg">{toast}</div>}
+    </div>);
+
 };
 
 export default BrowseOrders;

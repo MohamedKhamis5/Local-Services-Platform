@@ -7,7 +7,7 @@ import ComingSoonButton from "../components/common/ComingSoonButton";
 import { api, errorMessage, homeForRole, needsOnboarding } from "../lib/api";
 import { PHONE_PLACEHOLDER } from "../config/locale";
 
-// تسجيل الدخول (شاشة 5) — بالبريد أو الموبايل المصري + "تذكرني 30 يومًا"
+
 const Login = ({ onLoginSuccess }) => {
   const [form, setForm] = useState({ identifier: "", password: "", remember: false });
   const [error, setError] = useState("");
@@ -30,7 +30,7 @@ const Login = ({ onLoginSuccess }) => {
     setBusy(true);
     const res = await api("/api/user/login", {
       method: "POST",
-      body: { identifier: form.identifier.trim(), password: form.password, remember: form.remember },
+      body: { identifier: form.identifier.trim(), password: form.password, remember: form.remember }
     });
     if (!res.ok) {
       setBusy(false);
@@ -38,18 +38,18 @@ const Login = ({ onLoginSuccess }) => {
       return;
     }
     if (onLoginSuccess) await onLoginSuccess();
-    // يرجع للصفحة المحمية اللي كان رايح لها، أو لمعالج الاعتماد (مهني جديد)، أو للصفحة الرئيسية لدوره
+
     nav(location.state?.from || (needsOnboarding(res.data) ? "/pro/onboarding" : homeForRole(res.data.role)), { replace: true });
   };
 
   return (
     <AuthLayout active="login">
-      {justRegistered && (
-        <p role="status" className="mb-5 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 rounded-xl px-3.5 py-2.5">
+      {justRegistered &&
+      <p role="status" className="mb-5 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 rounded-xl px-3.5 py-2.5">
           تم إنشاء حسابك بنجاح! سجّل الدخول للمتابعة.
           {justRegistered === "worker" && " بعدها كمّل ملفك المهني وارفع صورة الهوية عشان فريق مهارتي يعتمد حسابك."}
         </p>
-      )}
+      }
 
       <form onSubmit={submitHandler} className="space-y-5" noValidate>
         <AuthField
@@ -70,7 +70,7 @@ const Login = ({ onLoginSuccess }) => {
           onChange={set("password")}
           placeholder="••••••••"
           labelExtra={
-            <ComingSoonButton message="استعادة كلمة المرور قريبًا — تواصل مع الدعم" className="text-xs font-semibold text-[#006591] dark:text-sky-400 hover:underline cursor-pointer">
+          <ComingSoonButton message="استعادة كلمة المرور قريبًا — تواصل مع الدعم" className="text-xs font-semibold text-[#006591] dark:text-sky-400 hover:underline cursor-pointer">
               نسيت كلمة المرور؟
             </ComingSoonButton>
           }
@@ -98,8 +98,8 @@ const Login = ({ onLoginSuccess }) => {
           إنشاء حساب جديد
         </Link>
       </p>
-    </AuthLayout>
-  );
+    </AuthLayout>);
+
 };
 
 export default Login;

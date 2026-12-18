@@ -1,6 +1,6 @@
 import { LuBriefcase, LuZap, LuBanknote, LuCircleCheck } from "react-icons/lu";
 
-// كارت إحصائية واحد
+
 const StatCard = ({ title, value, unit, note, noteColor, icon }) => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm p-5 flex justify-between items-center">
@@ -13,12 +13,12 @@ const StatCard = ({ title, value, unit, note, noteColor, icon }) => {
         <div className={"text-[11px] mt-1 " + noteColor}>{note}</div>
       </div>
       {icon}
-    </div>
-  );
+    </div>);
+
 };
 
 
-// الأربع كروت اللي فوق
+
 const ServicesStats = ({ stats, acceptance, currency }) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -28,7 +28,7 @@ const ServicesStats = ({ stats, acceptance, currency }) => {
         note="باقات نشطة"
         noteColor="text-[#00658f] dark:text-sky-400"
         icon={
-          <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 flex items-center justify-center text-xl">
+        <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 flex items-center justify-center text-xl">
             <LuBriefcase />
           </div>
         }
@@ -40,7 +40,7 @@ const ServicesStats = ({ stats, acceptance, currency }) => {
         note="إجمالي حجوزات كل الخدمات"
         noteColor="text-slate-600 dark:text-slate-400"
         icon={
-          <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-500 dark:text-sky-400 flex items-center justify-center text-xl">
+        <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-500 dark:text-sky-400 flex items-center justify-center text-xl">
             <LuZap />
           </div>
         }
@@ -53,7 +53,7 @@ const ServicesStats = ({ stats, acceptance, currency }) => {
         note="من الحجوزات المكتملة"
         noteColor="text-slate-600 dark:text-slate-400"
         icon={
-          <div className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-500/10 text-orange-500 flex items-center justify-center text-xl">
+        <div className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-500/10 text-orange-500 flex items-center justify-center text-xl">
             <LuBanknote />
           </div>
         }
@@ -65,13 +65,13 @@ const ServicesStats = ({ stats, acceptance, currency }) => {
         note={acceptance == null ? "يظهر بعد أول رد على عروضك" : "من العروض التي رد عليها العملاء"}
         noteColor="text-slate-600 dark:text-slate-400"
         icon={
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+        <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
             <LuCircleCheck />
           </div>
         }
       />
-    </div>
-  );
+    </div>);
+
 };
 
 export default ServicesStats;

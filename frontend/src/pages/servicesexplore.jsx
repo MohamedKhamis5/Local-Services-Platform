@@ -12,14 +12,14 @@ import { CITY_NAMES, formatDate } from "../config/locale";
 const PER_PAGE = 8;
 const TRENDING = ["صيانة تكييف", "شحن فريون", "تسريب مياه", "تسليك بالوعة", "تركيب سخان", "تنظيف شقة"];
 const SORTS = [
-  { key: "rating", label: "الأعلى تقييمًا" },
-  { key: "price", label: "الأقل سعرًا" },
-  { key: "newest", label: "الأحدث" },
-];
+{ key: "rating", label: "الأعلى تقييمًا" },
+{ key: "price", label: "الأقل سعرًا" },
+{ key: "newest", label: "الأحدث" }];
 
-// كل حالة الصفحة في الرابط (?q=&city=&category=a,b&...) — قابلة للمشاركة والرجوع
+
+
 const readFilters = (sp, routeCategory) => {
-  const fromRoute = routeCategory === "ac" ? "cooling" : routeCategory; // توافق مع الرابط القديم
+  const fromRoute = routeCategory === "ac" ? "cooling" : routeCategory;
   const cats = (sp.get("category") || fromRoute || "").split(",").filter((c) => CATEGORY_KEYS.includes(c));
   return {
     q: sp.get("q") || "",
@@ -32,7 +32,7 @@ const readFilters = (sp, routeCategory) => {
     verified: sp.get("verified") === "1",
     sort: SORTS.some((s) => s.key === sp.get("sort")) ? sp.get("sort") : "rating",
     page: Math.max(1, Number(sp.get("page")) || 1),
-    date: sp.get("date") || "",
+    date: sp.get("date") || ""
   };
 };
 
@@ -52,7 +52,7 @@ const toParams = (f) => {
   return p;
 };
 
-// استكشاف خدمات وحرفيي مهارتي (شاشة 2) — GET /api/catalog
+
 export default function ServicesExplore() {
   const { category: routeCategory } = useParams();
   const [sp] = useSearchParams();
@@ -65,7 +65,7 @@ export default function ServicesExplore() {
   apiParams.set("limit", String(PER_PAGE));
   const { data, loading, error, reload } = useApi(`/api/catalog?${apiParams}`, "تعذر تحميل الخدمات");
 
-  // أي تغيير يكتب الرابط من جديد على /services (التصنيف بيتنقل لـ ?category=)
+
   const go = (patch) => {
     const next = { ...filters, page: 1, ...patch };
     const qs = toParams(next).toString();
@@ -77,33 +77,33 @@ export default function ServicesExplore() {
   const heading = filters.category.length === 1 ? categoryLabel(filters.category[0]) : "استكشف خدمات وحرفيي مهارتي";
   const filterKey = sp.toString() + (routeCategory || "");
 
-  // لو الرابط اتغير من برة (بحث الهيدر مثلًا) خانة البحث تتحدث معاه
+
   const [prevKey, setPrevKey] = useState(filterKey);
   if (prevKey !== filterKey) {
     setPrevKey(filterKey);
     setSearch({ q: filters.q, city: filters.city });
   }
 
-  const filtersPanel = (
-    <ExploreFilters
-      key={filterKey}
-      value={filters}
-      counts={data?.categoryCounts}
-      onApply={(draft) => {
-        setMobileFilters(false);
-        go(draft);
-      }}
-      onReset={() => {
-        setMobileFilters(false);
-        setSearch({ q: "", city: "" });
-        navigate("/services");
-      }}
-    />
-  );
+  const filtersPanel =
+  <ExploreFilters
+    key={filterKey}
+    value={filters}
+    counts={data?.categoryCounts}
+    onApply={(draft) => {
+      setMobileFilters(false);
+      go(draft);
+    }}
+    onReset={() => {
+      setMobileFilters(false);
+      setSearch({ q: "", city: "" });
+      navigate("/services");
+    }}
+  />;
+
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#F7F9FC] dark:bg-slate-950 pb-16">
-      {/* الرأس + البحث */}
+      
       <section className="bg-[#F0F3FF] dark:bg-slate-900/50 px-4 pt-6 pb-10">
         <div className="max-w-6xl mx-auto space-y-5">
           <nav className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-400" aria-label="مسار التنقل">
@@ -146,9 +146,9 @@ export default function ServicesExplore() {
                 aria-label="المدينة"
               >
                 <option value="">كل المدن</option>
-                {CITY_NAMES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
+                {CITY_NAMES.map((c) =>
+                <option key={c} value={c}>{c}</option>
+                )}
               </select>
             </label>
             <button type="submit" className="px-6 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer">
@@ -158,46 +158,46 @@ export default function ServicesExplore() {
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-slate-600 dark:text-slate-400">عمليات بحث رائجة:</span>
-            {TRENDING.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => {
-                  setSearch((s) => ({ ...s, q: t }));
-                  go({ q: t });
-                }}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition ${
-                  filters.q === t ? "bg-[#006591] dark:bg-[#0077a8] text-white border-[#006591] dark:border-sky-500" : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#006591] dark:hover:border-sky-500"
-                }`}
-              >
+            {TRENDING.map((t) =>
+            <button
+              key={t}
+              type="button"
+              onClick={() => {
+                setSearch((s) => ({ ...s, q: t }));
+                go({ q: t });
+              }}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition ${
+              filters.q === t ? "bg-[#006591] dark:bg-[#0077a8] text-white border-[#006591] dark:border-sky-500" : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#006591] dark:hover:border-sky-500"}`
+              }
+            >
                 {t}
               </button>
-            ))}
+            )}
           </div>
         </div>
       </section>
 
       <div className="max-w-6xl mx-auto px-4 mt-8 grid lg:grid-cols-[280px_1fr] gap-8">
-        {/* الفلاتر: عمود جانبي على الديسكتوب ونافذة على الموبايل */}
+        
         <aside className="hidden lg:block">{filtersPanel}</aside>
-        {mobileFilters && (
-          <div className="fixed inset-0 z-[60] bg-black/40 lg:hidden" onClick={() => setMobileFilters(false)}>
+        {mobileFilters &&
+        <div className="fixed inset-0 z-[60] bg-black/40 lg:hidden" onClick={() => setMobileFilters(false)}>
             <div
-              className="absolute inset-y-0 right-0 w-[88%] max-w-sm bg-[#F7F9FC] dark:bg-slate-950 p-4 overflow-y-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
+            className="absolute inset-y-0 right-0 w-[88%] max-w-sm bg-[#F7F9FC] dark:bg-slate-950 p-4 overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
               <button
-                type="button"
-                onClick={() => setMobileFilters(false)}
-                className="mb-3 w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center cursor-pointer"
-                aria-label="إغلاق الفلاتر"
-              >
+              type="button"
+              onClick={() => setMobileFilters(false)}
+              className="mb-3 w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center cursor-pointer"
+              aria-label="إغلاق الفلاتر"
+            >
                 <LuX />
               </button>
               {filtersPanel}
             </div>
           </div>
-        )}
+        }
 
         <div className="space-y-6 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -209,67 +209,67 @@ export default function ServicesExplore() {
               <LuSlidersHorizontal /> الفلاتر
             </button>
             <div className="flex items-center gap-1 bg-white dark:bg-slate-900 rounded-2xl p-1 border border-slate-100 dark:border-slate-800" role="tablist" aria-label="ترتيب النتائج">
-              {SORTS.map((s) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={filters.sort === s.key}
-                  onClick={() => go({ sort: s.key })}
-                  className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition ${
-                    filters.sort === s.key ? "bg-[#006591] dark:bg-[#0077a8] text-white" : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-                  }`}
-                >
+              {SORTS.map((s) =>
+              <button
+                key={s.key}
+                type="button"
+                role="tab"
+                aria-selected={filters.sort === s.key}
+                onClick={() => go({ sort: s.key })}
+                className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition ${
+                filters.sort === s.key ? "bg-[#006591] dark:bg-[#0077a8] text-white" : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`
+                }
+              >
                   {s.label}
                 </button>
-              ))}
+              )}
             </div>
           </div>
 
           <h2 className="sr-only">نتائج البحث</h2>
-          {loading ? (
-            <SkeletonCards count={4} className="h-72" grid="grid-cols-1 md:grid-cols-2" />
-          ) : error ? (
-            <ErrorState message={error} onRetry={reload} />
-          ) : items.length === 0 ? (
-            <EmptyState
-              icon={LuSearchX}
-              title="مفيش خدمات مطابقة للبحث ده"
-              text="جرّب تشيل بعض الفلاتر أو تبحث بكلمة تانية. وتقدر دايمًا تنشر طلبك ويوصلك عروض من المهنيين."
-              action={
-                <div className="flex flex-wrap justify-center gap-2">
+          {loading ?
+          <SkeletonCards count={4} className="h-72" grid="grid-cols-1 md:grid-cols-2" /> :
+          error ?
+          <ErrorState message={error} onRetry={reload} /> :
+          items.length === 0 ?
+          <EmptyState
+            icon={LuSearchX}
+            title="مفيش خدمات مطابقة للبحث ده"
+            text="جرّب تشيل بعض الفلاتر أو تبحث بكلمة تانية. وتقدر دايمًا تنشر طلبك ويوصلك عروض من المهنيين."
+            action={
+            <div className="flex flex-wrap justify-center gap-2">
                   <button type="button" onClick={() => navigate("/services")} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold cursor-pointer">
                     تفريغ الفلاتر
                   </button>
                   <Link
-                    to={`/create-request${filters.category.length === 1 ? `?category=${filters.category[0]}` : ""}`}
-                    className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold"
-                  >
+                to={`/create-request${filters.category.length === 1 ? `?category=${filters.category[0]}` : ""}`}
+                className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-bold"
+              >
                     انشر طلبك الآن
                   </Link>
                 </div>
-              }
-            />
-          ) : (
-            <>
+            }
+          /> :
+
+          <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {items.map((s) => (
-                  <ServiceOfferCard key={s.id} service={s} date={filters.date} />
-                ))}
+                {items.map((s) =>
+              <ServiceOfferCard key={s.id} service={s} date={filters.date} />
+              )}
               </div>
               <Pagination
-                page={data.page}
-                pages={data.pages}
-                total={total}
-                perPage={PER_PAGE}
-                unit="خدمة"
-                onChange={(page) => {
-                  go({ page });
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-              />
+              page={data.page}
+              pages={data.pages}
+              total={total}
+              perPage={PER_PAGE}
+              unit="خدمة"
+              onChange={(page) => {
+                go({ page });
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
             </>
-          )}
+          }
 
           <div className="rounded-3xl bg-linear-to-l from-[#006591] to-[#0284c7] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
@@ -285,6 +285,6 @@ export default function ServicesExplore() {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 }

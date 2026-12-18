@@ -1,15 +1,15 @@
 import { LuShieldCheck, LuBadgePercent, LuUserCheck, LuHeadphones, LuTimer } from "react-icons/lu";
 
 const FEATURES = [
-  { icon: LuBadgePercent, value: "صفر", label: "رسوم على العميل", text: "تدفع سعر العرض فقط بدون أي عمولة إضافية." },
-  { icon: LuUserCheck, value: "100%", label: "تحقق أمني", text: "كل مهني بيتراجع حسابه وهويته قبل الاعتماد." },
-  { icon: LuHeadphones, value: "24/7", label: "دعم فني", text: "فريق الدعم معاك لو حصلت أي مشكلة في الطلب." },
-  { icon: LuTimer, value: "30 يوم", label: "ضمان على العمل", text: "لو العطل رجع خلال 30 يوم نصلحه بدون تكلفة." },
-];
+{ icon: LuBadgePercent, value: "صفر", label: "رسوم على العميل", text: "تدفع سعر العرض فقط بدون أي عمولة إضافية." },
+{ icon: LuUserCheck, value: "100%", label: "تحقق أمني", text: "كل مهني بيتراجع حسابه وهويته قبل الاعتماد." },
+{ icon: LuHeadphones, value: "24/7", label: "دعم فني", text: "فريق الدعم معاك لو حصلت أي مشكلة في الطلب." },
+{ icon: LuTimer, value: "30 يوم", label: "ضمان على العمل", text: "لو العطل رجع خلال 30 يوم نصلحه بدون تكلفة." }];
 
-// قسم الضمان (محتوى ثابت)
-const GuaranteeSection = () => (
-  <section className="w-full px-4 py-14 lg:py-20 bg-[#F7F9FC] dark:bg-slate-950">
+
+
+const GuaranteeSection = () =>
+<section className="w-full px-4 py-14 lg:py-20 bg-[#F7F9FC] dark:bg-slate-950">
     <div className="max-w-6xl mx-auto rounded-[2rem] bg-[#0b2540] text-white p-8 lg:p-12 grid lg:grid-cols-2 gap-10 items-center overflow-hidden relative">
       <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#006591]/40 dark:bg-sky-500/40 blur-3xl" aria-hidden="true" />
       <div className="relative space-y-5">
@@ -25,17 +25,17 @@ const GuaranteeSection = () => (
         </p>
       </div>
       <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {FEATURES.map(({ icon: Icon, value, label, text }) => (
-          <div key={label} className="rounded-2xl bg-white/5 border border-white/10 p-5">
+        {FEATURES.map(({ icon: Icon, value, label, text }) =>
+      <div key={label} className="rounded-2xl bg-white/5 border border-white/10 p-5">
             <Icon className="text-2xl text-sky-300 mb-3" />
             <p className="text-2xl font-extrabold">{value}</p>
             <p className="text-sm font-bold text-slate-200">{label}</p>
             <p className="text-xs text-slate-300 mt-1 leading-relaxed">{text}</p>
           </div>
-        ))}
+      )}
       </div>
     </div>
-  </section>
-);
+  </section>;
+
 
 export default GuaranteeSection;

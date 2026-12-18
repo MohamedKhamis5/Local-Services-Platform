@@ -1,6 +1,6 @@
 import { FaStar } from "react-icons/fa";
 
-// كارت صغير ببيانات الفني اللي بيقدم العرض
+
 const ProMiniCard = ({ name, rating, jobs }) => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-4 flex items-center gap-3">
@@ -19,8 +19,8 @@ const ProMiniCard = ({ name, rating, jobs }) => {
           تعديل ملف الحرفي وسابقة الأعمال
         </button>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default ProMiniCard;

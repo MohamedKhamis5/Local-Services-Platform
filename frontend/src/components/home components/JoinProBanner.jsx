@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import { LuArrowLeft, LuWallet, LuCalendarCheck, LuStar } from "react-icons/lu";
 
 const PERKS = [
-  { icon: LuWallet, text: "أرباحك بتتحول بعد تأكيد العميل مباشرة" },
-  { icon: LuCalendarCheck, text: "اختار الطلبات والمواعيد اللي تناسبك" },
-  { icon: LuStar, text: "ابنِ ملف وتقييمات موثقة تجيبلك عملاء أكتر" },
-];
+{ icon: LuWallet, text: "أرباحك بتتحول بعد تأكيد العميل مباشرة" },
+{ icon: LuCalendarCheck, text: "اختار الطلبات والمواعيد اللي تناسبك" },
+{ icon: LuStar, text: "ابنِ ملف وتقييمات موثقة تجيبلك عملاء أكتر" }];
 
-// بانر الانضمام كمهني (للزائر والعميل)
+
+
 const JoinProBanner = ({ user }) => {
   if (user?.role && user.role !== "customer") return null;
   return (
@@ -17,11 +17,11 @@ const JoinProBanner = ({ user }) => {
           <p className="text-sm font-bold text-orange-50">انضم لشبكة مهارتي</p>
           <h2 className="text-2xl lg:text-4xl font-extrabold leading-tight">عندك حرفة؟ زوّد دخلك واستقبل طلبات قريبة منك</h2>
           <ul className="space-y-2">
-            {PERKS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2 text-sm font-semibold">
+            {PERKS.map(({ icon: Icon, text }) =>
+            <li key={text} className="flex items-center gap-2 text-sm font-semibold">
                 <Icon className="shrink-0" /> {text}
               </li>
-            ))}
+            )}
           </ul>
         </div>
         <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -39,8 +39,8 @@ const JoinProBanner = ({ user }) => {
           </Link>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default JoinProBanner;

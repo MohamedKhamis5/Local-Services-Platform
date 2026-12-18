@@ -6,23 +6,23 @@ import {
   IoMailOutline,
   IoCardOutline,
   IoWalletOutline,
-  IoCashOutline,
-} from "react-icons/io5";
+  IoCashOutline } from
+"react-icons/io5";
 import logo from "../assets/logo.webp";
 import { CATEGORIES } from "../config/categories";
 import { SUPPORT_PHONE, SUPPORT_WHATSAPP, SUPPORT_EMAIL, PHONE_URL, WHATSAPP_URL } from "../config/contact";
 const date = new Date();
-// نفس مفاتيح التصنيفات الموحدة (كانت /services/ac و /services/painting لا تطابق أي تصنيف)
+
 const servicesLinks = CATEGORIES.filter((c) =>
-  ["plumbing", "electricity", "cooling", "paint"].includes(c.key)
+["plumbing", "electricity", "cooling", "paint"].includes(c.key)
 ).map((c) => ({ to: `/services/${c.key}`, label: c.label }));
 
 const quickLinks = [
-  { to: "/about", label: "عن المنصة" },
-  { to: "/faq", label: "الأسئلة الشائعة" },
-  { to: "/terms", label: "الشروط والأحكام والخصوصية" },
-  { to: "/join", label: "انضم إلينا كمهني" },
-];
+{ to: "/about", label: "عن المنصة" },
+{ to: "/faq", label: "الأسئلة الشائعة" },
+{ to: "/terms", label: "الشروط والأحكام والخصوصية" },
+{ to: "/join", label: "انضم إلينا كمهني" }];
+
 
 function Footer() {
   return (
@@ -49,26 +49,26 @@ function Footer() {
           <div>
             <h2 className="text-base font-bold text-slate-800 dark:text-slate-200 mb-4">الخدمات الشائعة</h2>
             <ul className="space-y-2.5 text-sm">
-              {servicesLinks.map((link) => (
-                <li key={link.to}>
+              {servicesLinks.map((link) =>
+              <li key={link.to}>
                   <Link to={link.to} className="hover:text-[#006B96] dark:hover:text-sky-300 transition-colors">
                     {link.label}
                   </Link>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
 
           <div>
             <h2 className="text-base font-bold text-slate-800 dark:text-slate-200 mb-4">روابط سريعة</h2>
             <ul className="space-y-2.5 text-sm">
-              {quickLinks.map((link) => (
-                <li key={link.to}>
+              {quickLinks.map((link) =>
+              <li key={link.to}>
                   <Link to={link.to} className="hover:text-[#006B96] dark:hover:text-sky-300 transition-colors">
                     {link.label}
                   </Link>
                 </li>
-              ))}
+              )}
             </ul>
           </div>
 
@@ -105,7 +105,7 @@ function Footer() {
           <p>© {date.getFullYear()} مهارتي. جميع الحقوق محفوظة.</p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 }
 export default Footer;

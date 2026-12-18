@@ -30,42 +30,42 @@ const CraftsmanOffers = ({ offers = [], onAcceptOffer, acceptingId, loading }) =
         </span>
       </div>
 
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4" aria-hidden="true">
-          {[0, 1].map((i) => (
-            <div key={i} className="h-56 rounded-2xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
-          ))}
-        </div>
-      ) : offers.length === 0 ? (
-        <p className="text-sm text-slate-600 dark:text-slate-400 text-center py-8 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+      {loading ?
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4" aria-hidden="true">
+          {[0, 1].map((i) =>
+        <div key={i} className="h-56 rounded-2xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
+        )}
+        </div> :
+      offers.length === 0 ?
+      <p className="text-sm text-slate-600 dark:text-slate-400 text-center py-8 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
           لا توجد عروض أسعار معلقة على طلباتك حاليًا. العروض الجديدة هتظهر هنا أول ما الفنيين يقدّموها.
-        </p>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {offers.map((offer) => {
-            const isLoading = acceptingId === offer._id;
-            const shortCode = `MH-${String(offer.serviceId).slice(-5).toUpperCase()}`;
+        </p> :
 
-            return (
-              <div
-                key={offer._id}
-                className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between"
-              >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {offers.map((offer) => {
+          const isLoading = acceptingId === offer._id;
+          const shortCode = `MH-${String(offer.serviceId).slice(-5).toUpperCase()}`;
+
+          return (
+            <div
+              key={offer._id}
+              className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between"
+            >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="relative shrink-0">
-                        {offer.craftsmanAvatar ? (
-                          <img loading="lazy" decoding="async"
-                            src={fileUrl(offer.craftsmanAvatar)}
-                            alt={offer.craftsmanName}
-                            className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
-                          />
-                        ) : (
-                          <div className="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                        {offer.craftsmanAvatar ?
+                      <img loading="lazy" decoding="async"
+                      src={fileUrl(offer.craftsmanAvatar)}
+                      alt={offer.craftsmanName}
+                      className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
+                      /> :
+
+                      <div className="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                             <CgProfile size={28} />
                           </div>
-                        )}
+                      }
                         <FaCheckCircle className="absolute -bottom-1 -right-1 text-sky-500 dark:text-sky-400 bg-white dark:bg-slate-900 rounded-full text-sm" />
                       </div>
 
@@ -100,12 +100,12 @@ const CraftsmanOffers = ({ offers = [], onAcceptOffer, acceptingId, loading }) =
                       </span>
                     </span>
 
-                    {offer.distance && (
-                      <span className="inline-flex items-center gap-1">
+                    {offer.distance &&
+                  <span className="inline-flex items-center gap-1">
                         <LuMapPin className="text-slate-500 dark:text-slate-400" />
                         <span>على بعد {offer.distance}</span>
                       </span>
-                    )}
+                  }
 
                     <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
                       <LuClock />
@@ -125,29 +125,29 @@ const CraftsmanOffers = ({ offers = [], onAcceptOffer, acceptingId, loading }) =
 
                 <div className="flex items-center gap-2 pt-1">
                   <button
-                    type="button"
-                    disabled={isLoading}
-                    onClick={() => onAcceptOffer(offer._id)}
-                    className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white shadow-xs transition cursor-pointer"
-                  >
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => onAcceptOffer(offer._id)}
+                  className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white shadow-xs transition cursor-pointer"
+                >
                     {isLoading ? "جاري التأكيد..." : "قبول العرض"}
                   </button>
 
                   <ComingSoonButton
-                    message="المحادثة قريبًا"
-                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
-                  >
+                  message="المحادثة قريبًا"
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 text-xs font-semibold transition cursor-pointer"
+                >
                     <LuMessageSquare className="text-sm" />
                     <span>محادثة</span>
                   </ComingSoonButton>
                 </div>
-              </div>
-            );
-          })}
+              </div>);
+
+        })}
         </div>
-      )}
-    </section>
-  );
+      }
+    </section>);
+
 };
 
 export default CraftsmanOffers;

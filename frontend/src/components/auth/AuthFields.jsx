@@ -2,9 +2,9 @@ import { useState } from "react";
 import { LuEye, LuEyeOff, LuLock } from "react-icons/lu";
 
 const inputCls =
-  "w-full bg-slate-100/80 dark:bg-slate-800 border border-transparent focus:border-[#006591]/40 dark:focus:border-sky-500/40 focus:bg-white dark:focus:bg-slate-800 rounded-xl py-3 pr-10 pl-3.5 text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-500 outline-none transition-all aria-[invalid=true]:border-rose-300 dark:aria-[invalid=true]:border-rose-500/50 aria-[invalid=true]:bg-rose-50/50 dark:aria-[invalid=true]:bg-rose-500/10";
+"w-full bg-slate-100/80 dark:bg-slate-800 border border-transparent focus:border-[#006591]/40 dark:focus:border-sky-500/40 focus:bg-white dark:focus:bg-slate-800 rounded-xl py-3 pr-10 pl-3.5 text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-500 outline-none transition-all aria-[invalid=true]:border-rose-300 dark:aria-[invalid=true]:border-rose-500/50 aria-[invalid=true]:bg-rose-50/50 dark:aria-[invalid=true]:bg-rose-500/10";
 
-// حقل بأيقونة وعنوان ورسالة خطأ تحته
+
 export function AuthField({ id, label, icon: Icon, hint, error, optional, children, ...input }) {
   return (
     <div>
@@ -13,22 +13,22 @@ export function AuthField({ id, label, icon: Icon, hint, error, optional, childr
         {optional && <span className="text-slate-600 dark:text-slate-400 font-normal">(اختياري)</span>}
       </label>
       <div className="relative flex items-center">
-        {Icon && (
-          <span className="absolute right-3.5 text-slate-600 dark:text-slate-400 pointer-events-none">
+        {Icon &&
+        <span className="absolute right-3.5 text-slate-600 dark:text-slate-400 pointer-events-none">
             <Icon />
           </span>
-        )}
-        {children || (
-          <input id={id} name={id} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-err` : undefined} className={inputCls} {...input} />
-        )}
+        }
+        {children ||
+        <input id={id} name={id} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-err` : undefined} className={inputCls} {...input} />
+        }
       </div>
-      {error ? (
-        <p id={`${id}-err`} className="mt-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400">{error}</p>
-      ) : (
-        hint && <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">{hint}</p>
-      )}
-    </div>
-  );
+      {error ?
+      <p id={`${id}-err`} className="mt-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400">{error}</p> :
+
+      hint && <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">{hint}</p>
+      }
+    </div>);
+
 }
 
 export function AuthSelect({ id, value, onChange, error, children, ...rest }) {
@@ -43,11 +43,11 @@ export function AuthSelect({ id, value, onChange, error, children, ...rest }) {
       {...rest}
     >
       {children}
-    </select>
-  );
+    </select>);
+
 }
 
-// كلمة المرور مع إظهار / إخفاء
+
 export function PasswordField({ id = "password", label = "كلمة المرور", error, labelExtra, ...input }) {
   const [show, setShow] = useState(false);
   return (
@@ -78,11 +78,11 @@ export function PasswordField({ id = "password", label = "كلمة المرور"
         </button>
       </div>
       {error && <p className="mt-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400">{error}</p>}
-    </div>
-  );
+    </div>);
+
 }
 
-// زر الإرسال مع حالة التحميل
+
 export function SubmitButton({ busy, children, busyText = "جاري التنفيذ..." }) {
   return (
     <button
@@ -92,8 +92,8 @@ export function SubmitButton({ busy, children, busyText = "جاري التنفي
     >
       {busy && <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" aria-hidden="true" />}
       {busy ? busyText : children}
-    </button>
-  );
+    </button>);
+
 }
 
 export function FormError({ message }) {
@@ -101,6 +101,6 @@ export function FormError({ message }) {
   return (
     <p role="alert" className="text-xs font-medium text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 rounded-xl px-3.5 py-2.5">
       {message}
-    </p>
-  );
+    </p>);
+
 }

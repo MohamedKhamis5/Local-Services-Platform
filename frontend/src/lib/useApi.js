@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, errorMessage } from "./api";
 
-// تحميل بيانات GET مع حالات التحميل والخطأ — path = null يوقف التحميل
-// يرجّع { data, loading, error, status, reload, setData }
-// data القديمة بتفضل ظاهرة أثناء إعادة التحميل، ورد أي طلب قديم بيتجاهل لو المسار اتغير
+
+
+
 export function useApi(path, fallbackError = "تعذر تحميل البيانات") {
   const [tick, setTick] = useState(0);
   const [state, setState] = useState({ key: null, data: null, error: "", status: undefined });

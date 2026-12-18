@@ -9,7 +9,7 @@ import ToggleSwitch from "../components/common/ToggleSwitch";
 import { useApi } from "../lib/useApi";
 import { api, errorMessage } from "../lib/api";
 
-// الملف الشخصي للعميل (شاشة 7) — /profile
+
 export default function CustomerProfile({ user, onUserUpdate }) {
   const { data: summary, setData: setSummary } = useApi("/api/me/summary");
   const [me, setMe] = useState(user);
@@ -17,7 +17,7 @@ export default function CustomerProfile({ user, onUserUpdate }) {
   const [notifyBusy, setNotifyBusy] = useState(false);
   const [notifyError, setNotifyError] = useState("");
 
-  // /profile#addresses من لوحة التحكم — React Router مش بينزل للقسم لوحده
+
   const { hash } = useLocation();
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
@@ -85,6 +85,6 @@ export default function CustomerProfile({ user, onUserUpdate }) {
           </section>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 }

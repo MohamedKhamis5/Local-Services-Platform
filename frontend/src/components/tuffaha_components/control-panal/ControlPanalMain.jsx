@@ -11,7 +11,7 @@ import EditRequestModal from "./EditRequestModal";
 import { ErrorState } from "../../common/States";
 import { useApi } from "../../../lib/useApi";
 
-// لوحة تحكم العميل (شاشة 9) — GET /api/dashboard/customer
+
 const ControlPanalMain = ({ user }) => {
   const navigate = useNavigate();
   const { data, loading, error, reload } = useApi("/api/dashboard/customer", "تعذر تحميل لوحة التحكم");
@@ -22,7 +22,7 @@ const ControlPanalMain = ({ user }) => {
   const requests = data?.activeRequests || [];
   const offers = data?.pendingOffers || [];
 
-  // قبول العرض يمر دائمًا بصفحة تأكيد الحجز والدفع
+
   const handleAcceptOffer = (offerId) => {
     const offer = offers.find((o) => String(o._id) === String(offerId));
     if (offer?.serviceId) navigate(`/checkout/${offer.serviceId}/${offerId}`);
@@ -32,19 +32,19 @@ const ControlPanalMain = ({ user }) => {
     <div className="min-h-fit bg-[#F8FAFC] dark:bg-slate-950 pb-12">
       <Bannar user={user} stats={stats} area={data?.area} loading={loading} />
 
-      {error ? (
-        <div dir="rtl" className="w-[92%] mx-auto mt-8">
+      {error ?
+      <div dir="rtl" className="w-[92%] mx-auto mt-8">
           <ErrorState message={error} onRetry={reload} />
-        </div>
-      ) : (
-        <>
+        </div> :
+
+      <>
           <MainCards stats={stats} loading={loading} />
 
-          {notice && (
-            <p dir="rtl" role="status" className="w-[92%] mx-auto mt-6 text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/25 rounded-2xl px-4 py-3">
+          {notice &&
+        <p dir="rtl" role="status" className="w-[92%] mx-auto mt-6 text-sm font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/25 rounded-2xl px-4 py-3">
               {notice}
             </p>
-          )}
+        }
 
           <div dir="rtl" className="w-[92%] mx-auto mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-8 space-y-6 min-w-0">
@@ -59,22 +59,22 @@ const ControlPanalMain = ({ user }) => {
             </aside>
           </div>
         </>
-      )}
+      }
 
-      {editing && (
-        <EditRequestModal
-          order={editing}
-          onClose={() => setEditing(null)}
-          onSaved={(msg) => {
-            setEditing(null);
-            setNotice(msg);
-            setTimeout(() => setNotice(""), 4000);
-            reload();
-          }}
-        />
-      )}
-    </div>
-  );
+      {editing &&
+      <EditRequestModal
+        order={editing}
+        onClose={() => setEditing(null)}
+        onSaved={(msg) => {
+          setEditing(null);
+          setNotice(msg);
+          setTimeout(() => setNotice(""), 4000);
+          reload();
+        }}
+      />
+      }
+    </div>);
+
 };
 
 export default ControlPanalMain;

@@ -1,7 +1,7 @@
 import { LuBadgeCheck, LuCheck } from "react-icons/lu";
 import { STEPS } from "./steps";
 
-// الرأس: نسبة الإنجاز + Stepper بأربع خطوات
+
 export default function OnboardingHeader({ step, percent, done, onStep, disabled }) {
   const doneCount = Math.round(percent / 25);
   return (
@@ -47,22 +47,22 @@ export default function OnboardingHeader({ step, percent, done, onStep, disabled
                 aria-current={current ? "step" : undefined}
                 onClick={() => onStep(s.n)}
                 className={`w-full h-full rounded-2xl border p-2 sm:p-3 text-center sm:text-right transition cursor-pointer disabled:cursor-default flex flex-col sm:flex-row items-center gap-2 ${
-                  current ? "border-[#006591] dark:border-sky-500 bg-sky-50/70 dark:bg-sky-500/10" : "border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800"
-                }`}
+                current ? "border-[#006591] dark:border-sky-500 bg-sky-50/70 dark:bg-sky-500/10" : "border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800"}`
+                }
               >
                 <span
                   className={`w-8 h-8 rounded-full text-sm font-extrabold flex items-center justify-center shrink-0 ${
-                    ok ? "bg-emerald-500 text-white" : current ? "bg-[#006591] dark:bg-[#0077a8] text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                  }`}
+                  ok ? "bg-emerald-500 text-white" : current ? "bg-[#006591] dark:bg-[#0077a8] text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`
+                  }
                 >
                   {ok ? <LuCheck aria-label="مكتملة" /> : s.n}
                 </span>
                 <span className={`text-[10px] sm:text-xs font-bold leading-tight ${current ? "text-[#006591] dark:text-sky-400" : "text-slate-600 dark:text-slate-300"}`}>{s.title}</span>
               </button>
-            </li>
-          );
+            </li>);
+
         })}
       </ol>
-    </section>
-  );
+    </section>);
+
 }

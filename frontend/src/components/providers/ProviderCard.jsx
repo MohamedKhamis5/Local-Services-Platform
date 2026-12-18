@@ -7,7 +7,7 @@ import ComingSoonButton from "../common/ComingSoonButton";
 import { formatMoney } from "../../config/locale";
 import { categoryLabel } from "../../config/categories";
 
-// كارت المهني (الرئيسية: الأعلى تقييمًا) — البيانات من GET /api/providers
+
 export default function ProviderCard({ provider: p }) {
   const area = [p.city, p.district].filter(Boolean).join(" - ");
   return (
@@ -15,11 +15,11 @@ export default function ProviderCard({ provider: p }) {
       <div className="flex items-start gap-4">
         <div className="relative">
           <ProviderAvatar name={p.name} src={p.avatar} />
-          {p.verified && (
-            <span className="absolute -bottom-1.5 -left-1.5 bg-white dark:bg-slate-900 rounded-full p-0.5" title="معتمد ومفحوص">
+          {p.verified &&
+          <span className="absolute -bottom-1.5 -left-1.5 bg-white dark:bg-slate-900 rounded-full p-0.5" title="معتمد ومفحوص">
               <MdVerified className="text-[#006591] dark:text-sky-400 text-xl" />
             </span>
-          )}
+          }
         </div>
         <div className="flex-1 min-w-0">
           <Link to={`/providers/${p.id}`} className="block text-lg font-extrabold text-slate-900 dark:text-slate-100 hover:text-[#006591] dark:hover:text-sky-300 truncate">
@@ -30,14 +30,14 @@ export default function ProviderCard({ provider: p }) {
           </p>
           <div className="flex items-center gap-1.5 mt-1.5 text-sm">
             <FaStar className="text-amber-400" />
-            {p.rating ? (
-              <>
+            {p.rating ?
+            <>
                 <b className="text-slate-900 dark:text-slate-100">{p.rating.toFixed(1)}</b>
                 <span className="text-slate-600 dark:text-slate-400 text-xs">({p.reviewsCount} تقييم)</span>
-              </>
-            ) : (
-              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">مهني جديد</span>
-            )}
+              </> :
+
+            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">مهني جديد</span>
+            }
           </div>
         </div>
       </div>
@@ -57,11 +57,11 @@ export default function ProviderCard({ provider: p }) {
         {p.bio || p.headline}
       </p>
 
-      {area && (
-        <p className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
+      {area &&
+      <p className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
           <LuMapPin className="text-slate-500 dark:text-slate-400" /> {area}
         </p>
-      )}
+      }
 
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
         <div>
@@ -86,6 +86,6 @@ export default function ProviderCard({ provider: p }) {
           </Link>
         </div>
       </div>
-    </article>
-  );
+    </article>);
+
 }

@@ -1,12 +1,12 @@
 import { LuGavel, LuCircleCheck } from "react-icons/lu";
 
 const points = [
-  "لا داعي للقلق بشأن تحصيل الأموال نقدا",
-  "فريق وساطة وحل نزاعات محلي متواجد 24/7",
-  "تحويل بنكي فوري بعد الإنجاز",
-];
+"لا داعي للقلق بشأن تحصيل الأموال نقدا",
+"فريق وساطة وحل نزاعات محلي متواجد 24/7",
+"تحويل بنكي فوري بعد الإنجاز"];
 
-// كارت حماية الدفع المضمون
+
+
 const PaymentProtection = () => {
   return (
     <div className="bg-[#F0F3FF] dark:bg-slate-900 rounded-3xl p-5">
@@ -26,15 +26,15 @@ const PaymentProtection = () => {
       </p>
 
       <ul className="flex flex-col gap-2">
-        {points.map((p) => (
-          <li key={p} className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
+        {points.map((p) =>
+        <li key={p} className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
             <LuCircleCheck className="text-orange-500 shrink-0" />
             {p}
           </li>
-        ))}
+        )}
       </ul>
-    </div>
-  );
+    </div>);
+
 };
 
 export default PaymentProtection;

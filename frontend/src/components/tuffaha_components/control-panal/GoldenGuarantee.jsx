@@ -36,8 +36,8 @@ const GoldenGuarantee = () => {
           الشروط والأحكام
         </Link>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default GoldenGuarantee;

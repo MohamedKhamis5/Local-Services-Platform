@@ -7,7 +7,7 @@ const MaintenanceTips = () => {
       dir="rtl"
       className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm"
     >
-      {/* الهيدر */}
+      
       <div className="flex items-center justify-between gap-2 mb-4">
         <div className="flex items-center gap-2">
           <LuLightbulb className="text-sky-500 dark:text-sky-400 text-lg shrink-0" />
@@ -21,12 +21,12 @@ const MaintenanceTips = () => {
         </span>
       </div>
 
-      {/* محتوى النصيحة */}
+      
       <div className="rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 p-3.5 text-right">
         <img loading="lazy" decoding="async"
-          src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80"
-          alt="تنظيف فلاتر التكييف"
-          className="w-full h-36 object-cover rounded-xl mb-3"
+        src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80"
+        alt="تنظيف فلاتر التكييف"
+        className="w-full h-36 object-cover rounded-xl mb-3"
         />
 
         <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1.5">
@@ -46,8 +46,8 @@ const MaintenanceTips = () => {
           <LuArrowLeft className="text-sm" />
         </Link>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default MaintenanceTips;

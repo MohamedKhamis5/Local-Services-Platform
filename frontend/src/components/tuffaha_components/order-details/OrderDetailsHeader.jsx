@@ -8,8 +8,8 @@ import {
   LuWrench,
   LuShare2,
   LuCircleX,
-  LuCheck,
-} from "react-icons/lu";
+  LuCheck } from
+"react-icons/lu";
 
 import { CATEGORIES } from "../../../config/categories";
 
@@ -19,28 +19,28 @@ const statusConfig = {
   open: {
     label: (count) => `مفتوح - يستقبل عروض الأسعار (${count} عروض متوفرة)`,
     style: "bg-sky-50 dark:bg-sky-500/10 text-[#0369a1] dark:text-sky-400 border-sky-100 dark:border-sky-500/25",
-    dot: "bg-[#0284c7] dark:bg-sky-500",
+    dot: "bg-[#0284c7] dark:bg-sky-500"
   },
   scheduled: {
     label: () => "تم الاتفاق وتعيين الفني المعتمد",
     style: "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-100 dark:border-amber-500/25",
-    dot: "bg-amber-500",
+    dot: "bg-amber-500"
   },
   in_progress: {
     label: () => "قيد التنفيذ الميداني حالياً",
     style: "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-100 dark:border-indigo-500/25",
-    dot: "bg-indigo-500",
+    dot: "bg-indigo-500"
   },
   completed: {
     label: () => "مكتمل بنجاح ومشمول بالضمان",
     style: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/25",
-    dot: "bg-emerald-500",
+    dot: "bg-emerald-500"
   },
   cancelled: {
     label: () => "تم إلغاء الطلب",
     style: "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-100 dark:border-rose-500/25",
-    dot: "bg-rose-500",
-  },
+    dot: "bg-rose-500"
+  }
 };
 
 const OrderDetailsHeader = ({ order, offersCount, onCancelOrder, cancelling }) => {
@@ -59,7 +59,7 @@ const OrderDetailsHeader = ({ order, offersCount, onCancelOrder, cancelling }) =
 
   return (
     <div dir="rtl" className="mb-6 space-y-4">
-      {/* شريط التنقل العلوي */}
+      
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="مسار التنقل" className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
           <Link to="/" className="hover:text-[#0284c7] dark:hover:text-sky-300 transition-colors">
@@ -84,10 +84,10 @@ const OrderDetailsHeader = ({ order, offersCount, onCancelOrder, cancelling }) =
         </Link>
       </div>
 
-      {/* الكارت العلوي الرئيسي للطلب */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          {/* يمين: الحالة + العنوان + البيانات الوصفية */}
+          
           <div className="space-y-2.5 text-right">
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -124,42 +124,42 @@ const OrderDetailsHeader = ({ order, offersCount, onCancelOrder, cancelling }) =
             </div>
           </div>
 
-          {/* يسار: أزرار المشاركة والإلغاء */}
+          
           <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-center">
             <button
               type="button"
               onClick={handleCopyLink}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer"
             >
-              {copied ? (
-                <>
+              {copied ?
+              <>
                   <LuCheck className="text-emerald-600 dark:text-emerald-400 text-sm" />
                   <span className="text-emerald-700 dark:text-emerald-400">تم نسخ الرابط</span>
-                </>
-              ) : (
-                <>
+                </> :
+
+              <>
                   <LuShare2 className="text-sm" />
                   <span>مشاركة الرابط</span>
                 </>
-              )}
+              }
             </button>
 
-            {status === "open" && (
-              <button
-                type="button"
-                disabled={cancelling}
-                onClick={onCancelOrder}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/25 border border-rose-100 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs font-bold transition cursor-pointer disabled:opacity-60"
-              >
+            {status === "open" &&
+            <button
+              type="button"
+              disabled={cancelling}
+              onClick={onCancelOrder}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/25 border border-rose-100 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs font-bold transition cursor-pointer disabled:opacity-60"
+            >
                 <LuCircleX className="text-sm" />
                 <span>{cancelling ? "جاري الإلغاء..." : "إلغاء الطلب"}</span>
               </button>
-            )}
+            }
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default OrderDetailsHeader;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-// زر لميزة لم تُفعّل بعد (Google، المحادثة...) — يظهر "قريبًا" عند الضغط
+
 export default function ComingSoonButton({ children, className = "", wrapperClass = "", message = "قريبًا", ...rest }) {
   const [shown, setShown] = useState(false);
 
@@ -15,14 +15,14 @@ export default function ComingSoonButton({ children, className = "", wrapperClas
       <button type="button" onClick={() => setShown(true)} className={className} {...rest}>
         {children}
       </button>
-      {shown && (
-        <span
-          role="status"
-          className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 dark:bg-slate-700 text-white text-[11px] font-bold px-3 py-1.5 shadow-lg z-20"
-        >
+      {shown &&
+      <span
+        role="status"
+        className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 dark:bg-slate-700 text-white text-[11px] font-bold px-3 py-1.5 shadow-lg z-20"
+      >
           {message}
         </span>
-      )}
-    </span>
-  );
+      }
+    </span>);
+
 }

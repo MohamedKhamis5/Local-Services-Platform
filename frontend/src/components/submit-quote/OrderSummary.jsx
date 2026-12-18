@@ -7,10 +7,10 @@ import {
   LuCalendar,
   LuUsers,
   LuImage,
-  LuBadgeCheck,
-} from "react-icons/lu";
+  LuBadgeCheck } from
+"react-icons/lu";
 
-// كارت صغير من الأربعة اللي تحت العنوان
+
 const InfoBox = ({ label, icon, children }) => {
   return (
     <div className="bg-[#F0F3FF] dark:bg-slate-800 rounded-xl px-4 py-3">
@@ -19,15 +19,15 @@ const InfoBox = ({ label, icon, children }) => {
         {icon}
         {children}
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
-// المسار + ملخص الطلب اللي بنقدم عليه
+
 const OrderSummary = ({ order, orderNumber }) => {
   return (
     <>
-      <div className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-400">
+      <div className="flex flex-wrap items-center gap-1 text-xs text-slate-600 dark:text-slate-400">
         <LuHouse />
         <Link to="/" className="hover:text-[#00658f] dark:hover:text-sky-300">الرئيسية</Link>
         <LuChevronLeft />
@@ -38,25 +38,25 @@ const OrderSummary = ({ order, orderNumber }) => {
         <span className="font-bold text-[#00658f] dark:text-sky-400">تقديم عرض سعر</span>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-6 border-r-4 border-orange-500">
+      <div className="min-w-0 bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-4 sm:p-6 border-r-4 border-orange-500">
         <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-5">
           <div className="flex items-start gap-3">
             <div className="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-500/15 text-[#00658f] dark:text-sky-400 flex items-center justify-center text-xl shrink-0">
               <LuWrench />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs mb-1">
                 <span className="bg-sky-100 dark:bg-sky-500/15 text-[#00658f] dark:text-sky-400 px-2.5 py-0.5 rounded-full">
                   {order.categoryName}
                 </span>
-                {order.urgent && (
-                  <span className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 px-2.5 py-0.5 rounded-full">
+                {order.urgent &&
+                <span className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 px-2.5 py-0.5 rounded-full">
                     ● عاجل
                   </span>
-                )}
+                }
                 <span className="text-slate-600 dark:text-slate-400">طلب {orderNumber}</span>
               </div>
-              <h1 className="text-xl font-bold text-[#111C2D] dark:text-slate-100">{order.title}</h1>
+              <h1 className="text-xl font-bold text-[#111C2D] dark:text-slate-100 break-words">{order.title}</h1>
             </div>
           </div>
 
@@ -88,18 +88,18 @@ const OrderSummary = ({ order, orderNumber }) => {
             {order.offers === 0 ? "لا توجد عروض بعد" : order.offers + " فنيين قدموا عروضا"}
           </InfoBox>
           <InfoBox label="حالة معاينة الموقع" icon={<LuImage className="text-[#00658f] dark:text-sky-400" />}>
-            {order.images.length > 0
-              ? "مرفق " + order.images.length + " صور للمشكلة"
-              : "لا توجد صور مرفقة"}
+            {order.images.length > 0 ?
+            "مرفق " + order.images.length + " صور للمشكلة" :
+            "لا توجد صور مرفقة"}
           </InfoBox>
         </div>
 
-        {order.video && (
-          <video src={order.video} controls preload="metadata" className="mt-4 w-full max-h-72 rounded-2xl bg-slate-900" />
-        )}
+        {order.video &&
+        <video src={order.video} controls preload="metadata" className="mt-4 w-full max-h-72 rounded-2xl bg-slate-900" />
+        }
       </div>
-    </>
-  );
+    </>);
+
 };
 
 export default OrderSummary;

@@ -14,8 +14,8 @@ const getRead = (userId) => {
   }
 };
 
-// إشعارات المستخدم + المقروء منها (محفوظ في المتصفح لكل مستخدم)
-// routeKey: أي تنقل بين الصفحات يحدّث القائمة
+
+
 export function useNotifications(user, routeKey) {
   const [state, setState] = useState({ items: [], failed: false, loaded: false });
   const [readIds, setReadIds] = useState(() => getRead(user._id));
@@ -26,8 +26,8 @@ export function useNotifications(user, routeKey) {
     let stale = false;
     loadNotifications(user).then(({ items, failed }) => {
       if (stale) return;
-      // لو التحديث فشل نسيب آخر قائمة ظاهرة
-      setState((s) => (failed && s.items.length ? s : { items, failed, loaded: true }));
+
+      setState((s) => failed && s.items.length ? s : { items, failed, loaded: true });
     });
     return () => {
       stale = true;
@@ -47,7 +47,7 @@ export function useNotifications(user, routeKey) {
     try {
       localStorage.setItem(storageKey(user._id), JSON.stringify(next));
     } catch {
-      // التخزين مقفول: القراءة تتحفظ للجلسة دي بس
+
     }
   };
 
@@ -61,6 +61,6 @@ export function useNotifications(user, routeKey) {
     failed: state.failed,
     reload,
     markRead,
-    markAllRead: () => markRead(items.map((n) => n.id)),
+    markAllRead: () => markRead(items.map((n) => n.id))
   };
 }

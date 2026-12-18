@@ -11,17 +11,17 @@ import { formatDate } from "../../../config/locale";
 import { api, errorMessage } from "../../../lib/api";
 import { useApi } from "../../../lib/useApi";
 
-// تاريخ اليوم بالتوقيت المحلي (YYYY-MM-DD) مش UTC
+
 const todayLocal = () => new Date().toLocaleDateString("en-CA");
 const DEFAULT_BUDGET = BUDGET_PRESETS.find((p) => p.key === "300-700");
 
-// إنشاء طلب خدمة (شاشة 10) — POST /api/services/post
+
 const CreateRequestMain = ({ user }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const today = todayLocal();
 
-  // ?title= و ?date= و ?category= من الاستكشاف والملف العام، و ?urgent=1 من لوحة التحكم
+
   const [title, setTitle] = useState(() => (searchParams.get("title") || "").slice(0, 120));
   const [category, setCategory] = useState(() => {
     const fromUrl = searchParams.get("category");
@@ -43,14 +43,14 @@ const CreateRequestMain = ({ user }) => {
 
   const { data, loading, error, reload, setData } = useApi("/api/user/addresses", "تعذر تحميل عناوينك المحفوظة");
   const list = data?.addresses || [];
-  // العنوان الافتراضي لحد ما العميل يختار غيره
+
   const address = list.find((a) => a._id === pickedAddress) || list.find((a) => a.isDefault) || list[0];
 
   const urgent = timeSlot === "urgent";
   const date = urgent ? today : pickedDate;
   const budgetValid = budget.type !== "fixed" || Number(budget.amount) > 0;
 
-  // تحرير روابط المعاينة عند الخروج من الصفحة
+
   const mediaRef = useRef(media);
   useEffect(() => {
     mediaRef.current = media;
@@ -62,12 +62,12 @@ const CreateRequestMain = ({ user }) => {
   }, [errorMsg]);
 
   const completion =
-    (title.trim().length >= 5 ? 20 : 0) +
-    (description.trim().length >= 15 ? 20 : 0) +
-    (media.length ? 15 : 0) +
-    (budgetValid ? 15 : 0) +
-    (date ? 15 : 0) +
-    (address ? 15 : 0);
+  (title.trim().length >= 5 ? 20 : 0) + (
+  description.trim().length >= 15 ? 20 : 0) + (
+  media.length ? 15 : 0) + (
+  budgetValid ? 15 : 0) + (
+  date ? 15 : 0) + (
+  address ? 15 : 0);
 
   const validate = (publish) => {
     if (title.trim().length < 5) return "اكتب عنوانًا واضحًا للطلب (5 أحرف على الأقل)";
@@ -97,7 +97,7 @@ const CreateRequestMain = ({ user }) => {
       date,
       timeSlot,
       addressId: address._id,
-      isPublished: String(publish),
+      isPublished: String(publish)
     };
     Object.entries(fields).forEach(([key, value]) => form.append(key, value));
     media.forEach((m) => form.append(m.kind === "video" ? "video" : "images", m.file));
@@ -147,13 +147,13 @@ const CreateRequestMain = ({ user }) => {
           </div>
         </div>
 
-        {errorMsg && (
-          <div ref={errorRef} role="alert" className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs sm:text-sm font-bold">
+        {errorMsg &&
+        <div ref={errorRef} role="alert" className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-400 text-xs sm:text-sm font-bold">
             {errorMsg}
           </div>
-        )}
+        }
 
-        {/* div مش form: نافذة إضافة العنوان جواها form مستقل */}
+        
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 space-y-6 min-w-0">
             <Step1TitleCategory title={title} setTitle={setTitle} category={category} setCategory={setCategory} />
@@ -217,8 +217,8 @@ const CreateRequestMain = ({ user }) => {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default CreateRequestMain;

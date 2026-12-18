@@ -14,6 +14,6 @@ export default function HelpCard() {
           محادثة الدعم
         </ComingSoonButton>
       </div>
-    </section>
-  );
+    </section>);
+
 }

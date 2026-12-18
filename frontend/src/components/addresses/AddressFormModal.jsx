@@ -7,8 +7,8 @@ import { CITIES, CITY_NAMES } from "../../config/locale";
 
 const field = "w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-[#006591]/40 dark:focus:border-sky-500/40 focus:bg-white dark:focus:bg-slate-800 px-3.5 py-2.5 text-sm outline-none transition";
 
-// إضافة / تعديل عنوان مع اختيار الموقع على الخريطة
-// address: العنوان للتعديل أو null للإضافة — onSaved(addresses, address)
+
+
 export default function AddressFormModal({ address, defaultCity, onClose, onSaved }) {
   const editing = Boolean(address?._id);
   const [form, setForm] = useState({
@@ -16,7 +16,7 @@ export default function AddressFormModal({ address, defaultCity, onClose, onSave
     city: address?.city || (CITY_NAMES.includes(defaultCity) ? defaultCity : ""),
     district: address?.district || "",
     line1: address?.line1 || "",
-    details: address?.details || "",
+    details: address?.details || ""
   });
   const [point, setPoint] = useState(address?.lat != null ? { lat: address.lat, lng: address.lng } : null);
   const [busy, setBusy] = useState(false);
@@ -38,7 +38,7 @@ export default function AddressFormModal({ address, defaultCity, onClose, onSave
     const body = { ...form, lat: point?.lat ?? null, lng: point?.lng ?? null };
     const res = await api(editing ? `/api/user/addresses/${address._id}` : "/api/user/addresses", {
       method: editing ? "PATCH" : "POST",
-      body,
+      body
     });
     setBusy(false);
     if (!res.ok) return setError(errorMessage(res, "تعذر حفظ العنوان"));
@@ -51,16 +51,16 @@ export default function AddressFormModal({ address, defaultCity, onClose, onSave
         <div>
           <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">اسم العنوان</span>
           <div className="flex flex-wrap gap-2 mb-2">
-            {ADDRESS_LABELS.map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => setForm((f) => ({ ...f, label: l }))}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${form.label === l ? "bg-[#006591] dark:bg-[#0077a8] text-white border-[#006591] dark:border-sky-500" : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800"}`}
-              >
+            {ADDRESS_LABELS.map((l) =>
+            <button
+              key={l}
+              type="button"
+              onClick={() => setForm((f) => ({ ...f, label: l }))}
+              className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${form.label === l ? "bg-[#006591] dark:bg-[#0077a8] text-white border-[#006591] dark:border-sky-500" : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800"}`}
+            >
                 {l}
               </button>
-            ))}
+            )}
           </div>
           <input value={form.label} onChange={set("label")} maxLength={40} className={field} aria-label="اسم العنوان" placeholder="مثال: شقة الإيجار" />
         </div>
@@ -70,18 +70,18 @@ export default function AddressFormModal({ address, defaultCity, onClose, onSave
             <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">المحافظة</span>
             <select value={form.city} onChange={set("city")} className={`${field} cursor-pointer`}>
               <option value="">اختر المحافظة</option>
-              {CITY_NAMES.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
+              {CITY_NAMES.map((c) =>
+              <option key={c} value={c}>{c}</option>
+              )}
             </select>
           </label>
           <label className="block">
             <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">الحي / المنطقة</span>
             <select value={form.district} onChange={set("district")} disabled={!form.city} className={`${field} cursor-pointer disabled:opacity-60`}>
               <option value="">{form.city ? "اختر الحي" : "اختر المحافظة أولًا"}</option>
-              {(CITIES[form.city] || []).map((d) => (
-                <option key={d} value={d}>{d}</option>
-              ))}
+              {(CITIES[form.city] || []).map((d) =>
+              <option key={d} value={d}>{d}</option>
+              )}
             </select>
           </label>
           <label className="block sm:col-span-2">
@@ -100,13 +100,13 @@ export default function AddressFormModal({ address, defaultCity, onClose, onSave
           <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
             الموقع على الخريطة <span className="font-normal text-slate-600 dark:text-slate-400">(اختياري لكن بيسهّل الوصول)</span>
           </span>
-          {form.city ? (
-            <LocationPicker value={point} city={form.city} onChange={setPoint} height="h-60" />
-          ) : (
-            <p className="h-24 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs text-slate-600 dark:text-slate-400">
+          {form.city ?
+          <LocationPicker value={point} city={form.city} onChange={setPoint} height="h-60" /> :
+
+          <p className="h-24 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-dashed border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs text-slate-600 dark:text-slate-400">
               اختر المحافظة الأول عشان تظهر الخريطة
             </p>
-          )}
+          }
         </div>
 
         {error && <p role="alert" className="text-xs font-semibold text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 rounded-xl px-3 py-2">{error}</p>}
@@ -120,6 +120,6 @@ export default function AddressFormModal({ address, defaultCity, onClose, onSave
           </button>
         </div>
       </form>
-    </Modal>
-  );
+    </Modal>);
+
 }

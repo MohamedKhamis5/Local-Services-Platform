@@ -21,6 +21,6 @@ export default function VerificationBanner() {
           <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">ارفع وثيقة العمل الحر أو شهادة اعتماد، وهتاخد الشارة الذهبية مع اعتماد حسابك.</p>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }

@@ -33,17 +33,17 @@ import {
   Reviews,
   AdminDashboard,
   AdminUsers,
-  AdminDisputes,
-} from "./lazyPages";
+  AdminDisputes } from
+"./lazyPages";
 
-// صفحات بدون الهيدر والفوتر العام (لها تصميمها الخاص)
+
 const isBareRoute = (path) =>
-  path === "/login" || path === "/signup" || path === "/admin" || path.startsWith("/admin/");
+path === "/login" || path === "/signup" || path === "/admin" || path.startsWith("/admin/");
 
 const adminRoutes = {
   overview: "/admin",
   users: "/admin/users",
-  disputes: "/admin/disputes",
+  disputes: "/admin/disputes"
 };
 
 const App = () => {
@@ -56,15 +56,15 @@ const App = () => {
 
   const checkAuth = useCallback(
     () =>
-      // الزائر بيرجعله user: null (مش خطأ)، ولو السيرفر مش متاح بنسيب الحالة زي ما هي
-      api("/api/session").then((res) => {
-        if (res.ok) {
-          setUser(res.data.user || {});
-          isLoggedIn(Boolean(res.data.user));
-        }
-        setAuthFailed(!res.ok);
-        setAuthLoading(false);
-      }),
+
+    api("/api/session").then((res) => {
+      if (res.ok) {
+        setUser(res.data.user || {});
+        isLoggedIn(Boolean(res.data.user));
+      }
+      setAuthFailed(!res.ok);
+      setAuthLoading(false);
+    }),
     []
   );
 
@@ -77,19 +77,19 @@ const App = () => {
     checkAuth();
   }, [checkAuth]);
 
-  // يلف الصفحة بحماية الدور المطلوب
+
   const guard = (roles, element) =>
-    authFailed && !user._id ? (
-      <div dir="rtl" className="max-w-3xl mx-auto px-4 py-16 min-h-[60vh]">
+  authFailed && !user._id ?
+  <div dir="rtl" className="max-w-3xl mx-auto px-4 py-16 min-h-[60vh]">
         <ErrorState message="تعذر الاتصال بالسيرفر، تأكد من الإنترنت وحاول تاني" onRetry={checkAuth} />
-      </div>
-    ) : (
-      <RequireRole user={user} loading={authLoading} roles={roles}>
+      </div> :
+
+  <RequireRole user={user} loading={authLoading} roles={roles}>
         {element}
-      </RequireRole>
-    );
+      </RequireRole>;
+
   const bare = isBareRoute(pathname);
-  // صفحات الدخول والإدارة فيها <main> خاص بيها
+
   const Main = bare ? "div" : "main";
 
   return (
@@ -113,7 +113,7 @@ const App = () => {
               <Route path="/faq" element={<FaqTermsPage mode="faq" />} />
               <Route path="/terms" element={<FaqTermsPage mode="terms" />} />
 
-              {/* العميل */}
+              
               <Route
                 path="/dashboard"
                 element={guard(["customer"], <ControlPanalMain log={log} user={user} />)}
@@ -143,10 +143,10 @@ const App = () => {
                 element={guard(["customer"], <CheckoutMain log={log} user={user} />)}
               />
 
-              {/* المهني */}
+              
               <Route
                 path="/browse-orders"
-                element={guard(["pro"], <BrowseOrders log={log} user={user} />)}
+                element={guard(["pro"], <BrowseOrders log={log} user={user} onUserUpdate={setUser} />)}
               />
               <Route
                 path="/submit-quote/:id"
@@ -161,7 +161,7 @@ const App = () => {
               <Route path="/portfolio" element={guard(["pro"], <Portfolio />)} />
               <Route path="/reviews" element={guard(["pro"], <Reviews user={user} />)} />
 
-              {/* الأدمن */}
+              
               <Route
                 path="/admin"
                 element={guard(["admin"], <AdminDashboard log={log} user={user} routes={adminRoutes} />)}
@@ -180,8 +180,8 @@ const App = () => {
         </ErrorBoundary>
       </Main>
       {!bare && <Footer user={user} />}
-    </>
-  );
+    </>);
+
 };
 
 export default App;

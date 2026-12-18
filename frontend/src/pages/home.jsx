@@ -6,9 +6,9 @@ import GuaranteeSection from "../components/home components/GuaranteeSection";
 import JoinProBanner from "../components/home components/JoinProBanner";
 import { useApi } from "../lib/useApi";
 
-// الصفحة الرئيسية (شاشة 1) — الأرقام من GET /api/stats/public
+
 function Home({ user }) {
-  // لو الإحصاءات فشلت الصفحة تكمل عادي (الأرقام بتختفي بس)
+
   const { data: stats, loading } = useApi("/api/stats/public");
 
   return (
@@ -19,8 +19,8 @@ function Home({ user }) {
       <TopRatedPros />
       <GuaranteeSection />
       <JoinProBanner user={user} />
-    </div>
-  );
+    </div>);
+
 }
 
 export default Home;

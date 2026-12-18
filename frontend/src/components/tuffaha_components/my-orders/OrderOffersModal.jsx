@@ -6,7 +6,7 @@ const OrderOffersModal = ({
   order,
   onClose,
   onAcceptOffer,
-  acceptingOfferId,
+  acceptingOfferId
 }) => {
   if (!order) return null;
 
@@ -28,7 +28,7 @@ const OrderOffersModal = ({
           <button
             type="button"
             onClick={onClose}
-          aria-label="إغلاق"
+            aria-label="إغلاق"
             className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 cursor-pointer"
           >
             <LuX size={20} />
@@ -36,21 +36,21 @@ const OrderOffersModal = ({
         </div>
 
         <div className="mt-4 space-y-3">
-          {offers.length === 0 ? (
-            <div className="text-center py-10 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+          {offers.length === 0 ?
+          <div className="text-center py-10 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
               <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
                 لا توجد عروض مقدمة على هذا الطلب حتى الآن
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                 سيتم إشعارك فور تقديم الفنيين في منطقتك لعروضهم.
               </p>
-            </div>
-          ) : (
-            offers.map((offer) => (
-              <div
-                key={offer._id}
-                className="p-4 rounded-2xl border border-slate-100 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-              >
+            </div> :
+
+          offers.map((offer) =>
+          <div
+            key={offer._id}
+            className="p-4 rounded-2xl border border-slate-100 dark:border-slate-700/60 bg-slate-50/70 dark:bg-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
                 <div className="space-y-1.5 text-right">
                   <div className="flex items-center gap-2">
                     <div className="relative">
@@ -71,11 +71,11 @@ const OrderOffersModal = ({
                   </p>
 
                   <div className="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-400">
-                    {offer.distance && (
-                      <span className="inline-flex items-center gap-1">
+                    {offer.distance &&
+                <span className="inline-flex items-center gap-1">
                         <LuMapPin /> {offer.distance}
                       </span>
-                    )}
+                }
                     <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-bold">
                       <LuClock /> {offer.availability}
                     </span>
@@ -88,23 +88,23 @@ const OrderOffersModal = ({
                   </div>
 
                   <button
-                    type="button"
-                    disabled={acceptingOfferId === offer._id}
-                    onClick={() => onAcceptOffer(offer._id)}
-                    className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white text-xs font-extrabold cursor-pointer transition"
-                  >
-                    {acceptingOfferId === offer._id
-                      ? "جاري القبول..."
-                      : "قبول العرض"}
+                type="button"
+                disabled={acceptingOfferId === offer._id}
+                onClick={() => onAcceptOffer(offer._id)}
+                className="px-4 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-60 text-white text-xs font-extrabold cursor-pointer transition"
+              >
+                    {acceptingOfferId === offer._id ?
+                "جاري القبول..." :
+                "قبول العرض"}
                   </button>
                 </div>
               </div>
-            ))
-          )}
+          )
+          }
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default OrderOffersModal;

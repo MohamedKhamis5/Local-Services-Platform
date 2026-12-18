@@ -1,6 +1,6 @@
 import { LuShieldCheck, LuCirclePlus } from "react-icons/lu";
 
-// عنوان الصفحة + زرار إضافة خدمة
+
 const ServicesHeader = ({ onAdd }) => {
   return (
     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -26,8 +26,8 @@ const ServicesHeader = ({ onAdd }) => {
         <LuCirclePlus className="text-lg" />
         إضافة خدمة أو باقة جديدة
       </button>
-    </div>
-  );
+    </div>);
+
 };
 
 export default ServicesHeader;

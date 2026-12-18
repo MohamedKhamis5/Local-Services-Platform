@@ -1,34 +1,34 @@
 import { LuLightbulb } from "react-icons/lu";
 
-// كارت "كيف تضمن قبول عرضك؟" + نسبة فرصة القبول
+
 const TipsCard = ({ budget, total, currency, chance }) => {
   const tips = [
-    {
-      title: "سعر منافس ومطابق لميزانية العميل",
-      // budget = 0 يعني العميل اختار "معاينة أولاً"
-      text: budget
-        ? "ميزانية العميل " + budget + " " + currency +
-          ". عرضك الحالي (" + total + " " + currency + ")" +
-          (total <= budget ? " داخل الميزانية." : " أعلى من الميزانية المقترحة.")
-        : "العميل طلب معاينة أولاً، وضّح تكلفة المعاينة وما يشمله السعر بعد الفحص.",
-    },
-    {
-      title: "الالتزام بموعد الحضور المحدد",
-      text: "تأكيد توفرك في الموعد المطلوب يمنحك أولوية الظهور في قائمة العروض للعميل.",
-    },
-    {
-      title: "تفصيل ما يشمله السعر كتابيا",
-      text: "ذكر جودة قطع الغيار وفحص ضغط الماء يزيل أي شكوك لدى العميل بوجود تكاليف مخفية.",
-    },
-    {
-      title: "تقديم ضمان صيانة ملموس",
-      text: "العروض التي تشتمل على ضمان 30 يوما أو أكثر تحقق نسبة موافقة تفوق 85%.",
-    },
-  ];
+  {
+    title: "سعر منافس ومطابق لميزانية العميل",
+
+    text: budget ?
+    "ميزانية العميل " + budget + " " + currency +
+    ". عرضك الحالي (" + total + " " + currency + ")" + (
+    total <= budget ? " داخل الميزانية." : " أعلى من الميزانية المقترحة.") :
+    "العميل طلب معاينة أولاً، وضّح تكلفة المعاينة وما يشمله السعر بعد الفحص."
+  },
+  {
+    title: "الالتزام بموعد الحضور المحدد",
+    text: "تأكيد توفرك في الموعد المطلوب يمنحك أولوية الظهور في قائمة العروض للعميل."
+  },
+  {
+    title: "تفصيل ما يشمله السعر كتابيا",
+    text: "ذكر جودة قطع الغيار وفحص ضغط الماء يزيل أي شكوك لدى العميل بوجود تكاليف مخفية."
+  },
+  {
+    title: "تقديم ضمان صيانة ملموس",
+    text: "العروض التي تشتمل على ضمان 30 يوما أو أكثر تحقق نسبة موافقة تفوق 85%."
+  }];
+
 
   let label = "ضعيفة";
-  if (chance >= 80) label = "ممتازة";
-  else if (chance >= 60) label = "جيدة";
+  if (chance >= 80) label = "ممتازة";else
+  if (chance >= 60) label = "جيدة";
 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-5">
@@ -43,8 +43,8 @@ const TipsCard = ({ budget, total, currency, chance }) => {
       </div>
 
       <div className="flex flex-col gap-4 mb-5">
-        {tips.map((t, i) => (
-          <div key={t.title} className="flex gap-2">
+        {tips.map((t, i) =>
+        <div key={t.title} className="flex gap-2">
             <span className="w-5 h-5 rounded-full bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 text-[11px] font-bold flex items-center justify-center shrink-0">
               {i + 1}
             </span>
@@ -53,7 +53,7 @@ const TipsCard = ({ budget, total, currency, chance }) => {
               <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">{t.text}</p>
             </div>
           </div>
-        ))}
+        )}
       </div>
 
       <div className="bg-[#F0F3FF] dark:bg-slate-800 rounded-xl p-3">
@@ -67,8 +67,8 @@ const TipsCard = ({ budget, total, currency, chance }) => {
           <div className="h-2 rounded-full bg-sky-500" style={{ width: chance + "%" }}></div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default TipsCard;

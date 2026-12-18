@@ -1,15 +1,15 @@
 import { LuWrench, LuPackage, LuReceipt } from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 
-// القسم 1: تسعير العرض
+
 const PriceSection = ({ form, onChange, currency, fee }) => {
   const labor = Number(form.labor) || 0;
   const parts = Number(form.parts) || 0;
   const total = labor + parts;
-  const net = total - (total * fee) / 100;
+  const net = total - total * fee / 100;
 
   const input =
-    "bg-transparent outline-none w-full text-lg font-bold text-slate-800 dark:text-slate-200";
+  "bg-transparent outline-none w-full text-lg font-bold text-slate-800 dark:text-slate-200";
 
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-6">
@@ -34,11 +34,11 @@ const PriceSection = ({ form, onChange, currency, fee }) => {
           <div className="flex items-center gap-2 bg-[#F0F3FF] dark:bg-slate-800 rounded-xl px-4 py-3">
             <LuWrench className="text-slate-500 dark:text-slate-400" />
             <input aria-label="أجور اليد والفحص"
-              type="number"
-              min="0"
-              value={form.labor}
-              onChange={(e) => onChange("labor", e.target.value)}
-              className={input}
+            type="number"
+            min="0"
+            value={form.labor}
+            onChange={(e) => onChange("labor", e.target.value)}
+            className={input}
             />
           </div>
         </div>
@@ -53,11 +53,11 @@ const PriceSection = ({ form, onChange, currency, fee }) => {
           <div className="flex items-center gap-2 bg-[#F0F3FF] dark:bg-slate-800 rounded-xl px-4 py-3">
             <LuPackage className="text-slate-500 dark:text-slate-400" />
             <input aria-label="تكلفة قطع الغيار التقديرية (اختياري)"
-              type="number"
-              min="0"
-              value={form.parts}
-              onChange={(e) => onChange("parts", e.target.value)}
-              className={input}
+            type="number"
+            min="0"
+            value={form.parts}
+            onChange={(e) => onChange("parts", e.target.value)}
+            className={input}
             />
           </div>
         </div>
@@ -95,8 +95,8 @@ const PriceSection = ({ form, onChange, currency, fee }) => {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default PriceSection;

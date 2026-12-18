@@ -6,13 +6,13 @@ import { api, errorMessage } from "../../lib/api";
 import { formatDate } from "../../config/locale";
 
 const NAV = [
-  { id: "personal", icon: LuUser, label: "البيانات الشخصية" },
-  { id: "addresses", icon: LuMapPin, label: "العناوين والمواقع المحفوظة" },
-  { id: "payments", icon: LuCreditCard, label: "طرق الدفع والبطاقات", soon: true },
-  { id: "notifications", icon: LuBellRing, label: "إعدادات الإشعارات" },
-];
+{ id: "personal", icon: LuUser, label: "البيانات الشخصية" },
+{ id: "addresses", icon: LuMapPin, label: "العناوين والمواقع المحفوظة" },
+{ id: "payments", icon: LuCreditCard, label: "طرق الدفع والبطاقات", soon: true },
+{ id: "notifications", icon: LuBellRing, label: "إعدادات الإشعارات" }];
 
-// البطاقة الجانبية: الصورة + الأرقام + التنقل + نشاط الشهر
+
+
 export default function ProfileSideCard({ user, summary, onAvatarChange }) {
   const fileRef = useRef(null);
   const [uploading, setUploading] = useState(false);
@@ -35,10 +35,10 @@ export default function ProfileSideCard({ user, summary, onAvatarChange }) {
   };
 
   const stats = [
-    { label: "طلب مكتمل", value: summary?.completed },
-    { label: "قيد التنفيذ", value: summary?.inProgress },
-    { label: "عنوان مسجل", value: summary?.addresses },
-  ];
+  { label: "طلب مكتمل", value: summary?.completed },
+  { label: "قيد التنفيذ", value: summary?.inProgress },
+  { label: "عنوان مسجل", value: summary?.addresses }];
+
 
   return (
     <aside className="space-y-4 lg:sticky lg:top-24">
@@ -63,36 +63,36 @@ export default function ProfileSideCard({ user, summary, onAvatarChange }) {
         </span>
         <p className="text-xs text-slate-600 dark:text-slate-400 mt-2">عضو منذ {formatDate(summary?.memberSince || user.createdAt, { month: "long", year: "numeric" })}</p>
         <dl className="grid grid-cols-3 gap-2 mt-5">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl bg-slate-50 dark:bg-slate-800 py-3">
+          {stats.map((s) =>
+          <div key={s.label} className="rounded-2xl bg-slate-50 dark:bg-slate-800 py-3">
               <dd className="text-xl font-extrabold text-[#006591] dark:text-sky-400">
                 {s.value ?? <span className="inline-block w-5 h-5 rounded bg-slate-200 dark:bg-slate-700 animate-pulse align-middle" />}
               </dd>
               <dt className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5">{s.label}</dt>
             </div>
-          ))}
+          )}
         </dl>
       </section>
 
       <nav className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm p-2" aria-label="أقسام الحساب">
-        {NAV.map(({ id, icon: Icon, label, soon }) => (
-          <a
-            key={id}
-            href={soon ? undefined : `#${id}`}
-            aria-disabled={soon || undefined}
-            className={`flex items-center justify-between gap-2 px-4 py-3 rounded-2xl text-sm font-bold ${soon ? "text-slate-600 dark:text-slate-500 cursor-not-allowed" : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`}
-          >
+        {NAV.map(({ id, icon: Icon, label, soon }) =>
+        <a
+          key={id}
+          href={soon ? undefined : `#${id}`}
+          aria-disabled={soon || undefined}
+          className={`flex items-center justify-between gap-2 px-4 py-3 rounded-2xl text-sm font-bold ${soon ? "text-slate-600 dark:text-slate-500 cursor-not-allowed" : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`}
+        >
             <span className="flex items-center gap-2.5">
               <Icon className={soon ? "" : "text-[#006591] dark:text-sky-400"} /> {label}
               {id === "addresses" && summary?.addresses != null && <span className="text-xs text-slate-600 dark:text-slate-400">({summary.addresses})</span>}
             </span>
             {soon ? <span className="text-[10px] bg-slate-100 dark:bg-slate-800 rounded-full px-2 py-0.5">قريبًا</span> : <LuChevronLeft className="text-slate-300 dark:text-slate-500" />}
           </a>
-        ))}
+        )}
       </nav>
 
-      {summary?.month && (
-        <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm p-5 space-y-3">
+      {summary?.month &&
+      <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">نشاط الحساب هذا الشهر</h3>
             <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">{summary.month.level}</span>
@@ -101,12 +101,12 @@ export default function ProfileSideCard({ user, summary, onAvatarChange }) {
             <div className="h-full rounded-full bg-linear-to-l from-[#006591] to-[#0ea5e9]" style={{ width: `${summary.month.activity}%` }} />
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            {summary.month.created
-              ? `نشرت ${summary.month.created} طلب هذا الشهر واكتمل منها ${summary.month.completed}.`
-              : "مفيش طلبات الشهر ده لسه — أي عطل في البيت؟ اطلب فني في دقيقة."}
+            {summary.month.created ?
+          `نشرت ${summary.month.created} طلب هذا الشهر واكتمل منها ${summary.month.completed}.` :
+          "مفيش طلبات الشهر ده لسه — أي عطل في البيت؟ اطلب فني في دقيقة."}
           </p>
         </section>
-      )}
-    </aside>
-  );
+      }
+    </aside>);
+
 }

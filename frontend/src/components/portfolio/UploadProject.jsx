@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { LuCloudUpload, LuImagePlus, LuUpload, LuX } from "react-icons/lu";
 
-const MAX_SIZE = 15 * 1024 * 1024; // 15 ميجا للصورة
-const MAX_IMAGES = 8; // نفس حد السيرفر
+const MAX_SIZE = 15 * 1024 * 1024;
+const MAX_IMAGES = 8;
 
-// قسم إضافة مشروع جديد (رفع الصور + البيانات)
-// الصور بتترفع فعليًا للسيرفر (multipart) — المعاينة بس هي اللي blob مؤقت
+
+
 const UploadProject = ({ categories, onPublish }) => {
-  const [images, setImages] = useState([]); // [{ file, url }]
+  const [images, setImages] = useState([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState(categories[0].key);
@@ -35,7 +35,7 @@ const UploadProject = ({ categories, onPublish }) => {
     setImages(images.filter((img) => img.url !== url));
   };
 
-  // السحب والإفلات
+
   const onDrop = (e) => {
     e.preventDefault();
     setDragging(false);
@@ -59,7 +59,7 @@ const UploadProject = ({ categories, onPublish }) => {
       description: description.trim(),
       category,
       beforeAfter,
-      files: images.map((img) => img.file),
+      files: images.map((img) => img.file)
     });
     setBusy(false);
     if (failure) {
@@ -67,7 +67,7 @@ const UploadProject = ({ categories, onPublish }) => {
       return;
     }
 
-    // نفضي الفورم
+
     images.forEach((img) => URL.revokeObjectURL(img.url));
     setImages([]);
     setTitle("");
@@ -75,9 +75,9 @@ const UploadProject = ({ categories, onPublish }) => {
   };
 
   return (
-    <div id="upload" className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-6 scroll-mt-24">
-      <div className="flex justify-between items-start gap-3 mb-5">
-        <div className="flex items-start gap-3">
+    <div id="upload" className="min-w-0 bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-4 sm:p-6 scroll-mt-24">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-5">
+        <div className="flex min-w-0 items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 flex items-center justify-center text-xl">
             <LuCloudUpload />
           </div>
@@ -88,13 +88,13 @@ const UploadProject = ({ categories, onPublish }) => {
             </p>
           </div>
         </div>
-        <span className="text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-3 py-1 rounded-full shrink-0">
+        <span className="self-start text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-3 py-1 rounded-full">
           JPG, PNG بحد أقصى 15 ميجابايت للقطعة
         </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-5">
-        {/* مكان رفع الصور */}
+        
         <div>
           <label
             onDragOver={(e) => {
@@ -104,8 +104,8 @@ const UploadProject = ({ categories, onPublish }) => {
             onDragLeave={() => setDragging(false)}
             onDrop={onDrop}
             className={
-              "h-56 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-2 text-center cursor-pointer " +
-              (dragging ? "border-[#00658f] dark:border-sky-500 bg-sky-50 dark:bg-sky-500/10" : "border-transparent bg-[#F0F3FF] dark:bg-slate-800")
+            "min-w-0 h-56 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-2 px-3 text-center cursor-pointer " + (
+            dragging ? "border-[#00658f] dark:border-sky-500 bg-sky-50 dark:bg-sky-500/10" : "border-transparent bg-[#F0F3FF] dark:bg-slate-800")
             }
           >
             <div className="w-14 h-14 rounded-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 flex items-center justify-center text-2xl">
@@ -134,68 +134,68 @@ const UploadProject = ({ categories, onPublish }) => {
             />
           </label>
 
-          {images.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-3">
-              {images.map(({ url }, i) => (
-                <div key={url} className="relative w-24 h-20">
+          {images.length > 0 &&
+          <div className="flex flex-wrap gap-2 mt-3">
+              {images.map(({ url }, i) =>
+            <div key={url} className="relative w-24 h-20">
                   <img loading="lazy" decoding="async" src={url} alt="صورة مرفوعة" className="w-full h-full rounded-lg object-cover" />
-                  {beforeAfter && i < 2 && (
-                    <span className="absolute bottom-1 right-1 text-[9px] bg-black/60 text-white px-1.5 rounded">
+                  {beforeAfter && i < 2 &&
+              <span className="absolute bottom-1 right-1 text-[9px] bg-black/60 text-white px-1.5 rounded">
                       {i === 0 ? "قبل" : "بعد"}
                     </span>
-                  )}
+              }
                   <button
-                    type="button"
-                    onClick={() => removeImage(url)}
-                    className="absolute top-1 left-1 w-5 h-5 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 text-xs flex items-center justify-center cursor-pointer"
-                  >
+                type="button"
+                onClick={() => removeImage(url)}
+                className="absolute top-1 left-1 w-5 h-5 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 text-xs flex items-center justify-center cursor-pointer"
+              >
                     <LuX />
                   </button>
                 </div>
-              ))}
+            )}
             </div>
-          )}
+          }
         </div>
 
-        {/* بيانات المشروع */}
+        
         <div className="bg-[#F0F3FF] dark:bg-slate-800 rounded-2xl p-4 flex flex-col gap-3">
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
               عنوان المشروع / الموقع
             </label>
             <input aria-label="عنوان المشروع / الموقع"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="مثال: إصلاح لوحة كهرباء - مدينة نصر"
-              maxLength={120}
-              className="w-full bg-white dark:bg-slate-900 rounded-xl px-4 py-3 text-sm outline-none"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="مثال: إصلاح لوحة كهرباء - مدينة نصر"
+            maxLength={120}
+            className="w-full bg-white dark:bg-slate-900 rounded-xl px-4 py-3 text-sm outline-none"
             />
           </div>
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">وصف مختصر (اختياري)</label>
             <textarea aria-label="وصف مختصر (اختياري)"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              rows={2}
-              maxLength={600}
-              placeholder="إيه المشكلة واتحلت إزاي؟"
-              className="w-full bg-white dark:bg-slate-900 rounded-xl px-4 py-2 text-sm outline-none resize-none"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={2}
+            maxLength={600}
+            placeholder="إيه المشكلة واتحلت إزاي؟"
+            className="w-full bg-white dark:bg-slate-900 rounded-xl px-4 py-2 text-sm outline-none resize-none"
             />
           </div>
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">تصنيف العمل</label>
             <select aria-label="تصنيف العمل"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-white dark:bg-slate-900 rounded-xl px-4 py-3 text-sm outline-none cursor-pointer"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="w-full bg-white dark:bg-slate-900 rounded-xl px-4 py-3 text-sm outline-none cursor-pointer"
             >
-              {categories.map((c) => (
-                <option key={c.key} value={c.key}>
+              {categories.map((c) =>
+              <option key={c.key} value={c.key}>
                   {c.name}
                 </option>
-              ))}
+              )}
             </select>
           </div>
 
@@ -209,11 +209,11 @@ const UploadProject = ({ categories, onPublish }) => {
             تفعيل وسم مقارنة (قبل / بعد)
           </label>
 
-          {error && (
-            <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 rounded-xl px-3 py-2">
+          {error &&
+          <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 rounded-xl px-3 py-2">
               {error}
             </p>
-          )}
+          }
 
           <button
             type="button"
@@ -226,8 +226,8 @@ const UploadProject = ({ categories, onPublish }) => {
           </button>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default UploadProject;

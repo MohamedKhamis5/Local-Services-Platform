@@ -4,7 +4,7 @@ import { api, errorMessage } from "../../lib/api";
 import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, formatDate, isEgyptianMobile } from "../../config/locale";
 
 const field =
-  "w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-[#006591]/40 dark:focus:border-sky-500/40 focus:bg-white dark:focus:bg-slate-800 px-3.5 py-2.5 text-sm outline-none transition aria-[invalid=true]:border-rose-300 dark:aria-[invalid=true]:border-rose-500/50 aria-[invalid=true]:bg-rose-50/50 dark:aria-[invalid=true]:bg-rose-500/10 disabled:text-slate-500 dark:disabled:text-slate-400";
+"w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-[#006591]/40 dark:focus:border-sky-500/40 focus:bg-white dark:focus:bg-slate-800 px-3.5 py-2.5 text-sm outline-none transition aria-[invalid=true]:border-rose-300 dark:aria-[invalid=true]:border-rose-500/50 aria-[invalid=true]:bg-rose-50/50 dark:aria-[invalid=true]:bg-rose-500/10 disabled:text-slate-500 dark:disabled:text-slate-400";
 
 const fromUser = (u) => ({
   fname: u.fname || "",
@@ -12,10 +12,10 @@ const fromUser = (u) => ({
   phone: u.phone || "",
   bdate: u.bdate ? String(u.bdate).slice(0, 10) : "",
   city: CITY_NAMES.includes(u.city) ? u.city : "",
-  district: u.district || "",
+  district: u.district || ""
 });
 
-// البيانات الشخصية والاتصال + شريط الحفظ — PATCH /api/user/profile
+
 export default function PersonalInfoForm({ user, onSaved }) {
   const [initial, setInitial] = useState(() => fromUser(user));
   const [form, setForm] = useState(initial);
@@ -59,16 +59,16 @@ export default function PersonalInfoForm({ user, onSaved }) {
     onSaved(res.data.user);
   };
 
-  const input = (key, label, props = {}) => (
-    <label className="block">
+  const input = (key, label, props = {}) =>
+  <label className="block">
       <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
         {label}
         {props.optional && <span className="font-normal text-slate-600 dark:text-slate-400"> (اختياري)</span>}
       </span>
       <input value={form[key]} onChange={set(key)} aria-invalid={Boolean(errors[key])} className={field} {...props} optional={undefined} />
       {errors[key] && <span className="block mt-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400">{errors[key]}</span>}
-    </label>
-  );
+    </label>;
+
 
   return (
     <form id="personal" onSubmit={save} className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm scroll-mt-24">
@@ -97,9 +97,9 @@ export default function PersonalInfoForm({ user, onSaved }) {
               <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">المحافظة</span>
               <select value={form.city} onChange={set("city")} aria-invalid={Boolean(errors.city)} className={`${field} cursor-pointer`}>
                 <option value="">اختر</option>
-                {CITY_NAMES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
+                {CITY_NAMES.map((c) =>
+                <option key={c} value={c}>{c}</option>
+                )}
               </select>
               {errors.city && <span className="block mt-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400">{errors.city}</span>}
             </label>
@@ -107,9 +107,9 @@ export default function PersonalInfoForm({ user, onSaved }) {
               <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">الحي الافتراضي</span>
               <select value={form.district} onChange={set("district")} disabled={!form.city} className={`${field} cursor-pointer`}>
                 <option value="">اختر</option>
-                {(CITIES[form.city] || []).map((d) => (
-                  <option key={d} value={d}>{d}</option>
-                ))}
+                {(CITIES[form.city] || []).map((d) =>
+                <option key={d} value={d}>{d}</option>
+                )}
               </select>
             </label>
           </div>
@@ -117,7 +117,7 @@ export default function PersonalInfoForm({ user, onSaved }) {
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-700/60 px-5 sm:px-6 py-4 bg-slate-50/60 dark:bg-slate-800/60 rounded-b-3xl">
-        <p className={`text-xs ${notice ? (notice.type === "ok" ? "text-emerald-700 dark:text-emerald-400 font-bold" : "text-rose-700 dark:text-rose-400 font-bold") : "text-slate-600 dark:text-slate-400"}`} role="status">
+        <p className={`text-xs ${notice ? notice.type === "ok" ? "text-emerald-700 dark:text-emerald-400 font-bold" : "text-rose-700 dark:text-rose-400 font-bold" : "text-slate-600 dark:text-slate-400"}`} role="status">
           {notice?.text || `آخر تحديث للبيانات: ${formatDate(user.updatedAt)}`}
         </p>
         <div className="flex gap-2">
@@ -138,6 +138,6 @@ export default function PersonalInfoForm({ user, onSaved }) {
           </button>
         </div>
       </div>
-    </form>
-  );
+    </form>);
+
 }

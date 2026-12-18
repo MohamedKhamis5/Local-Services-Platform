@@ -20,7 +20,7 @@ export function useTheme() {
       el.classList.remove("dark");
       localStorage.setItem(KEY, "light");
     }
-    // لون شريط المتصفح على الموبايل (نفس لون الهيدر)
+
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0f172a" : "#ffffff");
   }, [dark]);
 

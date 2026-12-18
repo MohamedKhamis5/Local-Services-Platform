@@ -8,12 +8,12 @@ const empty = {
   price: "",
   duration: 30,
   warranty: 30,
-  includes: "",
+  includes: ""
 };
 
-// نافذة إضافة أو تعديل خدمة
+
 const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
-  // لو بنعدل نبدأ ببيانات الخدمة، ولو بنضيف نبدأ فاضي
+
   const [form, setForm] = useState(
     service ? { ...service, includes: (service.includes || []).join("، ") } : empty
   );
@@ -24,7 +24,7 @@ const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
     setForm({ ...form, [key]: value });
   };
 
-  // onSave بترجع رسالة خطأ من السيرفر أو null لو الحفظ نجح
+
   const submit = async (e) => {
     e.preventDefault();
 
@@ -41,11 +41,11 @@ const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
       price: Number(form.price),
       duration: Number(form.duration),
       warranty: Number(form.warranty),
-      // "أ، ب، ج" => ["أ", "ب", "ج"]
-      includes: form.includes
-        .split(/[،,]/)
-        .map((s) => s.trim())
-        .filter(Boolean),
+
+      includes: form.includes.
+      split(/[،,]/).
+      map((s) => s.trim()).
+      filter(Boolean)
     });
     setBusy(false);
     if (failure) setError(failure);
@@ -63,7 +63,7 @@ const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
         dir="rtl"
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-slate-900 rounded-3xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        className="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto"
       >
         <div className="flex justify-between items-center mb-5">
           <h2 className="text-lg font-bold text-[#111C2D] dark:text-slate-100">
@@ -72,7 +72,7 @@ const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-          aria-label="إغلاق"
+            aria-label="إغلاق"
             className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer"
           >
             <LuX />
@@ -83,63 +83,63 @@ const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
           <div>
             <label className={label}>اسم الخدمة *</label>
             <input aria-label="اسم الخدمة"
-              value={form.title}
-              onChange={(e) => change("title", e.target.value)}
-              className={field}
+            value={form.title}
+            onChange={(e) => change("title", e.target.value)}
+            className={field}
             />
           </div>
 
           <div>
             <label className={label}>الوصف</label>
             <textarea aria-label="الوصف"
-              rows="3"
-              value={form.description}
-              onChange={(e) => change("description", e.target.value)}
-              className={field + " resize-none"}
+            rows="3"
+            value={form.description}
+            onChange={(e) => change("description", e.target.value)}
+            className={field + " resize-none"}
             ></textarea>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className={label}>التخصص</label>
               <select aria-label="التخصص"
-                value={form.category}
-                onChange={(e) => change("category", e.target.value)}
-                className={field + " cursor-pointer"}
+              value={form.category}
+              onChange={(e) => change("category", e.target.value)}
+              className={field + " cursor-pointer"}
               >
-                {categories.map((c) => (
-                  <option key={c.key} value={c.key}>
+                {categories.map((c) =>
+                <option key={c.key} value={c.key}>
                     {c.name}
                   </option>
-                ))}
+                )}
               </select>
             </div>
             <div>
               <label className={label}>السعر الثابت *</label>
               <input aria-label="السعر الثابت"
-                type="number"
-                min="0"
-                value={form.price}
-                onChange={(e) => change("price", e.target.value)}
-                className={field}
+              type="number"
+              min="0"
+              value={form.price}
+              onChange={(e) => change("price", e.target.value)}
+              className={field}
               />
             </div>
             <div>
               <label className={label}>المدة (بالدقائق)</label>
               <input aria-label="المدة (بالدقائق)"
-                type="number"
-                min="0"
-                value={form.duration}
-                onChange={(e) => change("duration", e.target.value)}
-                className={field}
+              type="number"
+              min="0"
+              value={form.duration}
+              onChange={(e) => change("duration", e.target.value)}
+              className={field}
               />
             </div>
             <div>
               <label className={label}>الضمان</label>
               <select aria-label="الضمان"
-                value={form.warranty}
-                onChange={(e) => change("warranty", e.target.value)}
-                className={field + " cursor-pointer"}
+              value={form.warranty}
+              onChange={(e) => change("warranty", e.target.value)}
+              className={field + " cursor-pointer"}
               >
                 <option value={15}>15 يوما</option>
                 <option value={30}>30 يوما</option>
@@ -152,20 +152,20 @@ const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
           <div>
             <label className={label}>تشمل الخدمة (افصل بينهم بفاصلة)</label>
             <input aria-label="تشمل الخدمة (افصل بينهم بفاصلة)"
-              value={form.includes}
-              onChange={(e) => change("includes", e.target.value)}
-              placeholder="المصنعية، غسيل الفلاتر، قياس الضغط"
-              className={field}
+            value={form.includes}
+            onChange={(e) => change("includes", e.target.value)}
+            placeholder="المصنعية، غسيل الفلاتر، قياس الضغط"
+            className={field}
             />
           </div>
 
-          {error && (
-            <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 rounded-xl px-3 py-2">
+          {error &&
+          <p className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 rounded-xl px-3 py-2">
               {error}
             </p>
-          )}
+          }
 
-          <div className="flex gap-2">
+          <div className="flex flex-col-reverse sm:flex-row gap-2">
             <button
               type="submit"
               disabled={busy}
@@ -183,8 +183,8 @@ const ServiceFormModal = ({ service, categories, onSave, onClose }) => {
           </div>
         </div>
       </form>
-    </div>
-  );
+    </div>);
+
 };
 
 export default ServiceFormModal;

@@ -6,8 +6,8 @@ const MAX_FILES = 5;
 const MAX_MB = 15;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-// وصف المشكلة + مرفقات: حتى 5 ملفات (صور + فيديو MP4 واحد) بحد 15 ميجا للملف
-// media: [{ file, url, kind: "image" | "video" }]
+
+
 const Step2ProblemDetails = ({ description, setDescription, media, setMedia }) => {
   const fileInputRef = useRef(null);
   const [error, setError] = useState("");
@@ -92,30 +92,30 @@ const Step2ProblemDetails = ({ description, setDescription, media, setMedia }) =
           <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">متبقي ({remaining})</span>
         </div>
 
-        {remaining > 0 && (
-          <div
-            role="button"
-            tabIndex={0}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              addFiles(e.dataTransfer.files);
-            }}
-            onClick={() => fileInputRef.current?.click()}
-            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-[#0284c7] dark:hover:border-sky-500 bg-slate-50/50 dark:bg-slate-800/60 hover:bg-sky-50/30 dark:hover:bg-sky-500/20 rounded-2xl p-6 text-center cursor-pointer transition"
-          >
+        {remaining > 0 &&
+        <div
+          role="button"
+          tabIndex={0}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            addFiles(e.dataTransfer.files);
+          }}
+          onClick={() => fileInputRef.current?.click()}
+          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && fileInputRef.current?.click()}
+          className="border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-[#0284c7] dark:hover:border-sky-500 bg-slate-50/50 dark:bg-slate-800/60 hover:bg-sky-50/30 dark:hover:bg-sky-500/20 rounded-2xl p-6 text-center cursor-pointer transition"
+        >
             <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp,video/mp4"
-              multiple
-              className="hidden"
-              onChange={(e) => {
-                addFiles(e.target.files);
-                e.target.value = "";
-              }}
-            />
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,video/mp4"
+            multiple
+            className="hidden"
+            onChange={(e) => {
+              addFiles(e.target.files);
+              e.target.value = "";
+            }}
+          />
             <div className="w-12 h-12 rounded-2xl bg-sky-100/80 dark:bg-sky-500/15 text-[#0284c7] dark:text-sky-400 flex items-center justify-center mx-auto mb-3">
               <LuImagePlus className="text-2xl" />
             </div>
@@ -126,48 +126,48 @@ const Step2ProblemDetails = ({ description, setDescription, media, setMedia }) =
               JPG, PNG, WEBP, MP4 • حتى {MAX_FILES} ملفات (فيديو واحد) • بحد أقصى {MAX_MB} ميجابايت للملف
             </p>
           </div>
-        )}
+        }
 
         {error && <p role="alert" className="mt-2 text-[11px] font-semibold text-rose-700 dark:text-rose-400">{error}</p>}
 
-        {media.length > 0 && (
-          <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-3">
-            {media.map((m) => (
-              <div key={m.url} className="relative h-24 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900">
-                {m.kind === "video" ? (
-                  <>
+        {media.length > 0 &&
+        <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-3">
+            {media.map((m) =>
+          <div key={m.url} className="relative h-24 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900">
+                {m.kind === "video" ?
+            <>
                     <video src={m.url} className="w-full h-full object-cover opacity-80" muted preload="metadata" />
                     <LuFilm className="absolute inset-0 m-auto text-2xl text-white" />
-                  </>
-                ) : (
-                  <img loading="lazy" decoding="async" src={m.url} alt={m.file.name} className="w-full h-full object-cover" />
-                )}
+                  </> :
+
+            <img loading="lazy" decoding="async" src={m.url} alt={m.file.name} className="w-full h-full object-cover" />
+            }
                 <button
-                  type="button"
-                  onClick={() => remove(m.url)}
-                  aria-label={`حذف ${m.file.name}`}
-                  className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-rose-600 transition cursor-pointer"
-                >
+              type="button"
+              onClick={() => remove(m.url)}
+              aria-label={`حذف ${m.file.name}`}
+              className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-rose-600 transition cursor-pointer"
+            >
                   <LuX className="text-xs" />
                 </button>
                 <span className="absolute bottom-0 inset-x-0 bg-slate-900/60 text-white text-[10px] px-2 py-0.5 truncate">{m.file.name}</span>
               </div>
-            ))}
-            {remaining > 0 && !hasVideo && (
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="h-24 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-400 text-[11px] font-bold cursor-pointer transition"
-              >
+          )}
+            {remaining > 0 && !hasVideo &&
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="h-24 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-400 text-[11px] font-bold cursor-pointer transition"
+          >
                 <LuVideo className="text-base" />
                 + إضافة فيديو
               </button>
-            )}
+          }
           </div>
-        )}
+        }
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default Step2ProblemDetails;

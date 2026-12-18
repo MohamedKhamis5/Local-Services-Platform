@@ -3,12 +3,12 @@ import { LuWallet } from "react-icons/lu";
 
 const money = (n) => Number(n || 0).toLocaleString("ar-EG", { maximumFractionDigits: 2 });
 
-// كارت المحفظة والأرباح (في الجنب) — من /api/pro/dashboard
+
 const WalletCard = ({ wallet, currency }) => {
   const [note, setNote] = useState("");
-  const percent = wallet.offersLimit
-    ? Math.min(100, (wallet.offersUsed / wallet.offersLimit) * 100)
-    : 0;
+  const percent = wallet.offersLimit ?
+  Math.min(100, wallet.offersUsed / wallet.offersLimit * 100) :
+  0;
   const soon = (text) => setNote(text);
 
   return (
@@ -48,14 +48,14 @@ const WalletCard = ({ wallet, currency }) => {
             + {money(wallet.weekEarnings)} {currency}
           </span>
         </div>
-        {wallet.pending > 0 && (
-          <div className="flex justify-between text-xs mt-1">
+        {wallet.pending > 0 &&
+        <div className="flex justify-between text-xs mt-1">
             <span className="text-slate-600 dark:text-slate-400">بانتظار تأكيد العملاء:</span>
             <span className="text-amber-700 dark:text-amber-400 font-semibold">
               {money(wallet.pending)} {currency}
             </span>
           </div>
-        )}
+        }
       </div>
 
       <div className="flex justify-between text-xs mb-2">
@@ -77,7 +77,7 @@ const WalletCard = ({ wallet, currency }) => {
         <span>
           الحد اليومي للعروض ({wallet.offersUsed} من {wallet.offersLimit})
         </span>
-        {/* قرار 10: الترقية غير متاحة حاليًا */}
+        
         <button
           type="button"
           onClick={() => soon("ترقية الحد اليومي قريبًا")}
@@ -96,8 +96,8 @@ const WalletCard = ({ wallet, currency }) => {
       </button>
 
       {note && <p className="text-[11px] text-center text-orange-700 dark:text-orange-400 mt-2">{note}</p>}
-    </div>
-  );
+    </div>);
+
 };
 
 export default WalletCard;

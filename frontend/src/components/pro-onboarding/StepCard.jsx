@@ -1,4 +1,4 @@
-// إطار موحد لكل قسم من أقسام المعالج
+
 export default function StepCard({ n, title, text, done, pendingText = "قيد الاستكمال", children }) {
   return (
     <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
@@ -13,6 +13,6 @@ export default function StepCard({ n, title, text, done, pendingText = "قيد �
         </span>
       </div>
       {children}
-    </section>
-  );
+    </section>);
+
 }

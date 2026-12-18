@@ -4,13 +4,13 @@ import { CATEGORIES } from "../../config/categories";
 const icons = {
   all: <LuLayoutGrid />,
   urgent: <LuZap />,
-  ...Object.fromEntries(CATEGORIES.map((c) => [c.key, <c.icon key={c.key} />])),
+  ...Object.fromEntries(CATEGORIES.map((c) => [c.key, <c.icon key={c.key} />]))
 };
 
-// التابات (جميع الطلبات - عاجلة - سباكة ...)
+
 const OrdersTabs = ({ tabs, active, counts, onChange }) => {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="min-w-0 -mx-3 px-3 flex flex-nowrap gap-2 overflow-x-auto sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: "none" }}>
       {tabs.map((t) => {
         let style = "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800";
         if (active === t.key) {
@@ -25,17 +25,17 @@ const OrdersTabs = ({ tabs, active, counts, onChange }) => {
             type="button"
             onClick={() => onChange(t.key)}
             className={
-              "flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer " +
-              style
+            "flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-full text-xs font-semibold cursor-pointer " +
+            style
             }
           >
             {icons[t.key]}
             {t.name} ({counts[t.key]})
-          </button>
-        );
+          </button>);
+
       })}
-    </div>
-  );
+    </div>);
+
 };
 
 export default OrdersTabs;

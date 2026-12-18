@@ -3,20 +3,20 @@ import {
   LuChevronLeft,
   LuArrowRight,
   LuShieldCheck,
-  LuSparkles,
-} from "react-icons/lu";
+  LuSparkles } from
+"react-icons/lu";
 
 const CompareHeaderBanner = ({
   order,
   totalOffers,
   showAll,
-  setShowAll,
+  setShowAll
 }) => {
   const shortCode = `#MH-${String(order._id).slice(-4).toUpperCase()}`;
 
   return (
     <div dir="rtl" className="mb-6 space-y-4">
-      {/* شريط المسار وزر العودة */}
+      
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="مسار التنقل" className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 flex-wrap">
           <Link to="/" className="hover:text-[#0284c7] dark:hover:text-sky-300 transition-colors">
@@ -46,7 +46,7 @@ const CompareHeaderBanner = ({
         </Link>
       </div>
 
-      {/* العنوان الرئيسي وأزرار التبديل */}
+      
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="text-right">
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -66,35 +66,35 @@ const CompareHeaderBanner = ({
           </p>
         </div>
 
-        {totalOffers > 3 && (
-          <div className="inline-flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-1 self-start md:self-center shrink-0">
+        {totalOffers > 3 &&
+        <div className="inline-flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-1 self-start md:self-center shrink-0">
             <button
-              type="button"
-              onClick={() => setShowAll(false)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                !showAll
-                  ? "bg-[#025988] dark:bg-[#0077a8] text-white"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-              }`}
-            >
+            type="button"
+            onClick={() => setShowAll(false)}
+            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+            !showAll ?
+            "bg-[#025988] dark:bg-[#0077a8] text-white" :
+            "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`
+            }
+          >
               أفضل 3 عروض
             </button>
             <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
-                showAll
-                  ? "bg-[#025988] dark:bg-[#0077a8] text-white"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-              }`}
-            >
+            type="button"
+            onClick={() => setShowAll(true)}
+            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
+            showAll ?
+            "bg-[#025988] dark:bg-[#0077a8] text-white" :
+            "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`
+            }
+          >
               عرض الكل ({totalOffers})
             </button>
           </div>
-        )}
+        }
       </div>
 
-      {/* بنر ضمان حماية المشتري */}
+      
       <div className="rounded-2xl bg-gradient-to-l from-sky-50 dark:from-sky-500/10 via-cyan-50/70 dark:via-cyan-500/10 to-emerald-50/60 dark:to-emerald-500/10 border border-sky-200/70 dark:border-sky-500/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 text-right">
           <div className="w-10 h-10 rounded-xl bg-[#025988] dark:bg-[#0077a8] text-white flex items-center justify-center shrink-0">
@@ -120,8 +120,8 @@ const CompareHeaderBanner = ({
           <span>فحص شروط الضمان</span>
         </Link>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default CompareHeaderBanner;

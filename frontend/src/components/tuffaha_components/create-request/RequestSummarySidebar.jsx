@@ -4,15 +4,15 @@ import {
   LuEye,
   LuLightbulb,
   LuShieldCheck,
-  LuHeadset,
-} from "react-icons/lu";
+  LuHeadset } from
+"react-icons/lu";
 import { categoryLabel } from "../../../config/categories";
 
-// ملخص حي للطلب — كل النصوص جاهزة من CreateRequestMain
+
 const RequestSummarySidebar = ({ budgetText, dateText, slotText, category, addressText, urgent }) => {
   return (
     <aside dir="rtl" className="space-y-6 lg:sticky lg:top-20">
-      {/* 1. كارت ملخص الطلب الحي */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
@@ -72,7 +72,7 @@ const RequestSummarySidebar = ({ budgetText, dateText, slotText, category, addre
         </div>
       </div>
 
-      {/* 2. كيف تضمن أفضل عرض سعر؟ */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm text-right">
         <div className="flex items-center gap-2 mb-4">
           <LuLightbulb className="text-amber-500 text-lg shrink-0" />
@@ -114,7 +114,7 @@ const RequestSummarySidebar = ({ budgetText, dateText, slotText, category, addre
         </ol>
       </div>
 
-      {/* 3. ضمان مهارتي الذهبي */}
+      
       <div className="rounded-3xl bg-gradient-to-br from-[#FFF9F2] dark:from-amber-500/15 to-[#FFF2E2] dark:to-orange-500/10 border border-amber-200/70 dark:border-amber-500/25 p-6 shadow-sm text-right">
         <div className="flex items-center gap-2.5 mb-2">
           <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
@@ -149,8 +149,8 @@ const RequestSummarySidebar = ({ budgetText, dateText, slotText, category, addre
           </ComingSoonButton>
         </div>
       </div>
-    </aside>
-  );
+    </aside>);
+
 };
 
 export default RequestSummarySidebar;

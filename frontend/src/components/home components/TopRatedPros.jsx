@@ -4,7 +4,7 @@ import ProviderCard from "../providers/ProviderCard";
 import { SkeletonCards, EmptyState, ErrorState } from "../common/States";
 import { useApi } from "../../lib/useApi";
 
-// الأعلى تقييمًا — GET /api/providers?sort=rating&limit=3
+
 const TopRatedPros = () => {
   const { data, loading, error, reload } = useApi("/api/providers?sort=rating&limit=3", "تعذر تحميل المهنيين");
   const items = data?.items || [];
@@ -23,31 +23,31 @@ const TopRatedPros = () => {
           </Link>
         </div>
 
-        {loading ? (
-          <SkeletonCards count={3} className="h-80" />
-        ) : error ? (
-          <ErrorState message={error} onRetry={reload} />
-        ) : items.length === 0 ? (
-          <EmptyState
-            icon={LuUsers}
-            title="لا يوجد مهنيون معتمدون بعد"
-            text="أول المهنيين المعتمدين هيظهروا هنا بمجرد اعتماد حساباتهم."
-            action={
-              <Link to="/signup?role=worker" className="text-sm font-bold text-[#006591] dark:text-sky-400 hover:underline">
+        {loading ?
+        <SkeletonCards count={3} className="h-80" /> :
+        error ?
+        <ErrorState message={error} onRetry={reload} /> :
+        items.length === 0 ?
+        <EmptyState
+          icon={LuUsers}
+          title="لا يوجد مهنيون معتمدون بعد"
+          text="أول المهنيين المعتمدين هيظهروا هنا بمجرد اعتماد حساباتهم."
+          action={
+          <Link to="/signup?role=worker" className="text-sm font-bold text-[#006591] dark:text-sky-400 hover:underline">
                 سجّل كمهني الآن
               </Link>
-            }
-          />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {items.map((p) => (
-              <ProviderCard key={p.id} provider={p} />
-            ))}
+          }
+        /> :
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {items.map((p) =>
+          <ProviderCard key={p.id} provider={p} />
+          )}
           </div>
-        )}
+        }
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default TopRatedPros;

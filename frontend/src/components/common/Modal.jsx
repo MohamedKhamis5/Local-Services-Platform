@@ -1,6 +1,6 @@
 import { LuX } from "react-icons/lu";
 
-// نافذة منبثقة بسيطة تُستخدم في صفحات العميل والمهني
+
 export default function Modal({ title, subtitle, onClose, children, width = "max-w-lg" }) {
   return (
     <div
@@ -28,6 +28,6 @@ export default function Modal({ title, subtitle, onClose, children, width = "max
         </div>
         {children}
       </div>
-    </div>
-  );
+    </div>);
+
 }

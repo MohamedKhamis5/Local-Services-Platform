@@ -3,7 +3,7 @@ import { LuArrowLeft } from "react-icons/lu";
 import ServiceCard from "./home components/ServiceCard";
 import categories from "../data/category";
 
-// التصنيفات الثمانية — عدد المهنيين الحقيقي من GET /api/stats/public
+
 const ServicesSection = ({ counts, loading }) => {
   return (
     <section className="bg-[#F7F9FC] dark:bg-slate-950 w-full px-4 py-14 lg:py-20">
@@ -18,21 +18,21 @@ const ServicesSection = ({ counts, loading }) => {
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {categories.map((c) => (
-            <ServiceCard
-              key={c.key}
-              slug={c.key}
-              Icon={c.Icon}
-              color={c.color}
-              title={c.title}
-              overview={c.description}
-              count={counts?.[c.key]}
-              loading={loading}
-            />
-          ))}
+          {categories.map((c) =>
+          <ServiceCard
+            key={c.key}
+            slug={c.key}
+            Icon={c.Icon}
+            color={c.color}
+            title={c.title}
+            overview={c.description}
+            count={counts?.[c.key]}
+            loading={loading}
+          />
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 export default ServicesSection;

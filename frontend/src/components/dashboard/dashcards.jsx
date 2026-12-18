@@ -1,20 +1,20 @@
-import { LuUsers,LuClipboardCheck,LuWallet,LuCircleCheck,LuStar,LuTrendingUp,LuTrendingDown,LuIdCard,LuSlidersHorizontal
+import { LuUsers, LuClipboardCheck, LuWallet, LuCircleCheck, LuStar, LuTrendingUp, LuTrendingDown, LuIdCard, LuSlidersHorizontal } from
 
-} from "react-icons/lu";
+"react-icons/lu";
 
 import { Link } from "react-router-dom";
 import { num, dash } from "./format.js";
 
 const Card = ({
-  icon: Icon,tone,title,value,unit,note,foot,}) => {
+  icon: Icon, tone, title, value, unit, note, foot }) => {
 
   return (
     <div className="card p-4">
       <div className="flex justify-between items-start">
         <div
           className={
-            "w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center text-xl " +
-            tone
+          "w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 flex items-center justify-center text-xl " +
+          tone
           }
         >
           <Icon />
@@ -32,16 +32,16 @@ const Card = ({
           {value}
         </span>{" "}
 
-        {unit && (
-          <span className="text-[10px] text-slate-600 dark:text-slate-400">
+        {unit &&
+        <span className="text-[10px] text-slate-600 dark:text-slate-400">
             {unit}
           </span>
-        )}
+        }
       </div>
 
       {foot}
-    </div>
-  );
+    </div>);
+
 };
 
 const rise = (v) => {
@@ -58,15 +58,15 @@ const Rise = ({ v }) => {
   return (
     <span
       className={
-        "text-[10px] rounded-full px-2 py-1 flex items-center gap-1 " +
-        (v < 0
-          ? "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400"
-          : "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400")
+      "text-[10px] rounded-full px-2 py-1 flex items-center gap-1 " + (
+      v < 0 ?
+      "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400" :
+      "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400")
       }
     >
       {v < 0 ? <LuTrendingDown /> : <LuTrendingUp />} {text}
-    </span>
-  );
+    </span>);
+
 };
 
 const Chip = ({ left, right, mark }) => {
@@ -77,37 +77,37 @@ const Chip = ({ left, right, mark }) => {
       <span className={mark ? "font-bold text-sky-700 dark:text-sky-400" : ""}>
         {right}
       </span>
-    </div>
-  );
+    </div>);
+
 };
 
 const Split = ({ orders }) => {
   const total =
-    (orders.inProgress || 0) +(orders.negotiating || 0) +(orders.waiting || 0);
+  (orders.inProgress || 0) + (orders.negotiating || 0) + (orders.waiting || 0);
 
 
   const width = (v) => {
     if (!total) return "0%";
 
-    return ((v || 0) / total) * 100 + "%";
+    return (v || 0) / total * 100 + "%";
   };
 
   const bars = [
-    { cls: "bg-sky-500", v: orders.inProgress },
-    { cls: "bg-orange-500", v: orders.negotiating },
-    { cls: "bg-slate-300 dark:bg-slate-600", v: orders.waiting },
-  ];
+  { cls: "bg-sky-500", v: orders.inProgress },
+  { cls: "bg-orange-500", v: orders.negotiating },
+  { cls: "bg-slate-300 dark:bg-slate-600", v: orders.waiting }];
+
 
   return (
     <div>
       <div className="flex h-1.5 rounded-full overflow-hidden mt-5 gap-0.5 bg-slate-100 dark:bg-slate-800">
-        {bars.map((b) => (
-          <div
-            key={b.cls}
-            className={b.cls}
-            style={{ width: width(b.v) }}
-          ></div>
-        ))}
+        {bars.map((b) =>
+        <div
+          key={b.cls}
+          className={b.cls}
+          style={{ width: width(b.v) }}
+        ></div>
+        )}
       </div>
 
       <div className="flex justify-between text-[10px] text-slate-600 dark:text-slate-400 mt-2">
@@ -115,11 +115,11 @@ const Split = ({ orders }) => {
         <span>{num(orders.negotiating)} تفاوض</span>
         <span>{num(orders.waiting)} انتظار</span>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
-2/3
+2 / 3;
 const Stats = ({ stats = {}, currency }) => {
 
   const users = stats.users || {};
@@ -136,10 +136,10 @@ const Stats = ({ stats = {}, currency }) => {
         value={num(users.total)}
         note={<Rise v={users.growth} />}
         foot={
-          <Chip
-            left={num(users.clients) + " عميل"}
-            right={num(users.pros) + " حرفي معتمد"}
-          />
+        <Chip
+          left={num(users.clients) + " عميل"}
+          right={num(users.pros) + " حرفي معتمد"}
+        />
         }
       />
 
@@ -161,11 +161,11 @@ const Stats = ({ stats = {}, currency }) => {
         unit={currency}
         note={<Rise v={money.growth} />}
         foot={
-          <Chip
-            left="أموال الضمان المحجوزة:"
-            right={num(money.escrow) + " " + currency}
-            mark
-          />
+        <Chip
+          left="أموال الضمان المحجوزة:"
+          right={num(money.escrow) + " " + currency}
+          mark
+        />
         }
       />
 
@@ -176,16 +176,16 @@ const Stats = ({ stats = {}, currency }) => {
         title="نسبة رضا العملاء وجودة الإنجاز"
         value={dash(rate.rate) + "%"}
         note={
-          <span className="text-[10px] text-amber-700 dark:text-amber-400 font-bold flex items-center gap-1">
+        <span className="text-[10px] text-amber-700 dark:text-amber-400 font-bold flex items-center gap-1">
             <LuStar /> {dash(rate.rating)} / 5.0
           </span>
         }
         foot={
-          <Chip left="متوسط حل الشكاوى:" right={rate.avgResolve || "-"} mark />
+        <Chip left="متوسط حل الشكاوى:" right={rate.avgResolve || "-"} mark />
         }
       />
-    </div>
-  );
+    </div>);
+
 };
 
 const Verify = ({ count, usersRoute }) => {
@@ -215,8 +215,8 @@ const Verify = ({ count, usersRoute }) => {
       >
         <LuSlidersHorizontal /> بدء التدقيق المباشر الآن
       </Link>
-    </div>
-  );
+    </div>);
+
 };
 
 const Meter = ({ name, value, width, bar, track }) => {
@@ -233,11 +233,11 @@ const Meter = ({ name, value, width, bar, track }) => {
           style={{ width: width }}
         ></div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
-// قياس فعلي من السيرفر وقت تحميل اللوحة (/api/admin/dashboard)
+
 const Stability = ({ system }) => {
   const ok = system?.dbConnected;
   const ms = Number(system?.dbMs) || 0;
@@ -247,16 +247,16 @@ const Stability = ({ system }) => {
       <div className="flex items-center justify-between">
         <h2 className="font-extrabold text-lg">حالة النظام</h2>
 
-        {system && (
-          <span className={"w-2 h-2 rounded-full " + (ok ? "bg-emerald-500" : "bg-red-500")}></span>
-        )}
+        {system &&
+        <span className={"w-2 h-2 rounded-full " + (ok ? "bg-emerald-500" : "bg-red-500")}></span>
+        }
       </div>
 
       <div className="flex flex-col gap-3 mt-4 text-[10px] text-slate-600 dark:text-slate-300">
         <Meter
           name="قاعدة البيانات"
           value={
-            <b className={ok ? "text-emerald-700 dark:text-emerald-400" : "text-slate-600 dark:text-slate-400"}>
+          <b className={ok ? "text-emerald-700 dark:text-emerald-400" : "text-slate-600 dark:text-slate-400"}>
               {!system ? "-" : ok ? "متصلة" : "غير متصلة"}
             </b>
           }
@@ -279,8 +279,8 @@ const Stability = ({ system }) => {
 
         <b className="text-sky-700 dark:text-sky-400">{system?.uptime || "-"}</b>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 export { Verify, Stability };
 export default Stats;

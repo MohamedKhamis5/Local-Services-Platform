@@ -1,4 +1,4 @@
-// بيانات التواصل الظاهرة في الموقع كله
+
 export const SUPPORT_PHONE = "01011308020";
 export const SUPPORT_WHATSAPP = "01011308020";
 export const SUPPORT_EMAIL = "hasantuffaha74@gmail.com";

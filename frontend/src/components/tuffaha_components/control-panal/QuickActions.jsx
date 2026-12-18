@@ -3,10 +3,10 @@ import { LuZap, LuSiren, LuFileText, LuHeadset, LuMapPin, LuChevronLeft } from "
 import ComingSoonButton from "../../common/ComingSoonButton";
 
 const rowClass =
-  "w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-700 border border-slate-100 dark:border-slate-700/60 transition text-right cursor-pointer group";
+"w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 hover:bg-slate-100/80 dark:hover:bg-slate-700 border border-slate-100 dark:border-slate-700/60 transition text-right cursor-pointer group";
 
-const Row = ({ icon, iconBg, title, subtitle, soon }) => (
-  <>
+const Row = ({ icon, iconBg, title, subtitle, soon }) =>
+<>
     <span className="flex items-center gap-3">
       <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${iconBg}`}>{icon}</span>
       <span>
@@ -14,15 +14,15 @@ const Row = ({ icon, iconBg, title, subtitle, soon }) => (
         <span className="block text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{subtitle}</span>
       </span>
     </span>
-    {soon ? (
-      <span className="text-[10px] font-bold bg-slate-200/70 dark:bg-slate-700/60 text-slate-600 dark:text-slate-400 rounded-full px-2 py-0.5 shrink-0">قريبًا</span>
-    ) : (
-      <LuChevronLeft className="text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300 group-hover:-translate-x-0.5 transition shrink-0" />
-    )}
-  </>
-);
+    {soon ?
+  <span className="text-[10px] font-bold bg-slate-200/70 dark:bg-slate-700/60 text-slate-600 dark:text-slate-400 rounded-full px-2 py-0.5 shrink-0">قريبًا</span> :
 
-// إجراءات سريعة — روابط حقيقية، والميزات اللي لسه ما اتبنتش بتظهر "قريبًا"
+  <LuChevronLeft className="text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300 group-hover:-translate-x-0.5 transition shrink-0" />
+  }
+  </>;
+
+
+
 const QuickActions = ({ area }) => {
   const place = [area?.city, area?.district].filter(Boolean).join(" - ");
   return (
@@ -46,8 +46,8 @@ const QuickActions = ({ area }) => {
           <Row icon={<LuMapPin className="text-lg" />} iconBg="bg-slate-200/70 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300" title="إدارة وتحديث العناوين" subtitle={place ? `${place} — العنوان الافتراضي` : "أضف عنوانك وحدده على الخريطة"} />
         </Link>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default QuickActions;

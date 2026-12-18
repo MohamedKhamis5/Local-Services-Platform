@@ -1,7 +1,7 @@
 import { LuX } from "react-icons/lu";
 import ProjectImage from "./ProjectImage";
 
-// نافذة عرض صور المشروع بالحجم الكامل
+
 const ImageViewer = ({ project, onClose }) => {
   return (
     <div
@@ -18,7 +18,7 @@ const ImageViewer = ({ project, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-          aria-label="إغلاق"
+            aria-label="إغلاق"
             className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer"
           >
             <LuX />
@@ -26,13 +26,13 @@ const ImageViewer = ({ project, onClose }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {project.images.map((img, i) => (
-            <ProjectImage key={i} image={img} index={i} className="h-80" />
-          ))}
+          {project.images.map((img, i) =>
+          <ProjectImage key={i} image={img} index={i} className="h-80" />
+          )}
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default ImageViewer;

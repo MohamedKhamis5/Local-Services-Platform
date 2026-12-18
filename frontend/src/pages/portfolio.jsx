@@ -11,7 +11,7 @@ import { portfolioCategories } from "../data/portfolio";
 import { ErrorState } from "../components/common/States";
 import { api, errorMessage } from "../lib/api";
 
-// معرض الأعمال — مربوط بـ /api/pro/portfolio (رفع فعلي للصور)
+
 const Portfolio = () => {
   const [projects, setProjects] = useState([]);
   const [views, setViews] = useState(0);
@@ -21,7 +21,7 @@ const Portfolio = () => {
   const [notice, setNotice] = useState("");
   const [category, setCategory] = useState("all");
   const [view, setView] = useState("grid");
-  const [viewing, setViewing] = useState(null); // المشروع اللي صوره مفتوحة
+  const [viewing, setViewing] = useState(null);
 
   useEffect(() => {
     let alive = true;
@@ -51,18 +51,18 @@ const Portfolio = () => {
     return c ? c.name : key;
   };
 
-  // الإحصائيات
+
   const withBeforeAfter = projects.filter((p) => p.images.length >= 2).length;
   const stats = {
     projects: projects.length,
     images: projects.reduce((sum, p) => sum + p.images.length, 0),
     views,
-    beforeAfter: projects.length
-      ? Math.round((withBeforeAfter / projects.length) * 100)
-      : 0,
+    beforeAfter: projects.length ?
+    Math.round(withBeforeAfter / projects.length * 100) :
+    0
   };
 
-  // التابات مع العدد (بنعرض بس التصنيفات اللي فيها مشاريع + الكل)
+
   const tabs = [{ key: "all", name: "الكل", count: projects.length }];
   portfolioCategories.forEach((c) => {
     const count = projects.filter((p) => p.category === c.key).length;
@@ -73,7 +73,7 @@ const Portfolio = () => {
     (p) => category === "all" || p.category === category
   );
 
-  // يرجّع رسالة خطأ أو null
+
   const publish = async (data) => {
     const form = new FormData();
     form.append("title", data.title);
@@ -95,18 +95,18 @@ const Portfolio = () => {
     if (!title || !title.trim() || title.trim() === project.title) return;
     const res = await api(`/api/pro/portfolio/${project.id}`, {
       method: "PATCH",
-      body: { title: title.trim() },
+      body: { title: title.trim() }
     });
     if (!res.ok) {
       setNotice(errorMessage(res, "تعذر تعديل المشروع"));
       return;
     }
-    setProjects((list) => list.map((p) => (p.id === project.id ? res.data.project : p)));
+    setProjects((list) => list.map((p) => p.id === project.id ? res.data.project : p));
   };
 
   const remove = async (project) => {
     if (!window.confirm("متأكد إنك عايز تحذف مشروع: " + project.title + "؟"))
-      return;
+    return;
     const res = await api(`/api/pro/portfolio/${project.id}`, { method: "DELETE" });
     if (!res.ok) {
       setNotice(errorMessage(res, "تعذر حذف المشروع"));
@@ -125,16 +125,16 @@ const Portfolio = () => {
   };
 
   return (
-    <div dir="rtl" className="bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-4 py-8">
-      <div className="max-w-7xl mx-auto flex flex-col gap-6">
-        {notice && (
-          <div className="bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 text-sm rounded-2xl px-4 py-3 flex justify-between">
+    <div dir="rtl" className="w-full min-w-0 overflow-x-clip bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-3 sm:px-4 py-4 sm:py-8">
+      <div className="max-w-7xl mx-auto flex min-w-0 flex-col gap-4 sm:gap-6">
+        {notice &&
+        <div className="bg-sky-50 dark:bg-sky-500/10 text-[#00658f] dark:text-sky-400 text-sm rounded-2xl px-4 py-3 flex justify-between">
             <span>{notice}</span>
             <button type="button" onClick={() => setNotice("")} className="cursor-pointer">
               ✕
             </button>
           </div>
-        )}
+        }
 
         <PortfolioHero stats={stats} onShare={share} />
 
@@ -150,38 +150,38 @@ const Portfolio = () => {
 
         <div
           className={
-            "grid gap-5 " +
-            (view === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1")
+          "grid gap-5 " + (
+          view === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1")
           }
         >
-          {shown.map((p) => (
-            <ProjectCard
-              key={p.id}
-              project={p}
-              categoryName={categoryName(p.category)}
-              onEdit={edit}
-              onDelete={remove}
-              onView={setViewing}
-            />
-          ))}
+          {shown.map((p) =>
+          <ProjectCard
+            key={p.id}
+            project={p}
+            categoryName={categoryName(p.category)}
+            onEdit={edit}
+            onDelete={remove}
+            onView={setViewing}
+          />
+          )}
         </div>
 
         {loadError && <ErrorState message={loadError} onRetry={retry} />}
 
-        {!loading && !loadError && shown.length === 0 && (
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400">
+        {!loading && !loadError && shown.length === 0 &&
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 text-center text-slate-600 dark:text-slate-400">
             {projects.length ? "لا توجد مشاريع في هذا التصنيف" : "لسه مفيش مشاريع — ارفع أول شغل ليك من فوق"}
           </div>
-        )}
+        }
 
         <ExpertTips />
       </div>
 
-      {viewing && (
-        <ImageViewer project={viewing} onClose={() => setViewing(null)} />
-      )}
-    </div>
-  );
+      {viewing &&
+      <ImageViewer project={viewing} onClose={() => setViewing(null)} />
+      }
+    </div>);
+
 };
 
 export default Portfolio;

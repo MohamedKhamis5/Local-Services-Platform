@@ -6,7 +6,7 @@ import { num } from "./format.js";
 const badge = {
   blue: "bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400",
   amber: "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  green: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+  green: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
 };
 
 const Box = ({ onClose, children }) => {
@@ -27,8 +27,8 @@ const Box = ({ onClose, children }) => {
 
         {children}
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 
@@ -36,8 +36,8 @@ const Line = ({ name, val }) => {
   return (
     <div className="text-sm">
       {name}: <b>{val || "-"}</b>
-    </div>
-  );
+    </div>);
+
 
 };
 
@@ -72,8 +72,8 @@ const Row = ({ o, currency, onView }) => {
       <td className="p-3">
         <span
           className={
-            "rounded-full px-3 py-1.5 inline-block font-bold " +
-            (badge[o.type] || badge.blue)
+          "rounded-full px-3 py-1.5 inline-block font-bold " + (
+          badge[o.type] || badge.blue)
           }
         >
           {o.status}
@@ -89,8 +89,8 @@ const Row = ({ o, currency, onView }) => {
           فحص تفصيلي
         </button>
       </td>
-    </tr>
-  );
+    </tr>);
+
 };
 
 const Details = ({ picked, currency, onClose }) => {
@@ -102,7 +102,7 @@ const Details = ({ picked, currency, onClose }) => {
         </h2>
 
         <button onClick={onClose}
-          aria-label="إغلاق" className="cursor-pointer">
+        aria-label="إغلاق" className="cursor-pointer">
           <LuX />
         </button>
       </div>
@@ -117,11 +117,11 @@ const Details = ({ picked, currency, onClose }) => {
       />
       <Line name="الحالة" val={picked.status} />
 
-      {picked.note && (
-        <Line name="ملاحظات" val={picked.note} />
-      )}
-    </Box>
-  );
+      {picked.note &&
+      <Line name="ملاحظات" val={picked.note} />
+      }
+    </Box>);
+
 };
 
 const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
@@ -135,7 +135,7 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
   };
 
   const allLink =
-    "text-sky-700 dark:text-sky-400 text-[11px] font-bold flex items-center gap-1 cursor-pointer";
+  "text-sky-700 dark:text-sky-400 text-[11px] font-bold flex items-center gap-1 cursor-pointer";
 
   return (
     <div className="card p-5">
@@ -150,27 +150,27 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
           </p>
         </div>
 
-        {ordersRoute ? (
-          <Link to={ordersRoute} className={allLink}>
+        {ordersRoute ?
+        <Link to={ordersRoute} className={allLink}>
             <LuArrowLeft /> عرض كافة الطلبات ({num(total)})
-          </Link>
-        ) : (
-          <button
-            onClick={() =>
-              setMsg("صفحة كل الطلبات للإدارة قيد التجهيز، استخدم \"فحص تفصيلي\" لكل طلب حاليًا")
-            }
-            className={allLink}
-          >
+          </Link> :
+
+        <button
+          onClick={() =>
+          setMsg("صفحة كل الطلبات للإدارة قيد التجهيز، استخدم \"فحص تفصيلي\" لكل طلب حاليًا")
+          }
+          className={allLink}
+        >
             <LuArrowLeft /> عرض كافة الطلبات ({num(total)})
           </button>
-        )}
+        }
       </div>
 
-      {msg && (
-        <div className="text-[11px] text-orange-700 dark:text-orange-500 mt-2">
+      {msg &&
+      <div className="text-[11px] text-orange-700 dark:text-orange-500 mt-2">
           {msg}
         </div>
-      )}
+      }
 
       <div className="overflow-x-auto mt-4">
       <table className="w-full min-w-[560px] text-[11px] text-right">
@@ -194,33 +194,33 @@ const Orders = ({ orders, total, currency, ordersRoute, onView }) => {
   
 
         <tbody>
-          {orders.map((o) => (
+          {orders.map((o) =>
             <Row
               key={o.id}
               o={o}
               currency={currency}
               onView={view}
             />
-          ))}
+            )}
         </tbody>
       </table>
       </div>
 
 
-      {orders.length === 0 && (
-        <div className="text-center text-sm text-slate-600 dark:text-slate-400 py-8">
+      {orders.length === 0 &&
+      <div className="text-center text-sm text-slate-600 dark:text-slate-400 py-8">
           لا توجد طلبات حاليا
         </div>
-      )}
+      }
 
-      {picked && (
-        <Details
-          picked={picked}
-          currency={currency}
-          onClose={() => setPicked(null)}
-        />
-      )}
-    </div>
-  );
+      {picked &&
+      <Details
+        picked={picked}
+        currency={currency}
+        onClose={() => setPicked(null)}
+      />
+      }
+    </div>);
+
 };
 export default Orders;

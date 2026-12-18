@@ -1,6 +1,6 @@
 import { LuHeadset, LuMessageSquare, LuPhone } from "react-icons/lu";
 
-// كارت الدعم الفني (آخر حاجة في الجنب)
+
 const SupportCard = () => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-5">
@@ -28,8 +28,8 @@ const SupportCard = () => {
           الاتصال الهاتفي
         </button>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default SupportCard;

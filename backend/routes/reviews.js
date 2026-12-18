@@ -1,4 +1,4 @@
-// التقييمات والمراجعات (شاشة 4): إضافة تقييم، صفحة تقييمات المهني، الرد، "مفيد"، الإبلاغ
+
 const router = require("express").Router();
 const { reviewModel } = require("../db/db");
 const {
@@ -8,7 +8,7 @@ const {
   filePaths,
   cleanupOnError,
   authmiddleware,
-  requireRole,
+  requireRole
 } = require("../lib/common");
 const { createReview, ratingSummary, listReviews } = require("../lib/reviews");
 
@@ -19,32 +19,32 @@ const loadReview = async (id) => {
   return review;
 };
 
-// إضافة تقييم لطلب مكتمل (multipart: orderId, rating, punctuality, quality, value, comment, images ≤ 3)
+
 router.post(
   "/api/reviews",
   authmiddleware,
   requireRole("customer"),
   upload.array("images", 3),
   (req, res) =>
-    cleanupOnError(req, async () => {
-      const { review } = await createReview(
-        req.currentUser._id,
-        req.body.orderId,
-        req.body,
-        filePaths(req.files)
-      );
-      res.status(201).json({ message: "شكرًا لك! تم نشر تقييمك", review });
-    })
+  cleanupOnError(req, async () => {
+    const { review } = await createReview(
+      req.currentUser._id,
+      req.body.orderId,
+      req.body,
+      filePaths(req.files)
+    );
+    res.status(201).json({ message: "شكرًا لك! تم نشر تقييمك", review });
+  })
 );
 
-// صفحة تقييمات المهني نفسه: الملخص + القائمة
+
 router.get("/api/reviews/mine", authmiddleware, requireRole("pro"), async (req, res) => {
   const id = String(req.currentUser._id);
   const [summary, list] = await Promise.all([ratingSummary(id), listReviews(id, req.query, id)]);
   res.json({ summary, ...list });
 });
 
-// رد المهني على التقييم (مرة واحدة، والتقييم يخصه)
+
 router.post("/api/reviews/:id/reply", authmiddleware, requireRole("pro"), async (req, res) => {
   const review = await loadReview(req.params.id);
   if (review.providerId !== String(req.currentUser._id)) {
@@ -58,7 +58,7 @@ router.post("/api/reviews/:id/reply", authmiddleware, requireRole("pro"), async 
   res.json({ message: "تم نشر ردك", reply: review.reply });
 });
 
-// "مفيد" — تبديل (مرة لكل مستخدم، ولا يحسب لصاحب التقييم أو المهني نفسه)
+
 router.post("/api/reviews/:id/helpful", authmiddleware, async (req, res) => {
   const review = await loadReview(req.params.id);
   const uid = String(req.user.id);
@@ -71,7 +71,7 @@ router.post("/api/reviews/:id/helpful", authmiddleware, async (req, res) => {
   res.json({ helpfulCount: review.helpfulBy.length, helpedByMe: !already });
 });
 
-// الإبلاغ عن محتوى غير لائق (مرة لكل مستخدم)
+
 router.post("/api/reviews/:id/report", authmiddleware, async (req, res) => {
   const review = await loadReview(req.params.id);
   const uid = String(req.user.id);

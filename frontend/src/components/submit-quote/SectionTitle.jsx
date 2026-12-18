@@ -1,4 +1,4 @@
-// عنوان كل قسم في الفورم (الرقم + العنوان + الوصف)
+
 const SectionTitle = ({ num, title, subtitle, children }) => {
   return (
     <div className="flex justify-between items-start gap-3 mb-5">
@@ -12,8 +12,8 @@ const SectionTitle = ({ num, title, subtitle, children }) => {
         </div>
       </div>
       {children}
-    </div>
-  );
+    </div>);
+
 };
 
 export default SectionTitle;

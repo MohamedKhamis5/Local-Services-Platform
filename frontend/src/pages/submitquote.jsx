@@ -29,16 +29,16 @@ const emptyForm = {
   duration: "45",
   warranty: 30,
   message: "",
-  images: [],
+  images: []
 };
 
 const getChance = (form, order) => {
   const total = (Number(form.labor) || 0) + (Number(form.parts) || 0);
   let chance = 40;
-  // ميزانية "معاينة أولاً" ليس لها نطاق سعر
+
   if (!order.budgetValue || total <= order.budgetValue) chance += 25;
-  if (form.warranty >= 60) chance += 15;
-  else chance += 10;
+  if (form.warranty >= 60) chance += 15;else
+  chance += 10;
   if (form.message.length >= 50) chance += 10;
   if (form.images.length > 0) chance += 10;
   return Math.min(chance, 100);
@@ -72,9 +72,9 @@ const SubmitQuote = ({ user, log }) => {
       }
       setOrder(loaded);
       if (loaded) {
-        // رسالة مقترحة حسب التصنيف لو مفيش مسودة محفوظة
+
         setForm((prev) =>
-          prev.message ? prev : { ...prev, message: quoteTemplate(loaded.category, prev.warranty) }
+        prev.message ? prev : { ...prev, message: quoteTemplate(loaded.category, prev.warranty) }
         );
       }
       setLoading(false);
@@ -97,16 +97,16 @@ const SubmitQuote = ({ user, log }) => {
     return (
       <div dir="rtl" className="bg-[#F7F9FC] dark:bg-slate-950 min-h-screen p-10 text-center text-slate-600 dark:text-slate-400">
         جاري تحميل تفاصيل الطلب...
-      </div>
-    );
+      </div>);
+
   }
 
   if (loadError) {
     return (
       <div dir="rtl" className="bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-4 py-10">
         <ErrorState message={loadError} onRetry={retry} className="max-w-2xl mx-auto" />
-      </div>
-    );
+      </div>);
+
   }
 
   if (!order) {
@@ -116,8 +116,8 @@ const SubmitQuote = ({ user, log }) => {
         <Link to="/browse-orders" className="text-[#00658f] dark:text-sky-400 font-bold">
           الرجوع لتصفح الطلبات
         </Link>
-      </div>
-    );
+      </div>);
+
   }
 
   const orderNumber = orderCode(order._id || order.id);
@@ -151,7 +151,7 @@ const SubmitQuote = ({ user, log }) => {
     setError("");
     setSubmitting(true);
 
-    // multipart عشان الصور — كل الحقول اللي بتتجمع في الفورم بتتبعت فعلًا
+
     const fd = new FormData();
     Object.entries({
       serviceId: order._id || order.id,
@@ -163,7 +163,7 @@ const SubmitQuote = ({ user, log }) => {
       availability: form.slot === "now" ? "متاح فورًا" : `متاح الساعة ${form.time}`,
       visitTime: form.time,
       duration: Number(form.duration) || 0,
-      commitInvoice: form.invoice ? "true" : "false",
+      commitInvoice: form.invoice ? "true" : "false"
     }).forEach(([k, v]) => fd.append(k, String(v)));
     form.images.slice(0, MAX_IMAGES).forEach((img) => fd.append("images", img.file));
 
@@ -179,12 +179,12 @@ const SubmitQuote = ({ user, log }) => {
   };
 
   return (
-    <div dir="rtl" className="bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-4 py-6">
-      <div className="max-w-7xl mx-auto flex flex-col gap-5">
+    <div dir="rtl" className="w-full min-w-0 overflow-x-clip bg-[#F7F9FC] dark:bg-slate-950 min-h-screen px-3 sm:px-4 py-4 sm:py-6">
+      <div className="max-w-7xl mx-auto flex min-w-0 flex-col gap-4 sm:gap-5">
         <OrderSummary order={order} orderNumber={orderNumber} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5 items-start">
-          <div className="flex flex-col gap-5">
+        <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-4 sm:gap-5 items-start">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
             <PriceSection form={form} onChange={change} currency={currency} fee={PLATFORM_FEE_PERCENT} />
             <ScheduleSection form={form} onChange={change} baseTime={order.rawTime} />
             <WarrantySection value={form.warranty} onChange={change} />
@@ -202,7 +202,7 @@ const SubmitQuote = ({ user, log }) => {
             />
           </div>
 
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-20">
+          <aside className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:sticky lg:top-20">
             <TipsCard
               budget={order.budgetValue}
               total={total}
@@ -218,8 +218,8 @@ const SubmitQuote = ({ user, log }) => {
           </aside>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default SubmitQuote;

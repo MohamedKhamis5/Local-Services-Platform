@@ -1,15 +1,15 @@
 import {
-  LuBan,LuBuilding2,LuClipboardList,
-  LuDownload,LuSearch,LuShieldCheck,
-  LuUserPlus,LuUsers,
-}
-from "react-icons/lu";
+  LuBan, LuBuilding2, LuClipboardList,
+  LuDownload, LuSearch, LuShieldCheck,
+  LuUserPlus, LuUsers } from
+
+"react-icons/lu";
 
 import { StatTile } from "../dashboard/helpers.jsx";
 import { num } from "../dashboard/format.js";
 
-import { tabList }
-from "./usersdata.js";
+import { tabList } from
+"./usersdata.js";
 
 const UsersHead = ({ onExport, onAdd, count }) => {
   return (
@@ -33,7 +33,7 @@ const UsersHead = ({ onExport, onAdd, count }) => {
 
       <div className="flex flex-col gap-3">
         <button onClick={onExport}
-          className="chip px-5 py-3 text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2 cursor-pointer">
+        className="chip px-5 py-3 text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2 cursor-pointer">
           <LuDownload />
 
           تصدير القائمة (CSV)
@@ -41,14 +41,14 @@ const UsersHead = ({ onExport, onAdd, count }) => {
         </button>
 
         <button onClick={onAdd}
-          className="bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-sm rounded-xl px-5 py-3 flex items-center gap-2 shadow cursor-pointer">
+        className="bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-sm rounded-xl px-5 py-3 flex items-center gap-2 shadow cursor-pointer">
           <LuUserPlus />
           إضافة مستخدم أو فني جديد
         </button>
       </div>
 
-    </div>
-  );
+    </div>);
+
 };
 
 const UsersStats = ({ stats = {} }) => {
@@ -91,8 +91,8 @@ const UsersStats = ({ stats = {} }) => {
         noteColor="text-red-600 dark:text-red-400"
         note="متابعة إدارية"
       />
-    </div>
-  );
+    </div>);
+
 };
 
 const UsersFilters = ({ tabs, areas, filters, onChange }) => {
@@ -103,22 +103,22 @@ const UsersFilters = ({ tabs, areas, filters, onChange }) => {
     <div className="card p-5 flex flex-col gap-4">
 
       <div className="flex gap-2 flex-wrap">
-        {tabList.map((t) => (
-          <button
-            key={t.key}
-        
-            onClick={() => onChange("tab", t.key)}
-            className={"rounded-full px-4 py-2 text-xs font-bold flex items-center gap-2 cursor-pointer " +
-              (filters.tab === t.key? "bg-sky-100 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300": "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300")
-            }
-          >
+        {tabList.map((t) =>
+        <button
+          key={t.key}
+
+          onClick={() => onChange("tab", t.key)}
+          className={"rounded-full px-4 py-2 text-xs font-bold flex items-center gap-2 cursor-pointer " + (
+          filters.tab === t.key ? "bg-sky-100 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300")
+          }
+        >
             {t.name}
 
             <span className="bg-white dark:bg-slate-900 rounded-full px-2 py-0.5 text-[10px] text-sky-700 dark:text-sky-400">
               {num(tabs[t.key])}
             </span>
           </button>
-        ))}
+        )}
       </div>
 
       <div className="flex flex-col md:flex-row gap-3">
@@ -126,16 +126,16 @@ const UsersFilters = ({ tabs, areas, filters, onChange }) => {
           <LuSearch />
 
           <input aria-label="البحث بالاسم، رقم الموبايل أو البريد..."
-            value={filters.search}
-            onChange={set("search")}
-            placeholder="البحث بالاسم، رقم الموبايل أو البريد..."
-            className="bg-transparent outline-none w-full text-xs"
+          value={filters.search}
+          onChange={set("search")}
+          placeholder="البحث بالاسم، رقم الموبايل أو البريد..."
+          className="bg-transparent outline-none w-full text-xs"
           />
         </div>
  <select aria-label="حالة الحساب"
-          value={filters.status}
-          onChange={set("status")}
-          className={"chip px-4 py-3 " + sel}>
+        value={filters.status}
+        onChange={set("status")}
+        className={"chip px-4 py-3 " + sel}>
           <option value="all">جميع الحالات التشغيلية</option>
           <option value="green">نشط</option>
           <option value="amber">بانتظار الاعتماد</option>
@@ -146,25 +146,25 @@ const UsersFilters = ({ tabs, areas, filters, onChange }) => {
           <LuBuilding2 />
 
           <select aria-label="المنطقة أو المدينة"
-            value={filters.area}
-            onChange={set("area")}
-            className={sel}
+          value={filters.area}
+          onChange={set("area")}
+          className={sel}
           >
 
             <option value="all">كافة المناطق والمدن</option>
 
-            {areas.map((a) => (
-              <option key={a} value={a}>
+            {areas.map((a) =>
+            <option key={a} value={a}>
                 {a}
               </option>
-            ))}
+            )}
           </select>
         </div>
 
       </div>
 
-    </div>
-  );
+    </div>);
+
 };
 export { UsersStats, UsersFilters };
 export default UsersHead;

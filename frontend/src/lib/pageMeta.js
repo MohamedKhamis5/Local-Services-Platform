@@ -5,7 +5,7 @@ import { CATEGORY_LABELS } from "../config/categories";
 const BRAND = "مهارتي";
 const HOME_TITLE = `${BRAND} | منصة الخدمات المنزلية والمهنية`;
 
-// عناوين ووصف الصفحات العامة (اللي محركات البحث بتأرشفها)
+
 const PUBLIC = {
   "/": [null, "احجز سباك أو كهربائي أو فني تكييف أو نجار معتمد في مدينتك. انشر طلبك، قارن عروض الأسعار والتقييمات، وادفع بأمان مع ضمان مهارتي 30 يومًا على العمل."],
   "/services": ["استكشاف الخدمات", "تصفح خدمات السباكة والكهرباء والتكييف والنجارة والتنظيف بأسعار واضحة، وقارن تقييمات المهنيين المعتمدين في مدينتك."],
@@ -14,27 +14,27 @@ const PUBLIC = {
   "/faq": ["الأسئلة الشائعة", "إجابات عن الضمان الذهبي ومواعيد الدفع وطريقة عمل منصة مهارتي."],
   "/terms": ["الشروط والأحكام وسياسة الضمان", "شروط استخدام منصة مهارتي وسياسة الضمان والدفع."],
   "/login": ["تسجيل الدخول", "سجّل دخولك لمهارتي لمتابعة طلباتك وعروض الأسعار."],
-  "/signup": ["إنشاء حساب جديد", "أنشئ حساب عميل أو مهني في مهارتي وابدأ في دقايق."],
+  "/signup": ["إنشاء حساب جديد", "أنشئ حساب عميل أو مهني في مهارتي وابدأ في دقايق."]
 };
 
-// الصفحات الخاصة: أول بادئة مطابقة (الأطول الأول)
+
 const PRIVATE = [
-  ["/admin/users", "إدارة المستخدمين"],
-  ["/admin/disputes", "بلاغات النزاعات"],
-  ["/admin", "لوحة الإدارة"],
-  ["/dashboard", "لوحة التحكم"],
-  ["/profile", "الملف الشخصي"],
-  ["/create-request", "طلب خدمة جديدة"],
-  ["/orders", "طلباتي"],
-  ["/checkout", "تأكيد الحجز والدفع"],
-  ["/browse-orders", "تصفح الطلبات"],
-  ["/submit-quote", "تقديم عرض سعر"],
-  ["/pro/onboarding", "ملف الاعتماد"],
-  ["/pro/jobs", "أعمالي"],
-  ["/manage-services", "خدماتي"],
-  ["/portfolio", "معرض أعمالي"],
-  ["/reviews", "التقييمات والآراء"],
-];
+["/admin/users", "إدارة المستخدمين"],
+["/admin/disputes", "بلاغات النزاعات"],
+["/admin", "لوحة الإدارة"],
+["/dashboard", "لوحة التحكم"],
+["/profile", "الملف الشخصي"],
+["/create-request", "طلب خدمة جديدة"],
+["/orders", "طلباتي"],
+["/checkout", "تأكيد الحجز والدفع"],
+["/browse-orders", "تصفح الطلبات"],
+["/submit-quote", "تقديم عرض سعر"],
+["/pro/onboarding", "ملف الاعتماد"],
+["/pro/jobs", "أعمالي"],
+["/manage-services", "خدماتي"],
+["/portfolio", "معرض أعمالي"],
+["/reviews", "التقييمات والآراء"]];
+
 
 const metaFor = (path) => {
   if (PUBLIC[path]) return { title: PUBLIC[path][0], description: PUBLIC[path][1], index: true };
@@ -47,7 +47,7 @@ const metaFor = (path) => {
   return { title: page ? page[1] : "الصفحة غير موجودة", description: PUBLIC["/"][1], index: false };
 };
 
-// يرجّع العنصر، ويعمله لو مش موجود
+
 const headTag = (selector, tag, attrs) => {
   const found = document.head.querySelector(selector);
   if (found) return found;
@@ -60,7 +60,7 @@ export const setPageTitle = (title) => {
   document.title = title ? `${title} | ${BRAND}` : HOME_TITLE;
 };
 
-// عنوان التابة والوصف والـ canonical مع كل تنقل، والرجوع لأول الصفحة
+
 export function usePageMeta() {
   const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();
@@ -75,7 +75,7 @@ export function usePageMeta() {
   }, [pathname]);
 
   useEffect(() => {
-    // زرار الرجوع بيحافظ على مكان الصفحة، والروابط اللي فيها # بتنزل لقسمها
+
     if (navigationType !== "POP" && !hash) window.scrollTo(0, 0);
   }, [pathname, hash, navigationType]);
 }

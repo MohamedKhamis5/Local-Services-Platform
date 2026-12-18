@@ -1,14 +1,14 @@
 import { LuShieldCheck, LuSend } from "react-icons/lu";
 
-// الشريط الأخير: حفظ كمسودة + إرسال
+
 const SubmitBar = ({ onDraft, onSend, error }) => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-5">
-      {error && (
-        <p className="text-xs font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 rounded-xl px-3.5 py-2.5 mb-4">
+      {error &&
+      <p className="text-xs font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 rounded-xl px-3.5 py-2.5 mb-4">
           {error}
         </p>
-      )}
+      }
 
       <div className="flex flex-wrap justify-between items-center gap-4">
         <span className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
@@ -34,8 +34,8 @@ const SubmitBar = ({ onDraft, onSend, error }) => {
           </button>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default SubmitBar;

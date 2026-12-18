@@ -43,24 +43,24 @@ const MyOrdersMain = () => {
       scheduled: orders.filter((o) => o.status === "scheduled").length,
       in_progress: orders.filter((o) => o.status === "in_progress").length,
       completed: orders.filter((o) => o.status === "completed").length,
-      cancelled: orders.filter((o) => o.status === "cancelled").length,
+      cancelled: orders.filter((o) => o.status === "cancelled").length
     };
   }, [orders]);
 
   const stats = useMemo(() => {
-    const pendingOffersCount = orders
-      .filter((o) => (o.status || "open") === "open")
-      .reduce((sum, o) => sum + (o.offersCount || 0), 0);
+    const pendingOffersCount = orders.
+    filter((o) => (o.status || "open") === "open").
+    reduce((sum, o) => sum + (o.offersCount || 0), 0);
 
     const nextScheduled = orders.find((o) => o.status === "scheduled");
 
     return {
       pendingOffersCount,
       inProgressCount: counts.in_progress,
-      nextScheduledLabel: nextScheduled
-        ? nextScheduled.time.split("(")[0].trim()
-        : "لا يوجد موعد",
-      activeWarrantiesCount: counts.completed,
+      nextScheduledLabel: nextScheduled ?
+      nextScheduled.time.split("(")[0].trim() :
+      "لا يوجد موعد",
+      activeWarrantiesCount: counts.completed
     };
   }, [orders, counts]);
 
@@ -78,8 +78,8 @@ const MyOrdersMain = () => {
         return (
           o.title?.toLowerCase().includes(q) ||
           o.location?.toLowerCase().includes(q) ||
-          code.includes(q)
-        );
+          code.includes(q));
+
       });
     }
 
@@ -92,7 +92,7 @@ const MyOrdersMain = () => {
     return list;
   }, [orders, activeTab, searchQuery, sortBy]);
 
-  // أي تغيير في التبويب أو البحث أو الترتيب بيرجّع لأول صفحة
+
   const resetPage = (setter) => (value) => {
     setter(value);
     setCurrentPage(1);
@@ -107,7 +107,7 @@ const MyOrdersMain = () => {
     currentPage * ITEMS_PER_PAGE
   );
 
-  // توجيه العميل لصفحة تأكيد الحجز والدفع لتسجيل الموعد وطريقة الدفع
+
   const handleAcceptOffer = async (offerId) => {
     if (selectedOrderForOffers?._id) {
       setSelectedOrderForOffers(null);
@@ -127,18 +127,18 @@ const MyOrdersMain = () => {
   const handleCancelOrder = async (orderId) => {
     if (!window.confirm("متأكد إنك عايز تلغي الطلب؟")) return;
     const res = await api(`/api/orders/${orderId}/cancel`, { method: "PATCH" });
-    if (res.ok) reload();
-    else flash(errorMessage(res, "تعذر إلغاء الطلب"));
+    if (res.ok) reload();else
+    flash(errorMessage(res, "تعذر إلغاء الطلب"));
   };
 
-  // بعد نشر التقييم من النموذج الكامل (نجوم + تقييمات فرعية + صور)
+
   const handleReviewDone = (message) => {
     setRatingOrder(null);
     flash(message || "شكرًا لتقييمك!");
     reload();
   };
 
-  // تأكيد إنهاء العمل ← المبلغ المحجوز يتحول للفني
+
   const handleConfirm = async (order) => {
     if (!window.confirm(`تأكيد إن "${order.title}" اتنفذ بالكامل؟ هيتم تحويل المستحقات للفني.`)) return;
     const res = await api(`/api/orders/${order._id}/confirm-completion`, { method: "PATCH" });
@@ -158,7 +158,7 @@ const MyOrdersMain = () => {
           stats={stats}
           totalOrders={orders.length}
           onToggleFilters={() =>
-            setViewMode((v) => (v === "grid" ? "list" : "grid"))
+          setViewMode((v) => v === "grid" ? "list" : "grid")
           }
         />
 
@@ -174,20 +174,20 @@ const MyOrdersMain = () => {
           setViewMode={setViewMode}
         />
 
-        {notice && (
-          <div className="mb-4 bg-sky-50 dark:bg-sky-500/10 text-[#025988] dark:text-sky-400 text-sm font-semibold rounded-2xl px-4 py-3">
+        {notice &&
+        <div className="mb-4 bg-sky-50 dark:bg-sky-500/10 text-[#025988] dark:text-sky-400 text-sm font-semibold rounded-2xl px-4 py-3">
             {notice}
           </div>
-        )}
+        }
 
-        {loading && !data ? (
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-12 text-center text-sm text-slate-600 dark:text-slate-400">
+        {loading && !data ?
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-12 text-center text-sm text-slate-600 dark:text-slate-400">
             جاري تحميل طلبات الصيانة الخاصة بك...
-          </div>
-        ) : error ? (
-          <ErrorState message={error} onRetry={reload} />
-        ) : paginatedOrders.length === 0 ? (
-          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 p-12 text-center space-y-3">
+          </div> :
+        error ?
+        <ErrorState message={error} onRetry={reload} /> :
+        paginatedOrders.length === 0 ?
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 p-12 text-center space-y-3">
             <p className="text-base font-extrabold text-slate-800 dark:text-slate-200">
               لا توجد طلبات مطابقة للبحث أو التصنيف الحالي
             </p>
@@ -195,40 +195,40 @@ const MyOrdersMain = () => {
               يمكنك إنشاء طلب صيانة جديد الآن أو تغيير فلتر العرض.
             </p>
             <Link
-              to="/create-request"
-              className="inline-block mt-2 px-6 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-extrabold transition"
-            >
+            to="/create-request"
+            className="inline-block mt-2 px-6 py-2.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-extrabold transition"
+          >
               + تقديم طلب صيانة جديد
             </Link>
+          </div> :
+
+        <div
+          className={`grid gap-5 ${
+          viewMode === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"}`
+          }
+        >
+            {paginatedOrders.map((order) =>
+          <OrderCard
+            key={order._id}
+            order={order}
+            onOpenOffers={(ord) => setSelectedOrderForOffers(ord)}
+            onCancelOrder={handleCancelOrder}
+            onRateOrder={setRatingOrder}
+            onConfirm={handleConfirm}
+            onReport={setReportingOrder}
+          />
+          )}
           </div>
-        ) : (
-          <div
-            className={`grid gap-5 ${
-              viewMode === "grid" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"
-            }`}
-          >
-            {paginatedOrders.map((order) => (
-              <OrderCard
-                key={order._id}
-                order={order}
-                onOpenOffers={(ord) => setSelectedOrderForOffers(ord)}
-                onCancelOrder={handleCancelOrder}
-                onRateOrder={setRatingOrder}
-                onConfirm={handleConfirm}
-                onReport={setReportingOrder}
-              />
-            ))}
-          </div>
-        )}
+        }
 
         <OrdersGuaranteePagination
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={setCurrentPage}
           showingFrom={
-            filteredOrders.length === 0
-              ? 0
-              : (currentPage - 1) * ITEMS_PER_PAGE + 1
+          filteredOrders.length === 0 ?
+          0 :
+          (currentPage - 1) * ITEMS_PER_PAGE + 1
           }
           showingTo={Math.min(
             currentPage * ITEMS_PER_PAGE,
@@ -245,27 +245,27 @@ const MyOrdersMain = () => {
         acceptingOfferId={acceptingOfferId}
       />
 
-      {ratingOrder && (
-        <ReviewFormModal
-          order={ratingOrder}
-          onClose={() => setRatingOrder(null)}
-          onDone={handleReviewDone}
-        />
-      )}
+      {ratingOrder &&
+      <ReviewFormModal
+        order={ratingOrder}
+        onClose={() => setRatingOrder(null)}
+        onDone={handleReviewDone}
+      />
+      }
 
-      {reportingOrder && (
-        <OpenDisputeModal
-          order={reportingOrder}
-          onClose={() => setReportingOrder(null)}
-          onDone={(message) => {
-            setReportingOrder(null);
-            flash(message);
-            reload();
-          }}
-        />
-      )}
-    </div>
-  );
+      {reportingOrder &&
+      <OpenDisputeModal
+        order={reportingOrder}
+        onClose={() => setReportingOrder(null)}
+        onDone={(message) => {
+          setReportingOrder(null);
+          flash(message);
+          reload();
+        }}
+      />
+      }
+    </div>);
+
 };
 
 export default MyOrdersMain;

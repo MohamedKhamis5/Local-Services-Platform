@@ -5,10 +5,10 @@ import {
   LuCircleCheckBig,
   LuImages,
   LuEye,
-  LuBadgeCheck,
-} from "react-icons/lu";
+  LuBadgeCheck } from
+"react-icons/lu";
 
-// كارت إحصائية صغير
+
 const Stat = ({ icon, value, label }) => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 flex items-center gap-3">
@@ -17,23 +17,23 @@ const Stat = ({ icon, value, label }) => {
         <div className="text-2xl font-extrabold text-[#111C2D] dark:text-slate-100">{value}</div>
         <div className="text-[11px] text-slate-600 dark:text-slate-400">{label}</div>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 const iconBox = "w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0";
 
-// الجزء اللي فوق: العنوان + الأزرار + الإحصائيات
+
 const PortfolioHero = ({ stats, onShare }) => {
   return (
-    <div className="rounded-3xl p-8 bg-gradient-to-bl from-sky-100 dark:from-sky-500/15 via-[#F0F3FF] dark:via-slate-900 to-orange-50 dark:to-orange-500/10">
-      <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-8">
-        <div>
+    <div className="min-w-0 rounded-3xl p-4 sm:p-8 bg-gradient-to-bl from-sky-100 dark:from-sky-500/15 via-[#F0F3FF] dark:via-slate-900 to-orange-50 dark:to-orange-500/10">
+      <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-6 sm:mb-8">
+        <div className="min-w-0">
           <span className="inline-flex items-center gap-1 text-[11px] bg-white/70 dark:bg-slate-900/70 text-[#00658f] dark:text-sky-400 px-3 py-1 rounded-full mb-2">
             <LuSparkles />
             واجهة الاحتراف وإثبات الجدارة الميدانية
           </span>
-          <h1 className="text-3xl font-extrabold text-[#111C2D] dark:text-slate-100 mb-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111C2D] dark:text-slate-100 mb-2 break-words">
             معرض الأعمال السابقة والمشاريع المنجزة
           </h1>
           <p className="text-slate-600 dark:text-slate-300 max-w-2xl">
@@ -43,10 +43,10 @@ const PortfolioHero = ({ stats, onShare }) => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex w-full md:w-auto flex-wrap items-center gap-2">
           <a
             href="#upload"
-            className="flex items-center gap-2 bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-md"
+            className="flex min-h-11 flex-1 md:flex-none items-center justify-center gap-2 bg-[#C2410C] hover:bg-[#9A3412] text-white font-bold text-sm px-3 sm:px-5 py-3 rounded-xl shadow-md"
           >
             <LuImagePlus />
             إضافة مشروع / صور جديدة
@@ -85,8 +85,8 @@ const PortfolioHero = ({ stats, onShare }) => {
           label="توثيق قبل / بعد"
         />
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default PortfolioHero;

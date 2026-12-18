@@ -7,7 +7,7 @@ import { api, errorMessage } from "../../lib/api";
 import { STAR_LABELS, REVIEW_CRITERIA } from "../../config/reviews";
 import { orderCode } from "../../lib/orders";
 
-// "أضف تقييمك للخدمة المنفذة" (شاشة 4) — POST /api/reviews (multipart)
+
 export default function ReviewFormModal({ order, onClose, onDone }) {
   const [rating, setRating] = useState(0);
   const [criteria, setCriteria] = useState({ punctuality: 0, quality: 0, value: 0 });
@@ -16,7 +16,7 @@ export default function ReviewFormModal({ order, onClose, onDone }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
-  // تحرير روابط المعاينة عند إغلاق النافذة فقط
+
   const imagesRef = useRef(images);
   useEffect(() => {
     imagesRef.current = images;
@@ -54,17 +54,17 @@ export default function ReviewFormModal({ order, onClose, onDone }) {
         </div>
 
         <div className="text-center space-y-1">
-          <StarRating value={rating} onChange={(v) => { setRating(v); setError(""); }} size="text-4xl" />
+          <StarRating value={rating} onChange={(v) => {setRating(v);setError("");}} size="text-4xl" />
           <p className="text-sm font-bold text-slate-700 dark:text-slate-300 h-5">{rating ? `${STAR_LABELS[rating]} (${rating} من 5)` : "اضغط على النجوم للتقييم"}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {REVIEW_CRITERIA.map((c) => (
-            <div key={c.key} className="rounded-2xl border border-slate-100 dark:border-slate-800 p-3 text-center space-y-1">
+          {REVIEW_CRITERIA.map((c) =>
+          <div key={c.key} className="rounded-2xl border border-slate-100 dark:border-slate-800 p-3 text-center space-y-1">
               <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{c.label}</p>
               <StarRating value={criteria[c.key]} onChange={(v) => setCriteria((s) => ({ ...s, [c.key]: v }))} size="text-base" />
             </div>
-          ))}
+          )}
         </div>
 
         <label className="block">
@@ -95,6 +95,6 @@ export default function ReviewFormModal({ order, onClose, onDone }) {
           {sending ? "جاري الإرسال..." : "إرسال التقييم واعتماد المراجعة"}
         </button>
       </form>
-    </Modal>
-  );
+    </Modal>);
+
 }

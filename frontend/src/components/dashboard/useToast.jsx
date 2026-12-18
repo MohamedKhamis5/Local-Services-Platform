@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-// رسالة قصيرة أسفل الشاشة — const [box, show] = useToast()
+
 const useToast = () => {
   const [msg, setMsg] = useState("");
 
@@ -10,11 +10,11 @@ const useToast = () => {
     setTimeout(() => setMsg(""), 2500);
   };
 
-  const box = msg ? (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-slate-700 text-white text-sm rounded-xl px-5 py-3 z-[70]">
+  const box = msg ?
+  <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-slate-700 text-white text-sm rounded-xl px-5 py-3 z-[70]">
       {msg}
-    </div>
-  ) : null;
+    </div> :
+  null;
 
   return [box, show];
 };

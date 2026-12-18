@@ -25,8 +25,8 @@ const OrderDetailsMain = () => {
     setCanceling(true);
     const res = await api(`/api/orders/${order._id}/cancel`, { method: "PATCH" });
     setCanceling(false);
-    if (res.ok) reload();
-    else setNotice(errorMessage(res, "تعذر إلغاء الطلب"));
+    if (res.ok) reload();else
+    setNotice(errorMessage(res, "تعذر إلغاء الطلب"));
   };
 
   const handleConfirm = async () => {
@@ -49,17 +49,17 @@ const OrderDetailsMain = () => {
         className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 flex items-center justify-center text-sm text-slate-600 dark:text-slate-400"
       >
         جاري تحميل تفاصيل الطلب وعروض الأسعار...
-      </div>
-    );
+      </div>);
+
   }
 
-  // خطأ شبكة أو سيرفر مش معناه إن الطلب مش موجود
+
   if (error && status !== 404 && status !== 400) {
     return (
       <div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 p-6">
         <ErrorState message={error} onRetry={reload} className="max-w-2xl mx-auto mt-10" />
-      </div>
-    );
+      </div>);
+
   }
 
   if (!order) {
@@ -77,8 +77,8 @@ const OrderDetailsMain = () => {
         >
           العودة إلى طلباتي
         </Link>
-      </div>
-    );
+      </div>);
+
   }
 
   return (
@@ -94,11 +94,11 @@ const OrderDetailsMain = () => {
           cancelling={canceling}
         />
 
-        {notice && (
-          <div className="mb-4 bg-sky-50 dark:bg-sky-500/10 text-[#025988] dark:text-sky-400 text-sm font-semibold rounded-2xl px-4 py-3">
+        {notice &&
+        <div className="mb-4 bg-sky-50 dark:bg-sky-500/10 text-[#025988] dark:text-sky-400 text-sm font-semibold rounded-2xl px-4 py-3">
             {notice}
           </div>
-        )}
+        }
 
         <OrderLifecyclePanel
           order={order}
@@ -126,19 +126,19 @@ const OrderDetailsMain = () => {
         </div>
       </div>
 
-      {reporting && (
-        <OpenDisputeModal
-          order={order}
-          onClose={() => setReporting(false)}
-          onDone={(message) => {
-            setReporting(false);
-            setNotice(message);
-            reload();
-          }}
-        />
-      )}
-    </div>
-  );
+      {reporting &&
+      <OpenDisputeModal
+        order={order}
+        onClose={() => setReporting(false)}
+        onDone={(message) => {
+          setReporting(false);
+          setNotice(message);
+          reload();
+        }}
+      />
+      }
+    </div>);
+
 };
 
 export default OrderDetailsMain;

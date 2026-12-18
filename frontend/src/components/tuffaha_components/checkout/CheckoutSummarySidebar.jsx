@@ -4,8 +4,8 @@ import {
   LuLock,
   LuShieldCheck,
   LuHeadset,
-  LuRotateCcw,
-} from "react-icons/lu";
+  LuRotateCcw } from
+"react-icons/lu";
 import { CgProfile } from "react-icons/cg";
 import { WHATSAPP_URL } from "../../../config/contact";
 
@@ -13,14 +13,14 @@ const CheckoutSummarySidebar = ({
   order,
   offer,
   onConfirmBooking,
-  submitting,
+  submitting
 }) => {
   const price = Number(offer.price) || 0;
 
   return (
     <aside dir="rtl" className="space-y-4 lg:sticky lg:top-20">
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs space-y-5">
-        {/* رأس الملخص */}
+        
         <div className="flex items-center justify-between">
           <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
             ملخص الحجز والدفع
@@ -33,20 +33,20 @@ const CheckoutSummarySidebar = ({
           </Link>
         </div>
 
-        {/* بطاقة الفني المختار */}
+        
         <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60 flex items-center gap-3 text-right">
           <div className="relative shrink-0">
-            {offer.craftsmanAvatar ? (
-              <img loading="lazy" decoding="async"
-                src={offer.craftsmanAvatar}
-                alt={offer.craftsmanName}
-                className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
-              />
-            ) : (
-              <div className="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-500/15 text-[#025988] dark:text-sky-400 flex items-center justify-center">
+            {offer.craftsmanAvatar ?
+            <img loading="lazy" decoding="async"
+            src={offer.craftsmanAvatar}
+            alt={offer.craftsmanName}
+            className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
+            /> :
+
+            <div className="w-12 h-12 rounded-xl bg-sky-100 dark:bg-sky-500/15 text-[#025988] dark:text-sky-400 flex items-center justify-center">
                 <CgProfile size={28} />
               </div>
-            )}
+            }
             <FaCheckCircle className="absolute -bottom-1 -right-1 text-sky-500 dark:text-sky-400 bg-white dark:bg-slate-900 rounded-full text-xs" />
           </div>
 
@@ -69,7 +69,7 @@ const CheckoutSummarySidebar = ({
           </div>
         </div>
 
-        {/* الخدمة المطلوبة */}
+        
         <div className="text-right border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="text-[11px] text-slate-600 dark:text-slate-400 mb-1">الخدمة المطلوبة</div>
           <p className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200 leading-snug">
@@ -77,7 +77,7 @@ const CheckoutSummarySidebar = ({
           </p>
         </div>
 
-        {/* تفاصيل التكلفة */}
+        
         <div className="space-y-2.5 text-xs border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="flex items-center justify-between">
             <span className="text-slate-600 dark:text-slate-400">تكلفة وأجور العمل المعتمدة</span>
@@ -99,7 +99,7 @@ const CheckoutSummarySidebar = ({
           </div>
         </div>
 
-        {/* الإجمالي المستحق */}
+        
         <div className="flex items-center justify-between">
           <div className="text-right">
             <div className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
@@ -115,7 +115,7 @@ const CheckoutSummarySidebar = ({
           </div>
         </div>
 
-        {/* زر تأكيد الحجز والدفع الآمن */}
+        
         <button
           type="button"
           disabled={submitting}
@@ -124,13 +124,13 @@ const CheckoutSummarySidebar = ({
         >
           <LuLock className="text-base" />
           <span>
-            {submitting
-              ? "جاري تأكيد الحجز..."
-              : `تأكيد الحجز والدفع الآمن (${price} ج.م)`}
+            {submitting ?
+            "جاري تأكيد الحجز..." :
+            `تأكيد الحجز والدفع الآمن (${price} ج.م)`}
           </span>
         </button>
 
-        {/* شارات الأمان أسفل الزر */}
+        
         <ul className="space-y-2 pt-1 text-[11px] text-slate-600 dark:text-slate-400">
           <li className="flex items-center gap-2">
             <LuShieldCheck className="text-emerald-600 dark:text-emerald-400 text-sm shrink-0" />
@@ -147,7 +147,7 @@ const CheckoutSummarySidebar = ({
         </ul>
       </div>
 
-      {/* بطاقة المساعدة السفلية */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-4 shadow-2xs flex items-center justify-between gap-3">
         <div className="text-right">
           <div className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
@@ -168,8 +168,8 @@ const CheckoutSummarySidebar = ({
           <LuHeadset className="text-lg" />
         </a>
       </div>
-    </aside>
-  );
+    </aside>);
+
 };
 
 export default CheckoutSummarySidebar;

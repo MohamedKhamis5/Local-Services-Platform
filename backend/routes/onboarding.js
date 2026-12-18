@@ -1,6 +1,6 @@
-// معالج اعتماد المهني (شاشة 6) + الوثائق الخاصة (قرار 15: صورة الهوية فقط بدون رقم)
-// ⚠️ الوثائق تُحفظ في private/documents ولا تُخدم من /uploads العام —
-// تُقرأ فقط عبر endpoints محمية لصاحبها وللأدمن
+
+
+
 const router = require("express").Router();
 const path = require("path");
 const fs = require("fs");
@@ -18,18 +18,18 @@ const DOC_EXT = { "image/jpeg": ".jpg", "image/png": ".png", "application/pdf": 
 const uploadDoc = multer({
   storage: multer.diskStorage({
     destination: (req, file, cb) => cb(null, DOCS_DIR),
-    filename: (req, file, cb) => cb(null, `${crypto.randomUUID()}${DOC_EXT[file.mimetype]}`),
+    filename: (req, file, cb) => cb(null, `${crypto.randomUUID()}${DOC_EXT[file.mimetype]}`)
   }),
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (req, file, cb) =>
-    DOC_EXT[file.mimetype] ? cb(null, true) : cb(httpError(400, "مسموح بملفات PNG أو JPG أو PDF فقط")),
+  DOC_EXT[file.mimetype] ? cb(null, true) : cb(httpError(400, "مسموح بملفات PNG أو JPG أو PDF فقط"))
 });
 
 const removeDoc = (doc) => {
   if (doc?.path) fs.unlink(path.join(DOCS_DIR, path.basename(doc.path)), () => {});
 };
 
-// يرسل الوثيقة كملف (inline) بعد التحقق من الصلاحية
+
 const sendDoc = (res, doc) => {
   if (!doc?.path) throw httpError(404, "لم يتم رفع هذه الوثيقة");
   const file = path.join(DOCS_DIR, path.basename(doc.path));
@@ -42,14 +42,14 @@ const sendDoc = (res, doc) => {
 
 const proOnly = [authmiddleware, requireRole("pro")];
 
-// ================= حالة المعالج =================
+
 const sections = (u) => ({
   specialty: Boolean(u.mainCategory) && u.subSpecialties.length > 0,
   experience: u.experienceYears > 0 && u.inspectionFee >= 0 && u.serviceAreas.length > 0,
-  documents: Boolean(u.documents?.idCard?.path),
+  documents: Boolean(u.documents?.idCard?.path)
 });
 
-const docView = (d) => (d?.path ? { name: d.name, mime: d.mime, uploadedAt: d.uploadedAt } : null);
+const docView = (d) => d?.path ? { name: d.name, mime: d.mime, uploadedAt: d.uploadedAt } : null;
 
 const onboardingView = (u) => {
   const done = sections(u);
@@ -61,8 +61,8 @@ const onboardingView = (u) => {
     statusReason: u.statusReason || "",
     step: u.onboardingStep || 1,
     sections: done,
-    // 4 خطوات: الأقسام الثلاثة + الإرسال
-    percent: Math.round(((doneCount + (finished ? 1 : 0)) / 4) * 100),
+
+    percent: Math.round((doneCount + (finished ? 1 : 0)) / 4 * 100),
     data: {
       mainCategory: u.mainCategory || "",
       subSpecialties: u.subSpecialties || [],
@@ -71,12 +71,12 @@ const onboardingView = (u) => {
       city: u.city || "",
       serviceAreas: u.serviceAreas || [],
       headline: u.headline || "",
-      bio: u.bio || "",
+      bio: u.bio || ""
     },
     documents: { idCard: docView(u.documents?.idCard), license: docView(u.documents?.license) },
     termsAccepted: Boolean(u.termsAcceptedAt),
     submittedAt: u.submittedAt || null,
-    goldBadge: Boolean(u.goldBadge),
+    goldBadge: Boolean(u.goldBadge)
   };
 };
 
@@ -86,7 +86,7 @@ router.get("/api/pro/onboarding", ...proOnly, async (req, res) => {
   res.json(onboardingView(req.currentUser));
 });
 
-// حفظ خطوة / مسودة — كل الحقول اختيارية (حفظ جزئي)
+
 router.patch("/api/pro/onboarding", ...proOnly, async (req, res) => {
   const u = req.currentUser;
   if (locked(u)) throw httpError(409, "طلبك قيد المراجعة حاليًا، لا يمكن التعديل حتى يرد فريق مهارتي");
@@ -94,7 +94,7 @@ router.patch("/api/pro/onboarding", ...proOnly, async (req, res) => {
 
   if (b.mainCategory !== undefined) {
     if (!CATEGORY_KEYS.includes(b.mainCategory)) throw httpError(400, "اختر المجال المهني من القائمة");
-    // المسمى اللي بيظهر مع العروض وفي لوحة الأدمن يتبع المجال المختار
+
     if (!u.specialty || u.mainCategory !== b.mainCategory) u.specialty = CATEGORIES[b.mainCategory];
     u.mainCategory = b.mainCategory;
   }
@@ -133,7 +133,7 @@ router.patch("/api/pro/onboarding", ...proOnly, async (req, res) => {
   res.json({ message: "تم الحفظ", onboarding: onboardingView(u) });
 });
 
-// رفع وثيقة (multipart: type=idCard|license, file)
+
 router.post("/api/pro/documents", ...proOnly, uploadDoc.single("file"), async (req, res) => {
   const u = req.currentUser;
   const type = req.body.type;
@@ -145,13 +145,13 @@ router.post("/api/pro/documents", ...proOnly, uploadDoc.single("file"), async (r
     if (req.file) fs.unlink(req.file.path, () => {});
     throw err;
   }
-  // نسخة من المسار القديم قبل التعديل (الكائن نفسه بيتحدث بعد set)
+
   const oldPath = u.documents?.[type]?.path;
   u.set(`documents.${type}`, {
     path: req.file.filename,
     name: String(req.file.originalname || "document").slice(0, 120),
     mime: req.file.mimetype,
-    uploadedAt: new Date(),
+    uploadedAt: new Date()
   });
   if (!u.onboardingStatus) u.onboardingStatus = "draft";
   await u.save();
@@ -171,13 +171,13 @@ router.delete("/api/pro/documents/:type", ...proOnly, async (req, res) => {
   res.json({ message: "تم حذف الملف", onboarding: onboardingView(u) });
 });
 
-// صاحب الوثيقة يعرضها
+
 router.get("/api/pro/documents/:type", ...proOnly, async (req, res) => {
   if (!DOC_TYPES.includes(req.params.type)) throw httpError(400, "نوع الوثيقة غير صالح");
   sendDoc(res, req.currentUser.documents?.[req.params.type]);
 });
 
-// إرسال للمراجعة
+
 router.post("/api/pro/onboarding/submit", ...proOnly, async (req, res) => {
   const u = req.currentUser;
   if (locked(u)) throw httpError(409, "طلبك مُرسل بالفعل وقيد المراجعة");
@@ -190,20 +190,20 @@ router.post("/api/pro/onboarding/submit", ...proOnly, async (req, res) => {
   u.termsAcceptedAt = new Date();
   u.submittedAt = new Date();
   u.onboardingStep = 4;
-  // مهني معتمد من قبل (حساب قديم) ← تحديث بياناته يكفي
+
   u.onboardingStatus = ["active", "warning"].includes(u.status) ? "approved" : "submitted";
   if (u.onboardingStatus === "submitted") u.statusReason = "";
   await u.save();
   res.json({
     message:
-      u.onboardingStatus === "approved"
-        ? "تم تحديث ملفك المهني"
-        : "تم إرسال طلبك للمراجعة، هيتم الرد خلال 24–48 ساعة",
-    onboarding: onboardingView(u),
+    u.onboardingStatus === "approved" ?
+    "تم تحديث ملفك المهني" :
+    "تم إرسال طلبك للمراجعة، هيتم الرد خلال 24–48 ساعة",
+    onboarding: onboardingView(u)
   });
 });
 
-// ================= الأدمن =================
+
 router.get("/api/admin/users/:id/documents/:type", authmiddleware, requireRole("admin"), async (req, res) => {
   if (!isValidId(req.params.id)) throw httpError(400, "معرف المستخدم غير صالح");
   if (!DOC_TYPES.includes(req.params.type)) throw httpError(400, "نوع الوثيقة غير صالح");

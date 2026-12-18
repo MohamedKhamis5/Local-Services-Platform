@@ -8,42 +8,42 @@ import {
   LuLock,
   LuCreditCard,
   LuWallet,
-  LuCheck,
-} from "react-icons/lu";
+  LuCheck } from
+"react-icons/lu";
 
 import { PAYMENT_METHODS } from "../../../config/locale";
 
-// طرق الدفع المصرية (قرار 5: محاكاة — الإلكتروني يُحجز بضمان مهارتي)
+
 const paymentMethods = [
-  {
-    key: "meeza",
-    title: PAYMENT_METHODS.meeza,
-    subtitle: "الدفع الفوري الآمن",
-    badge: "ميزة",
-    icon: <LuCreditCard className="text-lg text-[#025988] dark:text-sky-400" />,
-  },
-  {
-    key: "card",
-    title: PAYMENT_METHODS.card,
-    subtitle: "Visa / Mastercard",
-    badge: "VISA",
-    icon: <LuCreditCard className="text-lg text-slate-600 dark:text-slate-300" />,
-  },
-  {
-    key: "wallet",
-    title: PAYMENT_METHODS.wallet,
-    subtitle: "فودافون كاش / اتصالات كاش / إنستاباي",
-    badge: "محفظة",
-    icon: <LuWallet className="text-lg text-slate-600 dark:text-slate-300" />,
-  },
-  {
-    key: "cash",
-    title: PAYMENT_METHODS.cash,
-    subtitle: "نقدًا للفني بعد الانتهاء",
-    badge: "نقدي",
-    icon: <LuWallet className="text-lg text-slate-600 dark:text-slate-300" />,
-  },
-];
+{
+  key: "meeza",
+  title: PAYMENT_METHODS.meeza,
+  subtitle: "الدفع الفوري الآمن",
+  badge: "ميزة",
+  icon: <LuCreditCard className="text-lg text-[#025988] dark:text-sky-400" />
+},
+{
+  key: "card",
+  title: PAYMENT_METHODS.card,
+  subtitle: "Visa / Mastercard",
+  badge: "VISA",
+  icon: <LuCreditCard className="text-lg text-slate-600 dark:text-slate-300" />
+},
+{
+  key: "wallet",
+  title: PAYMENT_METHODS.wallet,
+  subtitle: "فودافون كاش / اتصالات كاش / إنستاباي",
+  badge: "محفظة",
+  icon: <LuWallet className="text-lg text-slate-600 dark:text-slate-300" />
+},
+{
+  key: "cash",
+  title: PAYMENT_METHODS.cash,
+  subtitle: "نقدًا للفني بعد الانتهاء",
+  badge: "نقدي",
+  icon: <LuWallet className="text-lg text-slate-600 dark:text-slate-300" />
+}];
+
 
 const CheckoutFormColumn = ({
   visitDate,
@@ -55,23 +55,23 @@ const CheckoutFormColumn = ({
   location,
   setLocation,
   paymentMethod,
-  setPaymentMethod,
+  setPaymentMethod
 }) => {
   const [editingTime, setEditingTime] = useState(false);
   const [editingAddress, setEditingAddress] = useState(false);
 
-  const formattedDate = visitDate
-    ? new Date(visitDate).toLocaleDateString("ar-EG", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
-    : "اليوم";
+  const formattedDate = visitDate ?
+  new Date(visitDate).toLocaleDateString("ar-EG", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }) :
+  "اليوم";
 
   return (
     <div dir="rtl" className="space-y-6">
-      {/* 1. تفاصيل الموعد والوصول */}
+      
       <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ const CheckoutFormColumn = ({
           </span>
         </div>
 
-        {/* بطاقة عرض الموعد المحدد */}
+        
         <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-right">
             <div className="w-12 h-12 rounded-2xl bg-[#025988] dark:bg-[#0077a8] text-white flex flex-col items-center justify-center shrink-0">
@@ -113,34 +113,34 @@ const CheckoutFormColumn = ({
           </button>
         </div>
 
-        {editingTime && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-sky-50/50 dark:bg-sky-500/10 border border-sky-100 dark:border-sky-500/25">
+        {editingTime &&
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-sky-50/50 dark:bg-sky-500/10 border border-sky-100 dark:border-sky-500/25">
             <div>
               <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                 تاريخ الزيارة
               </label>
               <input aria-label="تاريخ الزيارة"
-                type="date"
-                value={visitDate}
-                onChange={(e) => setVisitDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
-              />
+            type="date"
+            value={visitDate}
+            onChange={(e) => setVisitDate(e.target.value)}
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
+            />
             </div>
             <div>
               <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
                 الفترة الزمنية
               </label>
               <input aria-label="الفترة الزمنية"
-                type="text"
-                value={visitTime}
-                onChange={(e) => setVisitTime(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
-              />
+            type="text"
+            value={visitTime}
+            onChange={(e) => setVisitTime(e.target.value)}
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
+            />
             </div>
           </div>
-        )}
+        }
 
-        {/* تنبيه فترة السماح */}
+        
         <div className="p-3 rounded-xl bg-sky-50/60 dark:bg-sky-500/10 border border-sky-100 dark:border-sky-500/25 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
           <LuInfo className="text-[#0284c7] dark:text-sky-400 text-base shrink-0" />
           <span>
@@ -149,7 +149,7 @@ const CheckoutFormColumn = ({
           </span>
         </div>
 
-        {/* تعليمات إضافية للفني */}
+        
         <div className="text-right">
           <div className="flex items-center justify-between mb-1.5">
             <label className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
@@ -158,16 +158,16 @@ const CheckoutFormColumn = ({
             <span className="text-[11px] text-slate-600 dark:text-slate-400">اختياري</span>
           </div>
           <textarea aria-label="تعليمات إضافية للفني عند الوصول"
-            rows={2}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            placeholder="مثال: رقم المبنى، الدور، رمز البوابة الإلكترونية، أو الاتصال قبل الوصول..."
-            className="w-full p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/60 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-[#0284c7] dark:focus:border-sky-500 transition"
+          rows={2}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="مثال: رقم المبنى، الدور، رمز البوابة الإلكترونية، أو الاتصال قبل الوصول..."
+          className="w-full p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-800/60 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-[#0284c7] dark:focus:border-sky-500 transition"
           />
         </div>
       </section>
 
-      {/* 2. موقع الصيانة وتأكيد العنوان */}
+      
       <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -195,19 +195,19 @@ const CheckoutFormColumn = ({
               <span className="text-[11px] text-slate-600 dark:text-slate-400">معتمد للزيارة</span>
             </div>
 
-            {editingAddress ? (
-              <input
-                aria-label="عنوان الزيارة"
-                type="text"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0284c7] dark:focus:border-sky-500"
-              />
-            ) : (
-              <p className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
+            {editingAddress ?
+            <input
+              aria-label="عنوان الزيارة"
+              type="text"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#0284c7] dark:focus:border-sky-500"
+            /> :
+
+            <p className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
                 {location}
               </p>
-            )}
+            }
 
             <p className="text-xs text-slate-600 dark:text-slate-400">
               سيتم إرسال الموقع الدقيق للفني فور إتمام تأكيد الحجز.
@@ -227,7 +227,7 @@ const CheckoutFormColumn = ({
         </div>
       </section>
 
-      {/* 3. طريقة الدفع والضمان المالي */}
+      
       <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -243,7 +243,7 @@ const CheckoutFormColumn = ({
           </span>
         </div>
 
-        {/* صندوق نظام الدفع المحفوظ */}
+        
         <div className="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-500/10 border border-sky-100 dark:border-sky-500/25 flex items-start gap-3 text-right">
           <div className="w-9 h-9 rounded-xl bg-[#0284c7] text-white flex items-center justify-center shrink-0 mt-0.5">
             <LuShieldCheck className="text-lg" />
@@ -259,7 +259,7 @@ const CheckoutFormColumn = ({
           </div>
         </div>
 
-        {/* شبكة خيارات الدفع */}
+        
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {paymentMethods.map((method) => {
             const selected = paymentMethod === method.key;
@@ -269,10 +269,10 @@ const CheckoutFormColumn = ({
                 type="button"
                 onClick={() => setPaymentMethod(method.key)}
                 className={`p-3.5 rounded-2xl border text-right transition cursor-pointer flex items-center justify-between gap-3 ${
-                  selected
-                    ? "bg-sky-50/70 dark:bg-sky-500/10 border-2 border-[#0284c7] dark:border-sky-500"
-                    : "bg-slate-50/60 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-700"
-                }`}
+                selected ?
+                "bg-sky-50/70 dark:bg-sky-500/10 border-2 border-[#0284c7] dark:border-sky-500" :
+                "bg-slate-50/60 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-700"}`
+                }
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 flex items-center justify-center shrink-0">
@@ -290,20 +290,20 @@ const CheckoutFormColumn = ({
 
                 <span
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
-                    selected
-                      ? "bg-[#0369a1] text-white"
-                      : "border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"
-                  }`}
+                  selected ?
+                  "bg-[#0369a1] text-white" :
+                  "border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"}`
+                  }
                 >
                   {selected && <LuCheck className="text-xs" />}
                 </span>
-              </button>
-            );
+              </button>);
+
           })}
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 };
 
 export default CheckoutFormColumn;

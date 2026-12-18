@@ -1,4 +1,4 @@
-// تنسيق أرقام وقيم لوحة الأدمن
+
 const num = (v) => {
   if (v === undefined || v === null || v === "") return "-";
 

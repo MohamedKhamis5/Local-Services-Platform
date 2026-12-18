@@ -6,57 +6,57 @@ import {
   LuShieldCheck,
   LuHeadset,
   LuPhone,
-  LuInfo,
-} from "react-icons/lu";
+  LuInfo } from
+"react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa";
 import { PHONE_URL, WHATSAPP_URL } from "../../../config/contact";
 
 const OrderDetailsSidebar = ({ order, offersCount }) => {
   const status = order.status || "open";
 
-  // تحديد حالة كل خطوة في الجدول الزمني بناءً على حالة الطلب الفعلية
+
   const steps = [
-    {
-      title: "1. تم نشر الطلب بنجاح",
-      subtitle: "تم التحقق من البيانات ونشر الطلب للفنيين",
-      state: "done",
-    },
-    {
-      title: "2. استقبال العروض",
-      subtitle:
-        status === "open"
-          ? `تم استلام ${offersCount} عروض منافسة حتى الآن`
-          : `تم اختيار عرض ${order.technicianName || "الفني"}`,
-      state: status === "open" ? "active" : "done",
-      badge: status === "open" ? "المرحلة الحالية" : null,
-    },
-    {
-      title: "3. حضور الفني وفحص العطل",
-      subtitle:
-        status === "scheduled" || status === "in_progress"
-          ? `الفني المعتمد: ${order.technicianName || "مجدول"}`
-          : "تحديد موعد الزيارة وبدء التنفيذ",
-      state:
-        status === "completed"
-          ? "done"
-          : status === "scheduled" || status === "in_progress"
-          ? "active"
-          : "pending",
-      badge:
-        status === "scheduled" || status === "in_progress"
-          ? "المرحلة الحالية"
-          : null,
-    },
-    {
-      title: "4. تأكيد الإنجاز وتحرير المبلغ",
-      subtitle: "يتم الدفع للفني بعد رضاك وتفعيل الضمان",
-      state: status === "completed" ? "done" : "pending",
-    },
-  ];
+  {
+    title: "1. تم نشر الطلب بنجاح",
+    subtitle: "تم التحقق من البيانات ونشر الطلب للفنيين",
+    state: "done"
+  },
+  {
+    title: "2. استقبال العروض",
+    subtitle:
+    status === "open" ?
+    `تم استلام ${offersCount} عروض منافسة حتى الآن` :
+    `تم اختيار عرض ${order.technicianName || "الفني"}`,
+    state: status === "open" ? "active" : "done",
+    badge: status === "open" ? "المرحلة الحالية" : null
+  },
+  {
+    title: "3. حضور الفني وفحص العطل",
+    subtitle:
+    status === "scheduled" || status === "in_progress" ?
+    `الفني المعتمد: ${order.technicianName || "مجدول"}` :
+    "تحديد موعد الزيارة وبدء التنفيذ",
+    state:
+    status === "completed" ?
+    "done" :
+    status === "scheduled" || status === "in_progress" ?
+    "active" :
+    "pending",
+    badge:
+    status === "scheduled" || status === "in_progress" ?
+    "المرحلة الحالية" :
+    null
+  },
+  {
+    title: "4. تأكيد الإنجاز وتحرير المبلغ",
+    subtitle: "يتم الدفع للفني بعد رضاك وتفعيل الضمان",
+    state: status === "completed" ? "done" : "pending"
+  }];
+
 
   return (
     <aside dir="rtl" className="space-y-6 lg:sticky lg:top-20">
-      {/* 1. حالة الطلب والجدول الزمني */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs text-right">
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
@@ -66,52 +66,52 @@ const OrderDetailsSidebar = ({ order, offersCount }) => {
         </div>
 
         <div className="space-y-5 relative before:content-[''] before:absolute before:top-3 before:bottom-3 before:right-3.5 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-700">
-          {steps.map((step, idx) => (
-            <div key={idx} className="relative flex items-start gap-3.5 pr-0.5">
-              {/* دائرة الحالة */}
-              {step.state === "done" && (
-                <span className="relative z-10 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+          {steps.map((step, idx) =>
+          <div key={idx} className="relative flex items-start gap-3.5 pr-0.5">
+              
+              {step.state === "done" &&
+            <span className="relative z-10 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
                   <LuCheck className="text-xs stroke-[3]" />
                 </span>
-              )}
-              {step.state === "active" && (
-                <span className="relative z-10 w-6 h-6 rounded-full bg-[#0369a1] text-white flex items-center justify-center shrink-0 mt-0.5 ring-4 ring-sky-100 dark:ring-sky-500/25">
+            }
+              {step.state === "active" &&
+            <span className="relative z-10 w-6 h-6 rounded-full bg-[#0369a1] text-white flex items-center justify-center shrink-0 mt-0.5 ring-4 ring-sky-100 dark:ring-sky-500/25">
                   <span className="w-2 h-2 rounded-full bg-white dark:bg-slate-900" />
                 </span>
-              )}
-              {step.state === "pending" && (
-                <span className="relative z-10 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 mt-0.5" />
-              )}
+            }
+              {step.state === "pending" &&
+            <span className="relative z-10 w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 mt-0.5" />
+            }
 
               <div className="flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3
-                    className={`text-xs sm:text-sm font-extrabold ${
-                      step.state === "pending"
-                        ? "text-slate-600 dark:text-slate-400"
-                        : step.state === "active"
-                        ? "text-[#025988] dark:text-sky-400"
-                        : "text-slate-900 dark:text-slate-100"
-                    }`}
-                  >
+                  className={`text-xs sm:text-sm font-extrabold ${
+                  step.state === "pending" ?
+                  "text-slate-600 dark:text-slate-400" :
+                  step.state === "active" ?
+                  "text-[#025988] dark:text-sky-400" :
+                  "text-slate-900 dark:text-slate-100"}`
+                  }
+                >
                     {step.title}
                   </h3>
-                  {step.badge && (
-                    <span className="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-500/15 text-[#025988] dark:text-sky-400 text-[10px] font-bold">
+                  {step.badge &&
+                <span className="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-500/15 text-[#025988] dark:text-sky-400 text-[10px] font-bold">
                       {step.badge}
                     </span>
-                  )}
+                }
                 </div>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
                   {step.subtitle}
                 </p>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
-      {/* 2. موقع الصيانة المحدد */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-6 shadow-xs text-right space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ const OrderDetailsSidebar = ({ order, offersCount }) => {
           </Link>
         </div>
 
-        {/* خريطة مصغرة */}
+        
         <div className="relative h-28 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-gradient-to-l from-sky-100/70 dark:from-sky-500/15 via-slate-100 dark:via-slate-800 to-emerald-50/70 dark:to-emerald-500/10 flex flex-col items-center justify-center p-3 text-center">
           <div className="w-8 h-8 rounded-full bg-[#025988] dark:bg-[#0077a8] text-white flex items-center justify-center shadow-sm mb-1">
             <LuMapPin className="text-base" />
@@ -147,7 +147,7 @@ const OrderDetailsSidebar = ({ order, offersCount }) => {
         </div>
       </div>
 
-      {/* 3. ضمان حماية العميل 100% */}
+      
       <div className="rounded-3xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/25 p-6 shadow-xs text-right space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="w-10 h-10 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
@@ -178,7 +178,7 @@ const OrderDetailsSidebar = ({ order, offersCount }) => {
         </div>
       </div>
 
-      {/* 4. هل تحتاج مساعدة عاجلة؟ */}
+      
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-5 shadow-xs text-right space-y-3">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-500/10 text-[#ff6b00] flex items-center justify-center shrink-0">
@@ -214,8 +214,8 @@ const OrderDetailsSidebar = ({ order, offersCount }) => {
           </a>
         </div>
       </div>
-    </aside>
-  );
+    </aside>);
+
 };
 
 export default OrderDetailsSidebar;

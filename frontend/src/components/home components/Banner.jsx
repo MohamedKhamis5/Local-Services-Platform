@@ -5,25 +5,25 @@ import SearchBar from "./SearchBar";
 
 const num = (n) => Number(n).toLocaleString("ar-EG");
 
-// Hero الرئيسية — مؤشرات الثقة من GET /api/stats/public
+
 const Banner = ({ stats, loading }) => {
   const indicators = [
-    {
-      icon: <FaUserFriends className="text-[#006591] dark:text-sky-400" size={18} />,
-      value: stats?.providers ? `+${num(stats.providers)}` : null,
-      text: "مهني معتمد ومفحوص",
-    },
-    {
-      icon: <FaStar color="#FD761A" size={18} />,
-      value: stats?.satisfaction != null ? `${num(stats.satisfaction)}%` : null,
-      text: "معدل رضا العملاء",
-    },
-    {
-      icon: <MdOutlineVerifiedUser className="text-[#006591] dark:text-sky-400" size={18} />,
-      value: "ضمان مهارتي",
-      text: "لمدة 30 يومًا على العمل",
-    },
-  ];
+  {
+    icon: <FaUserFriends className="text-[#006591] dark:text-sky-400" size={18} />,
+    value: stats?.providers ? `+${num(stats.providers)}` : null,
+    text: "مهني معتمد ومفحوص"
+  },
+  {
+    icon: <FaStar color="#FD761A" size={18} />,
+    value: stats?.satisfaction != null ? `${num(stats.satisfaction)}%` : null,
+    text: "معدل رضا العملاء"
+  },
+  {
+    icon: <MdOutlineVerifiedUser className="text-[#006591] dark:text-sky-400" size={18} />,
+    value: "ضمان مهارتي",
+    text: "لمدة 30 يومًا على العمل"
+  }];
+
 
   return (
     <section className="bg-[#F0F3FF] dark:bg-slate-900/50 w-full px-4 py-10 lg:py-16">
@@ -46,21 +46,21 @@ const Banner = ({ stats, loading }) => {
         <SearchBar />
 
         <ul className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 lg:gap-10">
-          {indicators.map((it) => (
-            <li key={it.text} className="flex gap-2 items-center">
+          {indicators.map((it) =>
+          <li key={it.text} className="flex gap-2 items-center">
               {it.icon}
-              {it.value ? (
-                <span className="text-[#111C2D] dark:text-slate-100 text-base font-extrabold">{it.value}</span>
-              ) : (
-                loading && <span className="w-10 h-4 rounded bg-slate-200 dark:bg-slate-700 animate-pulse" aria-hidden="true" />
-              )}
+              {it.value ?
+            <span className="text-[#111C2D] dark:text-slate-100 text-base font-extrabold">{it.value}</span> :
+
+            loading && <span className="w-10 h-4 rounded bg-slate-200 dark:bg-slate-700 animate-pulse" aria-hidden="true" />
+            }
               <span className="text-[#3E4850] dark:text-slate-400 text-sm">{it.text}</span>
             </li>
-          ))}
+          )}
         </ul>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default Banner;

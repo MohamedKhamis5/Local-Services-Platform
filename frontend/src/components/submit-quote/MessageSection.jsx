@@ -1,9 +1,9 @@
 import { LuSparkles, LuImagePlus, LuX } from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 
-const MAX_SIZE = 5 * 1024 * 1024; // 5 ميجا
+const MAX_SIZE = 5 * 1024 * 1024;
 
-// القسم 4: رسالة العرض والصور
+
 const MessageSection = ({ form, onChange, template, maxImages = 3 }) => {
   const addImages = (e) => {
     const files = Array.from(e.target.files);
@@ -19,7 +19,7 @@ const MessageSection = ({ form, onChange, template, maxImages = 3 }) => {
 
     const newImages = good.slice(0, Math.max(0, room)).map((f) => ({
       file: f,
-      url: URL.createObjectURL(f),
+      url: URL.createObjectURL(f)
     }));
 
     onChange("images", form.images.concat(newImages));
@@ -35,14 +35,14 @@ const MessageSection = ({ form, onChange, template, maxImages = 3 }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-6">
+    <div className="min-w-0 bg-white dark:bg-slate-900 rounded-3xl shadow-sm p-4 sm:p-6">
       <SectionTitle
         num="4"
         title="تفاصيل العرض وملاحظاتك للعميل"
         subtitle="اشرح ما يشمله عرضك بالتفصيل لكسب ثقة العميل"
       />
 
-      <div className="flex justify-between items-center mb-1.5">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-1.5">
         <label className="text-sm font-bold text-slate-800 dark:text-slate-200">
           رسالة العرض الفنية <span className="text-red-500 dark:text-red-400">*</span>
         </label>
@@ -57,14 +57,14 @@ const MessageSection = ({ form, onChange, template, maxImages = 3 }) => {
       </div>
 
       <textarea aria-label="رسالة العرض الفنية"
-        rows="5"
-        value={form.message}
-        onChange={(e) => onChange("message", e.target.value)}
-        placeholder="اكتب تفاصيل عرضك للعميل..."
-        className="w-full bg-[#F0F3FF] dark:bg-slate-800 rounded-xl p-4 text-sm leading-7 outline-none resize-none"
+      rows="5"
+      value={form.message}
+      onChange={(e) => onChange("message", e.target.value)}
+      placeholder="اكتب تفاصيل عرضك للعميل..."
+      className="w-full bg-[#F0F3FF] dark:bg-slate-800 rounded-xl p-4 text-sm leading-7 outline-none resize-none"
       ></textarea>
 
-      <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-400 mt-1 mb-5">
+      <div className="flex flex-wrap justify-between gap-1 text-[11px] text-slate-600 dark:text-slate-400 mt-1 mb-5">
         <span>يساعد الوصف الشفاف على زيادة فرص اختيارك كحرفي مفضل</span>
         <span>{form.message.length} حرفا</span>
       </div>
@@ -76,8 +76,8 @@ const MessageSection = ({ form, onChange, template, maxImages = 3 }) => {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         <label
           className={
-            "h-28 bg-[#F0F3FF] dark:bg-slate-800 rounded-xl flex flex-col items-center justify-center gap-1 " +
-            (form.images.length >= maxImages ? "opacity-50 pointer-events-none" : "cursor-pointer hover:bg-sky-50 dark:hover:bg-sky-500/20")
+          "h-28 bg-[#F0F3FF] dark:bg-slate-800 rounded-xl flex flex-col items-center justify-center gap-1 " + (
+          form.images.length >= maxImages ? "opacity-50 pointer-events-none" : "cursor-pointer hover:bg-sky-50 dark:hover:bg-sky-500/20")
           }
         >
           <LuImagePlus className="text-2xl text-slate-600 dark:text-slate-300" />
@@ -94,21 +94,21 @@ const MessageSection = ({ form, onChange, template, maxImages = 3 }) => {
           />
         </label>
 
-        {form.images.map((img) => (
-          <div key={img.url} className="relative h-28">
+        {form.images.map((img) =>
+        <div key={img.url} className="relative h-28">
             <img loading="lazy" decoding="async" src={img.url} alt="صورة عمل سابق" className="w-full h-full rounded-xl object-cover" />
             <button
-              type="button"
-              onClick={() => removeImage(img.url)}
-              className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 flex items-center justify-center cursor-pointer"
-            >
+            type="button"
+            onClick={() => removeImage(img.url)}
+            className="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 flex items-center justify-center cursor-pointer"
+          >
               <LuX />
             </button>
           </div>
-        ))}
+        )}
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default MessageSection;

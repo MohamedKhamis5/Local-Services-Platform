@@ -1,4 +1,4 @@
-// بيانات عامة ثابتة يقرأها الفرونت (مصدر واحد للتصنيفات والمدن وطرق الدفع)
+
 const router = require("express").Router();
 const {
   CURRENCY,
@@ -8,7 +8,7 @@ const {
   PAYMENT_METHODS,
   PLATFORM_FEE_PERCENT,
   DAILY_OFFERS_LIMIT,
-  DISPUTE_WINDOW_DAYS,
+  DISPUTE_WINDOW_DAYS
 } = require("../config/locale");
 
 router.get("/api/categories", (req, res) => {
@@ -24,7 +24,7 @@ router.get("/api/config", (req, res) => {
     paymentMethods: PAYMENT_METHODS,
     platformFeePercent: PLATFORM_FEE_PERCENT,
     dailyOffersLimit: DAILY_OFFERS_LIMIT,
-    disputeWindowDays: DISPUTE_WINDOW_DAYS,
+    disputeWindowDays: DISPUTE_WINDOW_DAYS
   });
 });
 

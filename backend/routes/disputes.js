@@ -1,4 +1,4 @@
-// النزاعات: العميل يفتح بلاغًا، المهني يرد، الأدمن يحكم في المبلغ المحجوز
+
 const router = require("express").Router();
 const { userModel, serviceModel, offerModel, disputeModel } = require("../db/db");
 const {
@@ -11,7 +11,7 @@ const {
   requireRole,
   orderCode,
   formatDuration,
-  fullName,
+  fullName
 } = require("../lib/common");
 const { CURRENCY, CATEGORIES } = require("../config/locale");
 const { disputeWindowOpen } = require("./orders");
@@ -21,22 +21,22 @@ const CATEGORY_LABELS = {
   no_show: "تأخر أو عدم الحضور",
   parts_cost: "خلاف على تكلفة قطع الغيار",
   deposit_refund: "طلب استرداد العربون",
-  other: "مشكلة أخرى",
+  other: "مشكلة أخرى"
 };
 const STATUS_LABELS = {
   open: "جديد",
   investigating: "قيد التحقيق والفحص",
   awaiting_parties: "بانتظار رد الطرفين",
-  resolved: "تم الفصل والإغلاق",
+  resolved: "تم الفصل والإغلاق"
 };
 const DECISIONS = {
-  // الحكم ← حالة الدفع + نسبة ما يستحقه المهني
+
   refund_customer: { paymentStatus: "refunded", payoutRatio: 0, text: "استرداد كامل للعميل" },
   release_to_pro: { paymentStatus: "released", payoutRatio: 1, text: "صرف المبلغ للفني" },
-  split: { paymentStatus: "released", payoutRatio: 0.5, text: "تسوية ودية (50% لكل طرف)" },
+  split: { paymentStatus: "released", payoutRatio: 0.5, text: "تسوية ودية (50% لكل طرف)" }
 };
 
-// رقم تسلسلي "DSP-101"، مع إعادة المحاولة لو تزامن إنشاء نزاعين
+
 const createWithNumber = async (data) => {
   for (let attempt = 0; attempt < 5; attempt++) {
     const last = await disputeModel.findOne().sort({ createdAt: -1 }).select("number").lean();
@@ -50,7 +50,7 @@ const createWithNumber = async (data) => {
   throw httpError(503, "تعذر إنشاء رقم للبلاغ، حاول مرة أخرى");
 };
 
-// بيانات العرض المشتركة بين كل الشاشات
+
 const disputeView = (d, { order, users = {} } = {}) => ({
   ...d,
   orderCode: orderCode(d.orderId),
@@ -59,147 +59,147 @@ const disputeView = (d, { order, users = {} } = {}) => ({
   decisionText: DECISIONS[d.decision]?.text || "",
   customerName: fullName(users[d.customerId]) || "عميل مهارتي",
   providerName: fullName(users[d.providerId]) || order?.technicianName || "فني مهارتي",
-  orderTitle: order?.title || "",
+  orderTitle: order?.title || ""
 });
 
 const loadUsers = async (ids) => {
-  const list = await userModel
-    .find({ _id: { $in: [...new Set(ids)].filter(isValidId) } })
-    .select("fname lname phone city status rating reviewsCount specialty createdAt")
-    .lean();
+  const list = await userModel.
+  find({ _id: { $in: [...new Set(ids)].filter(isValidId) } }).
+  select("fname lname phone city status rating reviewsCount specialty createdAt").
+  lean();
   return Object.fromEntries(list.map((u) => [String(u._id), u]));
 };
 
 const loadOrders = async (ids) => {
-  const list = await serviceModel
-    .find({ _id: { $in: [...new Set(ids)].filter(isValidId) } })
-    .select("title category location date time status technicianName finalPrice warrantyDays completedAt startedAt paymentStatus paymentMethod")
-    .lean();
+  const list = await serviceModel.
+  find({ _id: { $in: [...new Set(ids)].filter(isValidId) } }).
+  select("title category location date time status technicianName finalPrice warrantyDays completedAt startedAt paymentStatus paymentMethod").
+  lean();
   return Object.fromEntries(list.map((o) => [String(o._id), o]));
 };
 
-// ================= العميل: فتح نزاع (قرار 16) =================
+
 router.post(
   "/api/disputes",
   authmiddleware,
   requireRole("customer", "admin"),
   upload.array("evidence", 4),
   (req, res) =>
-    cleanupOnError(req, async () => {
-      const { orderId, category, description } = req.body;
-      if (!isValidId(orderId)) throw httpError(400, "معرف الطلب غير صالح");
-      if (typeof description !== "string" || description.trim().length < 10) {
-        throw httpError(400, "اشرح المشكلة في 10 أحرف على الأقل");
-      }
+  cleanupOnError(req, async () => {
+    const { orderId, category, description } = req.body;
+    if (!isValidId(orderId)) throw httpError(400, "معرف الطلب غير صالح");
+    if (typeof description !== "string" || description.trim().length < 10) {
+      throw httpError(400, "اشرح المشكلة في 10 أحرف على الأقل");
+    }
 
-      const order = await serviceModel.findById(orderId);
-      if (!order || order.requesterId !== String(req.currentUser._id)) {
-        throw httpError(403, "غير مصرح لك بالإبلاغ عن هذا الطلب");
-      }
-      if (!disputeWindowOpen(order)) {
-        throw httpError(409, "يمكن الإبلاغ أثناء التنفيذ أو خلال 30 يومًا من إنهاء العمل فقط");
-      }
-      const active = await disputeModel.exists({ orderId, status: { $ne: "resolved" } });
-      if (active) throw httpError(409, "يوجد بلاغ مفتوح على هذا الطلب بالفعل");
+    const order = await serviceModel.findById(orderId);
+    if (!order || order.requesterId !== String(req.currentUser._id)) {
+      throw httpError(403, "غير مصرح لك بالإبلاغ عن هذا الطلب");
+    }
+    if (!disputeWindowOpen(order)) {
+      throw httpError(409, "يمكن الإبلاغ أثناء التنفيذ أو خلال 30 يومًا من إنهاء العمل فقط");
+    }
+    const active = await disputeModel.exists({ orderId, status: { $ne: "resolved" } });
+    if (active) throw httpError(409, "يوجد بلاغ مفتوح على هذا الطلب بالفعل");
 
-      const offer =
-        order.acceptedOfferId && isValidId(order.acceptedOfferId)
-          ? await offerModel.findById(order.acceptedOfferId).select("craftsmanId").lean()
-          : null;
-      const providerId = order.technicianId || offer?.craftsmanId;
-      if (!providerId) throw httpError(409, "لا يوجد فني مرتبط بهذا الطلب");
+    const offer =
+    order.acceptedOfferId && isValidId(order.acceptedOfferId) ?
+    await offerModel.findById(order.acceptedOfferId).select("craftsmanId").lean() :
+    null;
+    const providerId = order.technicianId || offer?.craftsmanId;
+    if (!providerId) throw httpError(409, "لا يوجد فني مرتبط بهذا الطلب");
 
-      const cat = CATEGORY_LABELS[category] ? category : "other";
-      const dispute = await createWithNumber({
-        orderId,
-        customerId: order.requesterId,
-        providerId,
-        category: cat,
-        description: description.trim(),
-        evidence: filePaths(req.files),
-        severity: cat === "no_show" || order.status === "in_progress" ? "urgent" : "normal",
-        escrowAmount: Number(order.finalPrice) || 0,
-      });
+    const cat = CATEGORY_LABELS[category] ? category : "other";
+    const dispute = await createWithNumber({
+      orderId,
+      customerId: order.requesterId,
+      providerId,
+      category: cat,
+      description: description.trim(),
+      evidence: filePaths(req.files),
+      severity: cat === "no_show" || order.status === "in_progress" ? "urgent" : "normal",
+      escrowAmount: Number(order.finalPrice) || 0
+    });
 
-      // المبلغ يتجمّد لحين الحكم (لا يُحرَّر بتأكيد العميل)
-      if (order.paymentStatus === "pending") {
-        order.stageText = "تم فتح بلاغ على الطلب وجارٍ مراجعته";
-        await order.save();
-      }
 
-      res.status(201).json({ message: "تم إرسال البلاغ وسيتواصل معك فريق الفض", dispute });
-    })
+    if (order.paymentStatus === "pending") {
+      order.stageText = "تم فتح بلاغ على الطلب وجارٍ مراجعته";
+      await order.save();
+    }
+
+    res.status(201).json({ message: "تم إرسال البلاغ وسيتواصل معك فريق الفض", dispute });
+  })
 );
 
-// العميل أو المهني: نزاعاتي
+
 router.get("/api/disputes/mine", authmiddleware, async (req, res) => {
   const me = String(req.user.id);
-  const disputes = await disputeModel
-    .find({ $or: [{ customerId: me }, { providerId: me }] })
-    .sort({ createdAt: -1 })
-    .lean();
+  const disputes = await disputeModel.
+  find({ $or: [{ customerId: me }, { providerId: me }] }).
+  sort({ createdAt: -1 }).
+  lean();
   const [orders, users] = await Promise.all([
-    loadOrders(disputes.map((d) => d.orderId)),
-    loadUsers(disputes.flatMap((d) => [d.customerId, d.providerId])),
-  ]);
+  loadOrders(disputes.map((d) => d.orderId)),
+  loadUsers(disputes.flatMap((d) => [d.customerId, d.providerId]))]
+  );
   res.json({
     disputes: disputes.map((d) => ({
       ...disputeView(d, { order: orders[d.orderId], users }),
-      side: d.customerId === me ? "customer" : "provider",
-    })),
+      side: d.customerId === me ? "customer" : "provider"
+    }))
   });
 });
 
-// المهني: الرد على البلاغ بدفاعه وأدلته
+
 router.post(
   "/api/disputes/:id/response",
   authmiddleware,
   requireRole("pro"),
   upload.array("evidence", 4),
   (req, res) =>
-    cleanupOnError(req, async () => {
-      if (!isValidId(req.params.id)) throw httpError(400, "معرف البلاغ غير صالح");
-      const dispute = await disputeModel.findById(req.params.id);
-      if (!dispute || dispute.providerId !== String(req.currentUser._id)) {
-        throw httpError(403, "هذا البلاغ ليس موجهًا لك");
-      }
-      if (dispute.status === "resolved") throw httpError(409, "تم إغلاق البلاغ بالفعل");
-      const text = String(req.body.text || "").trim();
-      if (text.length < 10) throw httpError(400, "اكتب ردك في 10 أحرف على الأقل");
+  cleanupOnError(req, async () => {
+    if (!isValidId(req.params.id)) throw httpError(400, "معرف البلاغ غير صالح");
+    const dispute = await disputeModel.findById(req.params.id);
+    if (!dispute || dispute.providerId !== String(req.currentUser._id)) {
+      throw httpError(403, "هذا البلاغ ليس موجهًا لك");
+    }
+    if (dispute.status === "resolved") throw httpError(409, "تم إغلاق البلاغ بالفعل");
+    const text = String(req.body.text || "").trim();
+    if (text.length < 10) throw httpError(400, "اكتب ردك في 10 أحرف على الأقل");
 
-      dispute.response = {
-        text: text.slice(0, 2000),
-        evidence: [...(dispute.response?.evidence || []), ...filePaths(req.files)].slice(0, 8),
-        at: new Date(),
-      };
-      if (dispute.status === "open") dispute.status = "investigating";
-      await dispute.save();
-      res.json({ message: "تم إرسال ردك لفريق الفض", dispute });
-    })
+    dispute.response = {
+      text: text.slice(0, 2000),
+      evidence: [...(dispute.response?.evidence || []), ...filePaths(req.files)].slice(0, 8),
+      at: new Date()
+    };
+    if (dispute.status === "open") dispute.status = "investigating";
+    await dispute.save();
+    res.json({ message: "تم إرسال ردك لفريق الفض", dispute });
+  })
 );
 
-// ================= الأدمن =================
+
 const adminOnly = [authmiddleware, requireRole("admin")];
 
 router.get("/api/admin/disputes", adminOnly, async (req, res) => {
   const all = await disputeModel.find().sort({ createdAt: -1 }).lean();
   const [orders, users] = await Promise.all([
-    loadOrders(all.map((d) => d.orderId)),
-    loadUsers(all.flatMap((d) => [d.customerId, d.providerId])),
-  ]);
+  loadOrders(all.map((d) => d.orderId)),
+  loadUsers(all.flatMap((d) => [d.customerId, d.providerId]))]
+  );
 
   const counts = { all: all.length };
-  Object.keys(STATUS_LABELS).forEach((s) => (counts[s] = all.filter((d) => d.status === s).length));
+  Object.keys(STATUS_LABELS).forEach((s) => counts[s] = all.filter((d) => d.status === s).length);
   const categoryCounts = {};
   Object.keys(CATEGORY_LABELS).forEach(
-    (c) => (categoryCounts[c] = all.filter((d) => d.category === c && d.status !== "resolved").length)
+    (c) => categoryCounts[c] = all.filter((d) => d.category === c && d.status !== "resolved").length
   );
 
   const active = all.filter((d) => d.status !== "resolved");
   const resolved = all.filter((d) => d.status === "resolved" && d.resolvedAt);
-  const avgCloseMs = resolved.length
-    ? resolved.reduce((sum, d) => sum + (new Date(d.resolvedAt) - new Date(d.createdAt)), 0) / resolved.length
-    : 0;
+  const avgCloseMs = resolved.length ?
+  resolved.reduce((sum, d) => sum + (new Date(d.resolvedAt) - new Date(d.createdAt)), 0) / resolved.length :
+  0;
 
   let list = all;
   if (STATUS_LABELS[req.query.status]) list = list.filter((d) => d.status === req.query.status);
@@ -208,8 +208,8 @@ router.get("/api/admin/disputes", adminOnly, async (req, res) => {
     list = list.filter((d) => d.customerId === req.query.user || d.providerId === req.query.user);
   }
   if (req.query.sort !== "newest") {
-    // الأعلى خطورة أولًا: العاجل المفتوح، ثم المفتوح، ثم المغلق
-    const rank = (d) => (d.status === "resolved" ? 2 : d.severity === "urgent" ? 0 : 1);
+
+    const rank = (d) => d.status === "resolved" ? 2 : d.severity === "urgent" ? 0 : 1;
     list = [...list].sort((a, b) => rank(a) - rank(b));
   }
 
@@ -222,8 +222,8 @@ router.get("/api/admin/disputes", adminOnly, async (req, res) => {
     stats: {
       open: active.length,
       urgent: active.filter((d) => d.severity === "urgent").length,
-      avgClose: formatDuration(avgCloseMs),
-    },
+      avgClose: formatDuration(avgCloseMs)
+    }
   });
 });
 
@@ -233,34 +233,34 @@ router.get("/api/admin/disputes/:id", adminOnly, async (req, res) => {
   if (!dispute) throw httpError(404, "البلاغ غير موجود");
 
   const [orders, users] = await Promise.all([
-    loadOrders([dispute.orderId]),
-    loadUsers([dispute.customerId, dispute.providerId]),
-  ]);
+  loadOrders([dispute.orderId]),
+  loadUsers([dispute.customerId, dispute.providerId])]
+  );
   const order = orders[dispute.orderId] || null;
   const customer = users[dispute.customerId];
   const provider = users[dispute.providerId];
 
-  // قرار: تقرير تحقق مبني على قواعد بسيطة (بدون AI)
+
   const report = [];
   if (order?.completedAt) {
     const daysAfter = Math.round((new Date(dispute.createdAt) - new Date(order.completedAt)) / 86400000);
     report.push(
-      daysAfter <= 0
-        ? "البلاغ مُقدَّم في يوم إنهاء العمل نفسه."
-        : `البلاغ مُقدَّم بعد ${daysAfter} يوم من إنهاء العمل (ضمن مهلة الـ 30 يومًا).`
+      daysAfter <= 0 ?
+      "البلاغ مُقدَّم في يوم إنهاء العمل نفسه." :
+      `البلاغ مُقدَّم بعد ${daysAfter} يوم من إنهاء العمل (ضمن مهلة الـ 30 يومًا).`
     );
   } else if (order?.status === "in_progress") {
     report.push("البلاغ مُقدَّم أثناء تنفيذ العمل.");
   }
   report.push(
-    dispute.evidence.length
-      ? `أرفق العميل ${dispute.evidence.length} دليل.`
-      : "لم يرفق العميل أي أدلة."
+    dispute.evidence.length ?
+    `أرفق العميل ${dispute.evidence.length} دليل.` :
+    "لم يرفق العميل أي أدلة."
   );
   report.push(
-    dispute.response?.at
-      ? `رد الفني بعد ${formatDuration(new Date(dispute.response.at) - new Date(dispute.createdAt)) || "دقائق"} وأرفق ${dispute.response.evidence.length} دليل.`
-      : "لم يرد الفني على البلاغ بعد."
+    dispute.response?.at ?
+    `رد الفني بعد ${formatDuration(new Date(dispute.response.at) - new Date(dispute.createdAt)) || "دقائق"} وأرفق ${dispute.response.evidence.length} دليل.` :
+    "لم يرد الفني على البلاغ بعد."
   );
   if (order?.warrantyDays) {
     report.push(`العمل مشمول بضمان ${order.warrantyDays} يوم من الفني.`);
@@ -274,15 +274,15 @@ router.get("/api/admin/disputes/:id", adminOnly, async (req, res) => {
       code: orderCode(order._id),
       categoryText: CATEGORIES[order.category] || order.category,
       warrantyActive:
-        order.warrantyDays > 0 &&
-        (!order.completedAt ||
-          Date.now() - new Date(order.completedAt).getTime() <= order.warrantyDays * 86400000),
+      order.warrantyDays > 0 && (
+      !order.completedAt ||
+      Date.now() - new Date(order.completedAt).getTime() <= order.warrantyDays * 86400000)
     },
     customer: customer && {
       id: String(customer._id),
       name: fullName(customer),
       city: customer.city,
-      verified: customer.status === "active",
+      verified: customer.status === "active"
     },
     provider: provider && {
       id: String(provider._id),
@@ -290,9 +290,9 @@ router.get("/api/admin/disputes/:id", adminOnly, async (req, res) => {
       specialty: provider.specialty,
       rating: provider.rating,
       reviewsCount: provider.reviewsCount,
-      status: provider.status,
+      status: provider.status
     },
-    report,
+    report
   });
 });
 
@@ -311,7 +311,7 @@ router.patch("/api/admin/disputes/:id/status", adminOnly, async (req, res) => {
   res.json({ dispute });
 });
 
-// الحكم النهائي في المبلغ المحجوز
+
 router.patch("/api/admin/disputes/:id/resolve", adminOnly, async (req, res) => {
   if (!isValidId(req.params.id)) throw httpError(400, "معرف البلاغ غير صالح");
   const { decision, notes } = req.body;
@@ -328,7 +328,7 @@ router.patch("/api/admin/disputes/:id/resolve", adminOnly, async (req, res) => {
     order.payoutRatio = outcome.payoutRatio;
     order.stageText = `تم الفصل في البلاغ: ${outcome.text}`;
     if (outcome.paymentStatus === "released") order.confirmedAt = order.confirmedAt || new Date();
-    // بلاغ أثناء التنفيذ: الحكم يُنهي الطلب (استرداد ← ملغي، صرف/تقسيم ← مكتمل)
+
     if (order.status === "in_progress") {
       order.status = outcome.paymentStatus === "refunded" ? "cancelled" : "completed";
       if (order.status === "completed") order.completedAt = new Date();
@@ -341,7 +341,7 @@ router.patch("/api/admin/disputes/:id/resolve", adminOnly, async (req, res) => {
     decision,
     adminNotes: String(notes || "").trim().slice(0, 2000),
     resolvedBy: String(req.currentUser._id),
-    resolvedAt: new Date(),
+    resolvedAt: new Date()
   });
   await dispute.save();
   res.json({ message: `تم اعتماد الحكم: ${outcome.text}`, dispute });

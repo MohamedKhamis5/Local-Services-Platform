@@ -5,7 +5,7 @@ import { CITY_NAMES } from "../../config/locale";
 
 const today = () => new Date().toISOString().split("T")[0];
 
-// بحث الرئيسية الثلاثي ← صفحة الاستكشاف /services?q=&city=&date=
+
 const SearchBar = () => {
   const navigate = useNavigate();
   const [service, setService] = useState("");
@@ -23,9 +23,9 @@ const SearchBar = () => {
   };
 
   const field =
-    "flex items-center gap-3 bg-[#f1f5fb] dark:bg-slate-800 rounded-2xl px-4 py-3 cursor-text focus-within:ring-2 focus-within:ring-sky-600/20 dark:focus-within:ring-sky-400/30 transition";
+  "flex items-center gap-3 bg-[#f1f5fb] dark:bg-slate-800 rounded-2xl px-4 py-3 cursor-text focus-within:ring-2 focus-within:ring-sky-600/20 dark:focus-within:ring-sky-400/30 transition";
   const input =
-    "w-full bg-transparent text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 placeholder:text-slate-500 focus:outline-none mt-0.5";
+  "w-full bg-transparent text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 placeholder:text-slate-500 focus:outline-none mt-0.5";
 
   return (
     <form
@@ -54,9 +54,9 @@ const SearchBar = () => {
             <span className="text-xs font-medium text-slate-600 dark:text-slate-400">المدينة</span>
             <select value={city} onChange={(e) => setCity(e.target.value)} className={`${input} cursor-pointer`}>
               <option value="">كل المدن</option>
-              {CITY_NAMES.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
+              {CITY_NAMES.map((c) =>
+              <option key={c} value={c}>{c}</option>
+              )}
             </select>
           </span>
         </label>
@@ -83,8 +83,8 @@ const SearchBar = () => {
           <span>ابحث الآن</span>
         </button>
       </div>
-    </form>
-  );
+    </form>);
+
 };
 
 export default SearchBar;

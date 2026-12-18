@@ -8,38 +8,38 @@ import {
   LuLogOut,
   LuHouse,
   LuSun,
-  LuMoon,
-} from "react-icons/lu";
+  LuMoon } from
+"react-icons/lu";
 import { logout } from "../../lib/api";
 import { useTheme } from "../../lib/useTheme";
 
 const menu = [
-  { key: "overview", name: "نظرة عامة والتحليلات", to: "/admin", icon: LuLayoutDashboard },
-  { key: "users", name: "إدارة المستخدمين", to: "/admin/users", icon: LuUsers },
-  { key: "disputes", name: "بلاغات النزاعات", to: "/admin/disputes", icon: LuGavel },
-];
+{ key: "overview", name: "نظرة عامة والتحليلات", to: "/admin", icon: LuLayoutDashboard },
+{ key: "users", name: "إدارة المستخدمين", to: "/admin/users", icon: LuUsers },
+{ key: "disputes", name: "بلاغات النزاعات", to: "/admin/disputes", icon: LuGavel }];
+
 
 const AdminBar = ({ active }) => {
   const [leaving, setLeaving] = useState(false);
   const { dark, toggle } = useTheme();
 
-  // كان مجرد رابط لصفحة الدخول بدون إنهاء الجلسة
+
   const handleLogout = async () => {
     if (leaving) return;
     setLeaving(true);
     await logout();
-    // إعادة تحميل كاملة لتصفير حالة المستخدم في التطبيق
+
     window.location.assign("/login");
   };
 
   const cls = (key) => {
     const on = key === active;
     return (
-      "flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-bold w-full text-right transition-colors " +
-      (on
-        ? "bg-sky-700 text-white"
-        : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800")
-    );
+      "flex items-center gap-2 px-3 py-3 rounded-xl text-sm font-bold w-full text-right transition-colors " + (
+      on ?
+      "bg-sky-700 text-white" :
+      "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"));
+
   };
 
   return (
@@ -57,16 +57,16 @@ const AdminBar = ({ active }) => {
       </div>
 
       <nav aria-label="أقسام الإدارة" className="flex flex-col gap-1 mt-2">
-        {menu.map((m) => (
-          <Link key={m.key} to={m.to} className={cls(m.key)}>
+        {menu.map((m) =>
+        <Link key={m.key} to={m.to} className={cls(m.key)}>
             <m.icon />
             {m.name}
           </Link>
-        ))}
+        )}
       </nav>
 
       <div className="lg:mt-auto flex flex-row flex-wrap lg:flex-col gap-1">
-        {/* زرار الدارك مود */}
+        
         <button
           type="button"
           onClick={toggle}
@@ -94,8 +94,8 @@ const AdminBar = ({ active }) => {
           {leaving ? "جارٍ الخروج..." : "تسجيل الخروج"}
         </button>
       </div>
-    </aside>
-  );
+    </aside>);
+
 };
 
 export default AdminBar;

@@ -3,17 +3,17 @@ import {
   LuCalendar,
   LuChevronDown,
   LuFileText,
-  LuSearch,
-} from "react-icons/lu";
+  LuSearch } from
+"react-icons/lu";
 
 import Stats, {
   Verify,
-  Stability,
-} from "../components/dashboard/dashcards.jsx";
+  Stability } from
+"../components/dashboard/dashcards.jsx";
 
 import RevenueChart, {
-  ServicesChart,
-} from "../components/dashboard/dashcharts.jsx";
+  ServicesChart } from
+"../components/dashboard/dashcharts.jsx";
 
 import Orders from "../components/dashboard/dashorders.jsx";
 import AdminBar from "../components/dashboard/adminbar.jsx";
@@ -39,10 +39,10 @@ const AdminDashboard = ({ routes = {}, onRangeChange, onOrderView }) => {
 
   const orders = (data.orders || []).filter((o) => {
     if (!text) return true;
-    return [o.id, o.client, o.pro, o.job]
-      .join(" ")
-      .toLowerCase()
-      .includes(text);
+    return [o.id, o.client, o.pro, o.job].
+    join(" ").
+    toLowerCase().
+    includes(text);
   });
 
   return (
@@ -120,7 +120,7 @@ const AdminDashboard = ({ routes = {}, onRangeChange, onOrderView }) => {
             orders={orders}
             total={data.totalOrders}
             currency={currency}
-            // لا توجد صفحة طلبات للأدمن بعد (بانتظار التصميم) — "/orders" كانت صفحة طلبات العميل
+
             ordersRoute={routes.orders}
             onView={onOrderView}
           />
@@ -134,8 +134,8 @@ const AdminDashboard = ({ routes = {}, onRangeChange, onOrderView }) => {
           </div>
         </div>
       </main>
-    </div>
-  );
+    </div>);
+
 };
 
 export default AdminDashboard;

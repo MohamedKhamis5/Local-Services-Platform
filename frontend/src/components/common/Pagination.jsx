@@ -1,11 +1,11 @@
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
-// ترقيم صفحات موحد: "عرض 1–8 من أصل 24" + الأرقام
+
 export default function Pagination({ page, pages, total, perPage, onChange, unit = "نتيجة" }) {
   if (!total) return null;
   const from = (page - 1) * perPage + 1;
   const to = Math.min(total, page * perPage);
-  // أرقام قريبة من الصفحة الحالية فقط
+
   const nums = Array.from({ length: pages }, (_, i) => i + 1).filter(
     (n) => n === 1 || n === pages || Math.abs(n - page) <= 1
   );
@@ -16,29 +16,29 @@ export default function Pagination({ page, pages, total, perPage, onChange, unit
       <p className="text-xs text-slate-600 dark:text-slate-400">
         عرض <b className="text-slate-800 dark:text-slate-200">{from}–{to}</b> من أصل <b className="text-slate-800 dark:text-slate-200">{total}</b> {unit}
       </p>
-      {pages > 1 && (
-        <nav className="flex items-center gap-1.5" aria-label="ترقيم الصفحات">
+      {pages > 1 &&
+      <nav className="flex items-center gap-1.5" aria-label="ترقيم الصفحات">
           <button type="button" className={`${btn} bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800`} disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="السابق">
             <LuChevronRight />
           </button>
-          {nums.map((n, i) => (
-            <span key={n} className="flex items-center gap-1.5">
+          {nums.map((n, i) =>
+        <span key={n} className="flex items-center gap-1.5">
               {i > 0 && n - nums[i - 1] > 1 && <span className="text-slate-600 dark:text-slate-400">…</span>}
               <button
-                type="button"
-                onClick={() => onChange(n)}
-                aria-current={n === page ? "page" : undefined}
-                className={`${btn} ${n === page ? "bg-[#006591] dark:bg-[#0077a8] text-white" : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`}
-              >
+            type="button"
+            onClick={() => onChange(n)}
+            aria-current={n === page ? "page" : undefined}
+            className={`${btn} ${n === page ? "bg-[#006591] dark:bg-[#0077a8] text-white" : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`}
+          >
                 {n}
               </button>
             </span>
-          ))}
+        )}
           <button type="button" className={`${btn} bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800`} disabled={page >= pages} onClick={() => onChange(page + 1)} aria-label="التالي">
             <LuChevronLeft />
           </button>
         </nav>
-      )}
-    </div>
-  );
+      }
+    </div>);
+
 }

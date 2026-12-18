@@ -1,5 +1,5 @@
-// وصف التصنيفات الثمانية الموحدة (قرار 2) — الرئيسية وصفحة الاستكشاف
-// عدد المهنيين لكل تصنيف يأتي من GET /api/stats/public (لا أرقام ثابتة)
+
+
 import { CATEGORIES } from "../config/categories";
 
 export const CATEGORY_DESC = {
@@ -10,7 +10,7 @@ export const CATEGORY_DESC = {
   paint: "دهان الحوائط والديكورات وتجديد الشقق والمكاتب",
   devices: "صيانة الغسالات والثلاجات والبوتاجازات والسخانات",
   cleaning: "تنظيف عميق للشقق والفلل والمكاتب بعد التشطيب",
-  gardening: "تنسيق الحدائق وقص النجيل وتركيب شبكات الري",
+  gardening: "تنسيق الحدائق وقص النجيل وتركيب شبكات الري"
 };
 
 const categories = CATEGORIES.map((c) => ({
@@ -18,7 +18,7 @@ const categories = CATEGORIES.map((c) => ({
   title: c.label,
   Icon: c.icon,
   color: c.color,
-  description: CATEGORY_DESC[c.key],
+  description: CATEGORY_DESC[c.key]
 }));
 
 export default categories;

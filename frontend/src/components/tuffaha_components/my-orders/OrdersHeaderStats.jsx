@@ -6,44 +6,44 @@ import {
   LuShieldCheck,
   LuSlidersHorizontal,
   LuPlus,
-  LuChevronLeft,
-} from "react-icons/lu";
+  LuChevronLeft } from
+"react-icons/lu";
 
 const OrdersHeaderStats = ({ stats, totalOrders, onToggleFilters }) => {
   const cards = [
-    {
-      title: "عروض تنتظر الرد",
-      value: `${stats.pendingOffersCount} عروض`,
-      valueColor: "text-orange-700 dark:text-[#ff6b00]",
-      icon: <LuFlame className="text-xl" />,
-      iconBg: "bg-orange-50 dark:bg-orange-500/10 text-orange-700 dark:text-[#ff6b00]",
-    },
-    {
-      title: "فني في الطريق",
-      value: `${stats.inProgressCount} مباشر`,
-      valueColor: "text-[#025988] dark:text-sky-400",
-      icon: <LuNavigation className="text-xl" />,
-      iconBg: "bg-sky-50 dark:bg-sky-500/10 text-[#0369a1] dark:text-sky-400",
-    },
-    {
-      title: "موعد مجدول قادم",
-      value: stats.nextScheduledLabel,
-      valueColor: "text-amber-700 dark:text-amber-400",
-      icon: <LuCalendar className="text-xl" />,
-      iconBg: "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400",
-    },
-    {
-      title: "الضمانات السارية",
-      value: `${stats.activeWarrantiesCount} خدمات`,
-      valueColor: "text-slate-900 dark:text-slate-100",
-      icon: <LuShieldCheck className="text-xl" />,
-      iconBg: "bg-sky-50 dark:bg-sky-500/10 text-[#0369a1] dark:text-sky-400",
-    },
-  ];
+  {
+    title: "عروض تنتظر الرد",
+    value: `${stats.pendingOffersCount} عروض`,
+    valueColor: "text-orange-700 dark:text-[#ff6b00]",
+    icon: <LuFlame className="text-xl" />,
+    iconBg: "bg-orange-50 dark:bg-orange-500/10 text-orange-700 dark:text-[#ff6b00]"
+  },
+  {
+    title: "فني في الطريق",
+    value: `${stats.inProgressCount} مباشر`,
+    valueColor: "text-[#025988] dark:text-sky-400",
+    icon: <LuNavigation className="text-xl" />,
+    iconBg: "bg-sky-50 dark:bg-sky-500/10 text-[#0369a1] dark:text-sky-400"
+  },
+  {
+    title: "موعد مجدول قادم",
+    value: stats.nextScheduledLabel,
+    valueColor: "text-amber-700 dark:text-amber-400",
+    icon: <LuCalendar className="text-xl" />,
+    iconBg: "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400"
+  },
+  {
+    title: "الضمانات السارية",
+    value: `${stats.activeWarrantiesCount} خدمات`,
+    valueColor: "text-slate-900 dark:text-slate-100",
+    icon: <LuShieldCheck className="text-xl" />,
+    iconBg: "bg-sky-50 dark:bg-sky-500/10 text-[#0369a1] dark:text-sky-400"
+  }];
+
 
   return (
     <div dir="rtl" className="mb-6">
-      {/* Breadcrumb */}
+      
       <nav aria-label="مسار التنقل" className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 mb-3">
         <Link to="/" className="hover:text-[#0284c7] dark:hover:text-sky-300 transition-colors">
           الرئيسية
@@ -54,7 +54,7 @@ const OrdersHeaderStats = ({ stats, totalOrders, onToggleFilters }) => {
         </span>
       </nav>
 
-      {/* العنوان الرئيسي وأزرار الإجراءات */}
+      
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div className="text-right">
           <div className="flex items-center gap-3 flex-wrap">
@@ -91,13 +91,13 @@ const OrdersHeaderStats = ({ stats, totalOrders, onToggleFilters }) => {
         </div>
       </div>
 
-      {/* الكروت الإحصائية الأربعة */}
+      
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {cards.map((card, idx) => (
-          <div
-            key={idx}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-5 shadow-2xs flex items-center justify-between gap-4"
-          >
+        {cards.map((card, idx) =>
+        <div
+          key={idx}
+          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-5 shadow-2xs flex items-center justify-between gap-4"
+        >
             <div className="text-right">
               <p className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
                 {card.title}
@@ -108,15 +108,15 @@ const OrdersHeaderStats = ({ stats, totalOrders, onToggleFilters }) => {
             </div>
 
             <div
-              className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${card.iconBg}`}
-            >
+            className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${card.iconBg}`}
+          >
               {card.icon}
             </div>
           </div>
-        ))}
+        )}
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default OrdersHeaderStats;

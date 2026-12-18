@@ -45,12 +45,12 @@ function HowWorks() {
                 </h3>
 
                 <p className="leading-7 text-slate-600 dark:text-slate-300">{step.description}</p>
-              </div>
-            );
+              </div>);
+
           })}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
 export default HowWorks;

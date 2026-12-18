@@ -7,8 +7,8 @@ import {
   LuUser,
   LuCircleCheck,
   LuSparkles,
-  LuZap,
-} from "react-icons/lu";
+  LuZap } from
+"react-icons/lu";
 import { CgProfile } from "react-icons/cg";
 
 const getOfferHighlight = (offer, idx, minPrice, maxRating) => {
@@ -19,7 +19,7 @@ const getOfferHighlight = (offer, idx, minPrice, maxRating) => {
       cardBorder: "border-2 border-[#0284c7] dark:border-sky-500 shadow-md",
       priceBox: "bg-sky-100/70 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-500/25",
       btnStyle: "bg-[#C2410C] hover:bg-[#9A3412] text-white",
-      icon: <LuSparkles className="text-xs" />,
+      icon: <LuSparkles className="text-xs" />
     };
   }
   if (Number(offer.price) === minPrice) {
@@ -29,7 +29,7 @@ const getOfferHighlight = (offer, idx, minPrice, maxRating) => {
       cardBorder: "border border-slate-200 dark:border-slate-700 shadow-xs",
       priceBox: "bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60",
       btnStyle: "bg-[#C2410C] hover:bg-[#9A3412] text-white",
-      icon: <LuZap className="text-xs" />,
+      icon: <LuZap className="text-xs" />
     };
   }
   return {
@@ -38,7 +38,7 @@ const getOfferHighlight = (offer, idx, minPrice, maxRating) => {
     cardBorder: "border border-slate-200 dark:border-slate-700 shadow-xs",
     priceBox: "bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60",
     btnStyle: "bg-[#C2410C] hover:bg-[#9A3412] text-white",
-    icon: <LuClock className="text-xs" />,
+    icon: <LuClock className="text-xs" />
   };
 };
 
@@ -63,7 +63,7 @@ const CompareOfferCards = ({ offers = [], onSelectOffer }) => {
             key={offer._id}
             className={`relative bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all ${style.cardBorder}`}
           >
-            {/* الشارة العلوية للكارت */}
+            
             <div className="flex items-center justify-between gap-2 mb-4">
               <span
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold ${style.badgeStyle}`}
@@ -72,29 +72,29 @@ const CompareOfferCards = ({ offers = [], onSelectOffer }) => {
                 <span>{style.label}</span>
               </span>
 
-              {offer.distance && (
-                <span className="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-400">
+              {offer.distance &&
+              <span className="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-400">
                   <LuMapPin className="text-sky-500 dark:text-sky-400" />
                   <span>{offer.distance}</span>
                 </span>
-              )}
+              }
             </div>
 
             <div>
-              {/* بيانات الفني */}
+              
               <div className="flex items-center gap-3 text-right mb-3">
                 <div className="relative shrink-0">
-                  {offer.craftsmanAvatar ? (
-                    <img loading="lazy" decoding="async"
-                      src={offer.craftsmanAvatar}
-                      alt={offer.craftsmanName}
-                      className="w-13 h-13 rounded-2xl object-cover border border-slate-200 dark:border-slate-700"
-                    />
-                  ) : (
-                    <div className="w-13 h-13 rounded-2xl bg-sky-50 dark:bg-sky-500/10 text-[#025988] dark:text-sky-400 flex items-center justify-center">
+                  {offer.craftsmanAvatar ?
+                  <img loading="lazy" decoding="async"
+                  src={offer.craftsmanAvatar}
+                  alt={offer.craftsmanName}
+                  className="w-13 h-13 rounded-2xl object-cover border border-slate-200 dark:border-slate-700"
+                  /> :
+
+                  <div className="w-13 h-13 rounded-2xl bg-sky-50 dark:bg-sky-500/10 text-[#025988] dark:text-sky-400 flex items-center justify-center">
                       <CgProfile size={30} />
                     </div>
-                  )}
+                  }
                   <FaCheckCircle className="absolute -bottom-1 -right-1 text-sky-500 dark:text-sky-400 bg-white dark:bg-slate-900 rounded-full text-sm" />
                 </div>
 
@@ -117,7 +117,7 @@ const CompareOfferCards = ({ offers = [], onSelectOffer }) => {
                 </div>
               </div>
 
-              {/* صندوق السعر المميز */}
+              
               <div
                 className={`rounded-2xl p-4 my-4 flex items-center justify-between ${style.priceBox}`}
               >
@@ -138,7 +138,7 @@ const CompareOfferCards = ({ offers = [], onSelectOffer }) => {
                 </div>
               </div>
 
-              {/* تفاصيل الوصول والضمان */}
+              
               <div className="space-y-2.5 text-xs mb-4">
                 <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800">
                   <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
@@ -161,7 +161,7 @@ const CompareOfferCards = ({ offers = [], onSelectOffer }) => {
                 </div>
               </div>
 
-              {/* ملاحظات ومقترح الفني */}
+              
               <div className="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 text-right mb-5">
                 <div className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 mb-1">
                   ملاحظات ومقترح الفني:
@@ -172,7 +172,7 @@ const CompareOfferCards = ({ offers = [], onSelectOffer }) => {
               </div>
             </div>
 
-            {/* أزرار القبول والمحادثة والملف الشخصي */}
+            
             <div className="space-y-2">
               <button
                 type="button"
@@ -201,11 +201,11 @@ const CompareOfferCards = ({ offers = [], onSelectOffer }) => {
                 </button>
               </div>
             </div>
-          </div>
-        );
+          </div>);
+
       })}
-    </div>
-  );
+    </div>);
+
 };
 
 export default CompareOfferCards;

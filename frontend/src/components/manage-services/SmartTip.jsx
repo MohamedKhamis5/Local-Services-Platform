@@ -1,6 +1,6 @@
 import { LuLightbulb } from "react-icons/lu";
 
-// شريط النصيحة الذكية
+
 const SmartTip = ({ onApply }) => {
   return (
     <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 rounded-2xl p-6 bg-gradient-to-l from-sky-100 dark:from-sky-500/15 via-sky-50 dark:via-sky-500/10 to-orange-100 dark:to-orange-500/15">
@@ -31,8 +31,8 @@ const SmartTip = ({ onApply }) => {
       >
         تطبيق المقترحات التلقائية
       </button>
-    </div>
-  );
+    </div>);
+
 };
 
 export default SmartTip;
