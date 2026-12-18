@@ -1,16 +1,39 @@
-# React + Vite
+# Maharty frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Deploy to Vercel
 
-Currently, two official plugins are available:
+Create a Vercel project from this repository and set **Root Directory** to
+`frontend`. Use the default Vite build settings:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Setting | Value |
+| --- | --- |
+| Install command | `npm ci` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
 
-## React Compiler
+Add this environment variable for **Production** and **Preview**, using the
+public HTTPS origin of the backend for that environment. Prefer a separate
+staging API for Preview deployments:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Variable | Example |
+| --- | --- |
+| `VITE_API_URL` | `https://your-api.up.railway.app` |
 
-## Expanding the ESLint configuration
+The value must be an HTTPS origin only (no `/api` suffix or other path). Vite
+embeds it during the build, so redeploy after changing it. Production-mode
+builds fail if it is missing or invalid rather than silently pointing at
+localhost. For local `npm run dev`, use `frontend/.env.local` with
+`VITE_API_URL=http://localhost:3000`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The included [Vercel configuration](vercel.json) provides SPA route fallback
+and security headers. Deploy the API first; backend hosting and environment
+variables are documented in [backend README](../backend/README.md).
+
+### Cookie note
+
+Vercel and Railway default domains are different sites, so production uses
+cross-site cookies. Some browsers may block third-party cookies on those
+domains. For reliable sign-in, attach custom domains under the same site, for
+example `app.example.com` on Vercel and `api.example.com` on Railway, and
+configure the backend cookie setting as described in the backend deployment
+instructions.

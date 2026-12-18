@@ -53,6 +53,26 @@ const routePreloadPlugin = () => ({
 
 
 export default defineConfig(({ mode }) => {
+  const env = { ...process.env, ...loadEnv(mode, process.cwd(), 'VITE_') }
+  if (mode === 'production') {
+    if (!env.VITE_API_URL) {
+      throw new Error('VITE_API_URL is required for production builds')
+    }
+
+    let apiUrl
+    try {
+      apiUrl = new URL(env.VITE_API_URL)
+    } catch {
+      throw new Error('VITE_API_URL must be a valid HTTPS origin')
+    }
+    if (apiUrl.protocol !== 'https:' || apiUrl.pathname !== '/' || apiUrl.search || apiUrl.hash) {
+      throw new Error('VITE_API_URL must be a valid HTTPS origin')
+    }
+  }
+
+  // VITE_SITE_URL لو عندك دومين خاص، وإلا دومين الـ production اللي Vercel بيوفره وقت الـ build
+  const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
+  const siteUrl = (env.VITE_SITE_URL || vercelUrl || PLACEHOLDER).replace(/\/+$/, '')
   const env = { ...process.env, ...loadEnv(mode, process.cwd(), 'VITE_') };
 
   const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
