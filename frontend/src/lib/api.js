@@ -1,7 +1,9 @@
 
 
 
-export const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+const developmentApiUrl = import.meta.env.DEV ? "http://localhost:3000" : "";
+export const API_BASE = (configuredApiUrl || developmentApiUrl).replace(/\/+$/, "");
 
 export async function api(path, { method = "GET", body, form } = {}) {
   try {

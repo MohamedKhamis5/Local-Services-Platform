@@ -73,10 +73,6 @@ export default defineConfig(({ mode }) => {
   // VITE_SITE_URL لو عندك دومين خاص، وإلا دومين الـ production اللي Vercel بيوفره وقت الـ build
   const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`
   const siteUrl = (env.VITE_SITE_URL || vercelUrl || PLACEHOLDER).replace(/\/+$/, '')
-  const env = { ...process.env, ...loadEnv(mode, process.cwd(), 'VITE_') };
-
-  const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  const siteUrl = (env.VITE_SITE_URL || vercelUrl || PLACEHOLDER).replace(/\/+$/, '');
 
   return {
     plugins: [react(), tailwindcss(), siteUrlPlugin(siteUrl), routePreloadPlugin()],
