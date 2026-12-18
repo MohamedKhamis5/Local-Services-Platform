@@ -188,7 +188,7 @@ export default function ServicesExplore() {
         
         <aside className="hidden lg:block">{filtersPanel}</aside>
         {mobileFilters &&
-        <div className="fixed inset-0 z-[60] bg-black/40 lg:hidden" onClick={() => setMobileFilters(false)}>
+        <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setMobileFilters(false)}>
             <div
             className="absolute inset-y-0 right-0 w-[88%] max-w-sm bg-[#F7F9FC] dark:bg-slate-950 p-4 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
