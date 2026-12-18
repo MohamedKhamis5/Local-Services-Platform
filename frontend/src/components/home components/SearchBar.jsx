@@ -23,9 +23,9 @@ const SearchBar = () => {
   };
 
   const field =
-  "flex items-center gap-3 bg-[#f1f5fb] dark:bg-slate-800 rounded-2xl px-4 py-3 cursor-text focus-within:ring-2 focus-within:ring-sky-600/20 dark:focus-within:ring-sky-400/30 transition";
+  "flex min-w-0 items-center gap-3 bg-[#f1f5fb] dark:bg-slate-800 rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 cursor-text focus-within:ring-2 focus-within:ring-sky-600/20 dark:focus-within:ring-sky-400/30 transition";
   const input =
-  "w-full bg-transparent text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 placeholder:text-slate-500 focus:outline-none mt-0.5";
+  "min-w-0 w-full bg-transparent text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 placeholder:text-slate-500 focus:outline-none mt-0.5";
 
   return (
     <form

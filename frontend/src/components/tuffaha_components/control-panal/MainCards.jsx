@@ -88,7 +88,7 @@ const MainCards = ({ stats, loading }) => {
   return (
     <div
       dir="rtl"
-      className="w-[92%] mx-auto mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+      className="w-[calc(100%_-_1.5rem)] sm:w-[92%] min-w-0 mx-auto mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
     >
       {loading ?
       cardsData.map((_, i) => <div key={i} className="h-44 rounded-3xl bg-slate-200/60 dark:bg-slate-700/60 animate-pulse" aria-hidden="true" />) :

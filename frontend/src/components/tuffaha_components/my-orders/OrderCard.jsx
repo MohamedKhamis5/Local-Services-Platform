@@ -39,7 +39,7 @@ const OrderCard = ({ order, onCancelOrder, onRateOrder, onConfirm, onReport }) =
   return (
     <div
       dir="rtl"
-      className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-5 sm:p-6 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-4"
+      className="min-w-0 bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-4 sm:p-6 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-4"
     >
       <div>
         
@@ -172,7 +172,7 @@ const OrderCard = ({ order, onCancelOrder, onRateOrder, onConfirm, onReport }) =
         
         {status === "scheduled" &&
         <>
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-3 mb-3">
+            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
               <div className="flex items-center gap-3">
                 <div className="relative">
                   <div className="w-11 h-11 rounded-full bg-sky-100 dark:bg-sky-500/15 text-[#025988] dark:text-sky-400 flex items-center justify-center font-extrabold text-sm">
@@ -181,10 +181,10 @@ const OrderCard = ({ order, onCancelOrder, onRateOrder, onConfirm, onReport }) =
                   <FaCheckCircle className="absolute -bottom-0.5 -right-0.5 text-sky-500 dark:text-sky-400 bg-white dark:bg-slate-900 rounded-full text-xs" />
                 </div>
 
-                <div className="text-right">
+                <div className="min-w-0 text-right">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
-                      {order.technicianName || "فني معتمد"}
+                    <span className="min-w-0 break-words text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
+                      <bdi dir="auto">{order.technicianName || "فني معتمد"}</bdi>
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-500/15 text-[#025988] dark:text-sky-400 text-[10px] font-bold">
                       موثق
@@ -200,7 +200,7 @@ const OrderCard = ({ order, onCancelOrder, onRateOrder, onConfirm, onReport }) =
                 </div>
               </div>
 
-              <div className="text-left shrink-0">
+              <div className="text-right sm:text-left sm:shrink-0">
                 <div className="text-[11px] text-slate-600 dark:text-slate-400">
                   المبلغ المتفق عليه
                 </div>
@@ -244,14 +244,14 @@ const OrderCard = ({ order, onCancelOrder, onRateOrder, onConfirm, onReport }) =
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-3">
+            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-sky-100 dark:bg-sky-500/15 text-[#025988] dark:text-sky-400 font-extrabold text-xs flex items-center justify-center shrink-0">
                   {order.technicianName?.slice(0, 3) || "فني"}
                 </div>
                 <div className="text-right">
                   <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
-                    {order.technicianName || "فني صيانة معتمد"}
+                    <bdi dir="auto">{order.technicianName || "فني صيانة معتمد"}</bdi>
                   </div>
                   <div className="text-[11px] text-slate-600 dark:text-slate-400">
                     بدء العمل: {order.startedAt ? timeAgo(order.startedAt) : "الآن"}

@@ -26,7 +26,7 @@ const Badge = ({ type, text }) => {
 const Row = ({
   u, currency,
   checked, onCheck,
-  open, setOpen,
+  open, menuPosition, setOpen,
   onAct, onDetails, onCopy, onDelete, currentUserId
 }) => {
   const acts =
@@ -68,8 +68,8 @@ const Row = ({
           </div>
 
           <div>
-            <div className="text-sm font-bold text-slate-800 dark:text-slate-200">{u.name}</div>
-            <div className="text-[11px] text-slate-600 dark:text-slate-400">{u.phone}</div>
+            <div className="text-sm font-bold text-slate-800 dark:text-slate-200"><bdi dir="auto">{u.name}</bdi></div>
+            <div className="text-[11px] text-slate-600 dark:text-slate-400"><bdi dir="ltr">{u.phone}</bdi></div>
           </div>
         </div>
       </td>
@@ -92,7 +92,19 @@ const Row = ({
       <td className="px-3 py-3">
         <div className="relative flex items-center gap-1">
           <button
-            onClick={() => setOpen(open ? null : u.id)}
+            onClick={(event) => {
+              if (open) {
+                setOpen(null);
+                return;
+              }
+              const rect = event.currentTarget.getBoundingClientRect();
+              const menuHeight = Math.min(window.innerHeight * 0.7, 360);
+              setOpen({
+                id: u.id,
+                left: Math.max(8, Math.min(rect.right - 176, window.innerWidth - 184)),
+                top: Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - menuHeight - 8))
+              });
+            }}
             aria-label={`إجراءات ${u.name}`}
             aria-expanded={Boolean(open)}
             className="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 cursor-pointer"
@@ -102,7 +114,10 @@ const Row = ({
 
 
           {open &&
-          <div className="absolute left-0 top-9 z-20 card p-2 w-44 flex flex-col gap-1">
+          <div
+            className="fixed z-[80] card p-2 w-44 max-h-[70vh] overflow-y-auto flex flex-col gap-1"
+            style={{ left: menuPosition.left, top: menuPosition.top }}
+          >
               <button
               onClick={() => {
                 setOpen(null);
@@ -171,7 +186,7 @@ const Table = ({
   users.length > 0 && users.every((u) => selected.includes(u.id));
 
   return (
-    <div className="card p-4 flex flex-col gap-3">
+    <div className="card min-w-0 p-3 sm:p-4 flex flex-col gap-3">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[820px] text-right">
           <thead>
@@ -205,7 +220,8 @@ const Table = ({
             currency={currency}
             checked={selected.includes(u.id)}
             onCheck={onCheck}
-            open={open === u.id}
+            open={open?.id === u.id}
+            menuPosition={open}
             setOpen={setOpen}
             onAct={onAct}
             onDetails={onDetails}

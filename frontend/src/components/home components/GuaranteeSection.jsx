@@ -10,7 +10,7 @@ const FEATURES = [
 
 const GuaranteeSection = () =>
 <section className="w-full px-4 py-14 lg:py-20 bg-[#F7F9FC] dark:bg-slate-950">
-    <div className="max-w-6xl mx-auto rounded-[2rem] bg-[#0b2540] text-white p-8 lg:p-12 grid lg:grid-cols-2 gap-10 items-center overflow-hidden relative">
+    <div className="max-w-6xl mx-auto rounded-[2rem] bg-[#0b2540] text-white p-5 sm:p-8 lg:p-12 grid lg:grid-cols-2 gap-6 sm:gap-10 items-center overflow-hidden relative">
       <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#006591]/40 dark:bg-sky-500/40 blur-3xl" aria-hidden="true" />
       <div className="relative space-y-5">
         <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold text-amber-300">

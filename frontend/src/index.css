@@ -40,6 +40,14 @@ body {
   font-family: 'Changa', sans-serif;
 }
 
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 /* color-scheme بيظبط عناصر المتصفح نفسها: أيقونة التاريخ والقوائم المنسدلة وشريط التمرير */
 html.dark {
   color-scheme: dark;

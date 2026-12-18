@@ -26,11 +26,11 @@ const Banner = ({ stats, loading }) => {
 
 
   return (
-    <section className="bg-[#F0F3FF] dark:bg-slate-900/50 w-full px-4 py-10 lg:py-16">
+    <section className="bg-[#F0F3FF] dark:bg-slate-900/50 w-full px-3 sm:px-4 py-8 sm:py-10 lg:py-16">
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-6 lg:gap-10">
-        <div className="inline-flex gap-2 items-center px-4 py-2 bg-white dark:bg-slate-900 rounded-full shadow-sm text-[11px] lg:text-sm">
-          <MdVerified color="#FD761A" size={16} />
-          <p className="text-[#006591] dark:text-sky-400 font-semibold">المنصة الأولى المعتمدة لخدمات الصيانة والمهن المنزلية في مصر</p>
+        <div className="inline-flex max-w-full gap-2 items-start sm:items-center px-3 sm:px-4 py-2 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-full shadow-sm text-[11px] lg:text-sm">
+          <MdVerified color="#FD761A" size={16} className="shrink-0 mt-0.5 sm:mt-0" />
+          <p className="min-w-0 text-center text-[#006591] dark:text-sky-400 font-semibold leading-relaxed">المنصة الأولى المعتمدة لخدمات الصيانة والمهن المنزلية في مصر</p>
         </div>
 
         <h1 className="text-center font-extrabold leading-tight text-3xl sm:text-4xl lg:text-5xl">

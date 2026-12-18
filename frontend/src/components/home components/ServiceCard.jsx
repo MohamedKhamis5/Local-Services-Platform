@@ -5,7 +5,7 @@ const ServiceCard = ({ slug, Icon, color, title, overview, count, loading }) => 
   return (
     <Link
       to={`/services/${slug}`}
-      className="group bg-white dark:bg-slate-900 w-full h-full rounded-3xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between text-right border border-slate-100 dark:border-slate-800"
+      className="group bg-white dark:bg-slate-900 w-full h-full min-w-0 rounded-3xl p-4 sm:p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition flex flex-col justify-between text-right border border-slate-100 dark:border-slate-800"
     >
       <div>
         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 text-2xl ${color}`}>

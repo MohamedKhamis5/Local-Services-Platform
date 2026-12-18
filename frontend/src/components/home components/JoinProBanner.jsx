@@ -12,7 +12,7 @@ const JoinProBanner = ({ user }) => {
   if (user?.role && user.role !== "customer") return null;
   return (
     <section className="w-full px-4 pb-16 lg:pb-24 bg-[#F7F9FC] dark:bg-slate-950">
-      <div className="max-w-6xl mx-auto rounded-[2rem] bg-linear-to-l from-[#EA580C] to-[#C2410C] p-8 lg:p-12 text-white grid lg:grid-cols-[1.4fr_1fr] gap-8 items-center">
+      <div className="max-w-6xl mx-auto rounded-[2rem] bg-linear-to-l from-[#EA580C] to-[#C2410C] p-5 sm:p-8 lg:p-12 text-white grid lg:grid-cols-[1.4fr_1fr] gap-6 sm:gap-8 items-center">
         <div className="space-y-4">
           <p className="text-sm font-bold text-orange-50">انضم لشبكة مهارتي</p>
           <h2 className="text-2xl lg:text-4xl font-extrabold leading-tight">عندك حرفة؟ زوّد دخلك واستقبل طلبات قريبة منك</h2>

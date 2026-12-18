@@ -8,7 +8,9 @@ import {
   LuLogOut,
   LuHouse,
   LuSun,
-  LuMoon } from
+  LuMoon,
+  LuMenu,
+  LuX } from
 "react-icons/lu";
 import { logout } from "../../lib/api";
 import { useTheme } from "../../lib/useTheme";
@@ -21,6 +23,7 @@ const menu = [
 
 const AdminBar = ({ active }) => {
   const [leaving, setLeaving] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const { dark, toggle } = useTheme();
 
 
@@ -44,28 +47,41 @@ const AdminBar = ({ active }) => {
 
   return (
     <aside
-      className="print:hidden card w-full lg:w-[240px] shrink-0 p-4 lg:sticky lg:top-4 lg:min-h-[560px] flex flex-col gap-3"
+      className="print:hidden card w-full lg:w-[240px] shrink-0 p-3 sm:p-4 lg:sticky lg:top-4 lg:min-h-[560px] flex flex-col gap-3"
     >
-      <div className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+        <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl shrink-0">
           <LuWrench />
         </div>
         <div>
           <div className="font-extrabold text-lg leading-5 text-sky-700 dark:text-sky-400">مهارتي</div>
           <div className="text-[10px] text-slate-600 dark:text-slate-400">لوحة الإدارة العليا</div>
         </div>
+        </div>
+        <button
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="admin-navigation"
+          onClick={() => setMenuOpen((value) => !value)}
+          className="lg:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          aria-label={menuOpen ? "إغلاق قائمة الإدارة" : "فتح قائمة الإدارة"}
+        >
+          {menuOpen ? <LuX size={20} /> : <LuMenu size={20} />}
+        </button>
       </div>
 
+      <div id="admin-navigation" className={`${menuOpen ? "flex" : "hidden"} lg:flex flex-col flex-1 gap-3`}>
       <nav aria-label="أقسام الإدارة" className="flex flex-col gap-1 mt-2">
         {menu.map((m) =>
-        <Link key={m.key} to={m.to} className={cls(m.key)}>
+        <Link key={m.key} to={m.to} onClick={() => setMenuOpen(false)} className={cls(m.key)}>
             <m.icon />
             {m.name}
           </Link>
         )}
       </nav>
 
-      <div className="lg:mt-auto flex flex-row flex-wrap lg:flex-col gap-1">
+      <div className="lg:mt-auto flex flex-col gap-1">
         
         <button
           type="button"
@@ -93,6 +109,7 @@ const AdminBar = ({ active }) => {
           <LuLogOut />
           {leaving ? "جارٍ الخروج..." : "تسجيل الخروج"}
         </button>
+      </div>
       </div>
     </aside>);
 

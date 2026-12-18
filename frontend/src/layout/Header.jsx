@@ -127,7 +127,7 @@ function Header({ log, user, onLogout }) {
           <span className="text-lg sm:text-xl font-bold text-[#006B96] dark:text-sky-400">مهارتي</span>
         </NavLink>
 
-        <nav aria-label="القائمة الرئيسية" className="hidden lg:flex items-center gap-4 xl:gap-6">
+        <nav aria-label="القائمة الرئيسية" className="hidden xl:flex items-center gap-4">
           {links.map((link) =>
           <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
@@ -170,7 +170,7 @@ function Header({ log, user, onLogout }) {
 
           <Link
             to={cta.to}
-            className={`hidden md:inline-flex items-center justify-center ${ctaClass}`}
+            className={`hidden xl:inline-flex items-center justify-center ${ctaClass}`}
           >
             {cta.label}
           </Link>
@@ -191,7 +191,7 @@ function Header({ log, user, onLogout }) {
 
               <CgProfile size={24} className="text-slate-600 dark:text-slate-400" />
               }
-                <span className="hidden sm:inline max-w-32 lg:max-w-none truncate">
+                <span className="hidden xl:inline max-w-32 truncate">
                   {fullname}
                 </span>
               </Link>
@@ -221,7 +221,7 @@ function Header({ log, user, onLogout }) {
             aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
             aria-expanded={open}
             onClick={() => toggleMenu("nav")}
-            className="lg:hidden w-9 h-9 inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-300 hover:text-[#006B96] dark:hover:text-sky-300 cursor-pointer"
+            className="xl:hidden w-9 h-9 inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-300 hover:text-[#006B96] dark:hover:text-sky-300 cursor-pointer"
           >
             {open ? <IoClose size={24} /> : <IoMenu size={24} />}
           </button>
@@ -254,11 +254,11 @@ function Header({ log, user, onLogout }) {
       }
 
       {open &&
-      <nav aria-label="قائمة الموبايل" className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 flex flex-col gap-2">
+      <nav aria-label="قائمة الموبايل" className="xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 flex flex-col gap-2 max-h-[calc(100vh-3.5rem)] overflow-y-auto">
           <button
           type="button"
           onClick={() => toggleMenu("search")}
-          className="sm:hidden flex min-h-10 items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300"
+          className="flex min-h-10 items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300"
         >
             <IoSearchOutline size={18} />
             بحث عن خدمة
@@ -276,7 +276,7 @@ function Header({ log, user, onLogout }) {
           <Link
           to={cta.to}
           onClick={closeMenu}
-          className={`md:hidden mt-2 w-full inline-flex items-center justify-center ${ctaClass}`}
+          className={`xl:hidden mt-2 w-full inline-flex items-center justify-center ${ctaClass}`}
         >
             {cta.label}
           </Link>

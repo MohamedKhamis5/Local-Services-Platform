@@ -77,7 +77,7 @@ const OrderSummary = ({ order, orderNumber }) => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <InfoBox label="الميزانية المقترحة من العميل">
             <span className="text-xl text-[#00658f] dark:text-sky-400">{order.budgetText}</span>
           </InfoBox>

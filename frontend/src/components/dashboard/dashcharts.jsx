@@ -134,13 +134,13 @@ const RevenueChart = ({ chart = {} }) => {
           </p>
         </div>
 
-        <div className="chip p-1 flex text-[11px] font-bold">
+        <div className="chip max-w-full p-1 flex flex-nowrap overflow-x-auto scrollbar-hide text-[11px] font-bold">
           {tabs.map((t) =>
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
             className={
-            "rounded-lg px-3 py-2 cursor-pointer " + (
+            "shrink-0 whitespace-nowrap rounded-lg px-3 py-2 cursor-pointer " + (
             tab === t.key ?
             "bg-white dark:bg-slate-700 shadow text-sky-700 dark:text-sky-400" :
             "text-slate-600 dark:text-slate-400")

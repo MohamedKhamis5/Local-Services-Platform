@@ -48,7 +48,7 @@ const AdminDashboard = ({ routes = {}, onRangeChange, onOrderView }) => {
   return (
     <div
       dir="rtl"
-      className="adminPage min-h-screen p-4 flex flex-col lg:flex-row gap-4 lg:items-start text-slate-800 dark:text-slate-200"
+      className="adminPage min-h-screen p-3 sm:p-4 flex flex-col lg:flex-row gap-4 lg:items-start text-slate-800 dark:text-slate-200"
     >
       <AdminBar active="overview" />
 
@@ -61,7 +61,7 @@ const AdminDashboard = ({ routes = {}, onRangeChange, onOrderView }) => {
               تحديث حي ومباشر للمنصة
             </div>
 
-            <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
               لوحة القيادة والمؤشرات العامة
             </h1>
 
@@ -72,18 +72,18 @@ const AdminDashboard = ({ routes = {}, onRangeChange, onOrderView }) => {
           </div>
 
           <div className="flex flex-col gap-3 items-start">
-            <label className="card px-4 py-2 text-sm flex items-center gap-2">
+            <label className="card min-w-0 w-full px-3 sm:px-4 py-2 text-sm flex items-center gap-2">
               <LuSearch className="text-sky-600 dark:text-sky-400" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 aria-label="بحث برقم الطلب أو العميل"
                 placeholder="بحث برقم الطلب أو العميل"
-                className="bg-transparent outline-none"
+                className="min-w-0 w-full bg-transparent outline-none"
               />
             </label>
 
-            <label className="card px-4 py-2 text-sm flex items-center gap-2">
+            <label className="card max-w-full px-3 sm:px-4 py-2 text-sm flex items-center gap-2">
               <LuCalendar className="text-sky-600 dark:text-sky-400" />
               <select
                 aria-label="الفترة الزمنية"

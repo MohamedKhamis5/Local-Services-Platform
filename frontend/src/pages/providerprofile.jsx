@@ -67,7 +67,7 @@ export default function ProviderProfile({ user }) {
             <ProfileHero provider={provider} metrics={metrics} />
 
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
-              <div className="flex overflow-x-auto border-b border-slate-100 dark:border-slate-800 px-2" role="tablist" aria-label="أقسام الملف">
+              <div className="flex flex-nowrap overflow-x-auto scrollbar-hide border-b border-slate-100 dark:border-slate-800 px-2" role="tablist" aria-label="أقسام الملف">
                 {tabs.map((t) =>
                 <button
                   key={t.key}
@@ -75,7 +75,7 @@ export default function ProviderProfile({ user }) {
                   role="tab"
                   aria-selected={tab === t.key}
                   onClick={() => setTab(t.key)}
-                  className={`px-4 py-4 text-sm font-bold whitespace-nowrap border-b-2 -mb-px cursor-pointer transition ${
+                  className={`shrink-0 px-4 py-4 text-sm font-bold whitespace-nowrap border-b-2 -mb-px cursor-pointer transition ${
                   tab === t.key ? "border-[#006591] dark:border-sky-500 text-[#006591] dark:text-sky-400" : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"}`
                   }
                 >

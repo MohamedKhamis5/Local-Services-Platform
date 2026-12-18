@@ -23,7 +23,7 @@ export default function AuthLayout({ active, children, width = "max-w-xl" }) {
 
 
   return (
-    <div dir="rtl" className="relative min-h-screen bg-linear-to-b from-[#eef4fb] dark:from-slate-950 via-[#f3f7fa] dark:via-slate-900 to-[#fff4ec] dark:to-slate-950 py-8 sm:py-12 px-4 text-slate-800 dark:text-slate-200">
+    <div dir="rtl" className="relative min-h-screen bg-linear-to-b from-[#eef4fb] dark:from-slate-950 via-[#f3f7fa] dark:via-slate-900 to-[#fff4ec] dark:to-slate-950 py-6 sm:py-12 px-3 sm:px-4 text-slate-800 dark:text-slate-200">
       
       <button
         type="button"
@@ -40,12 +40,12 @@ export default function AuthLayout({ active, children, width = "max-w-xl" }) {
             <span className="w-11 h-11 rounded-xl bg-[#006591] dark:bg-[#0077a8] text-white flex items-center justify-center shadow-sm text-xl">
               <LuWrench />
             </span>
-            <span className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">مهارتي</span>
+            <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">مهارتي</span>
           </Link>
           <p className="text-sm text-slate-600 dark:text-slate-400">بوابتك الموثوقة لأفضل الكفاءات والخدمات المهنية في مصر</p>
         </header>
 
-        <main className="bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-black/30 border border-slate-100 dark:border-slate-800 p-5 sm:p-8">
+        <main className="min-w-0 bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-black/30 border border-slate-100 dark:border-slate-800 p-4 sm:p-8">
           <h1 className="sr-only">{active === "login" ? "تسجيل الدخول إلى مهارتي" : "إنشاء حساب جديد في مهارتي"}</h1>
           <nav className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl grid grid-cols-2 gap-1 mb-7" aria-label="نوع العملية">
             {tab("login", "/login", LuLogIn, "تسجيل الدخول")}

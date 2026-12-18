@@ -4,8 +4,8 @@ import { LuShieldCheck, LuCircleCheck, LuArrowLeft } from "react-icons/lu";
 
 
 export const AboutPage = () =>
-<div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 py-12">
-    <div className="w-[92%] max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-8 shadow-xs space-y-6">
+<div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 py-8 sm:py-12">
+    <div className="w-[calc(100%_-_1.5rem)] sm:w-[92%] max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-4 sm:p-8 shadow-xs space-y-5 sm:space-y-6">
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/10 text-[#0369a1] dark:text-sky-400 text-xs font-bold">
         <LuShieldCheck />
         <span>منصة مهارتي للصيانة والخدمات المنزلية</span>
@@ -38,8 +38,8 @@ export const AboutPage = () =>
 
 
 export const JoinCraftsmanPage = () =>
-<div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 py-12">
-    <div className="w-[92%] max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-8 shadow-xs text-center space-y-5">
+<div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 py-8 sm:py-12">
+    <div className="w-[calc(100%_-_1.5rem)] sm:w-[92%] max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-4 sm:p-8 shadow-xs text-center space-y-5">
       <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
         انضم كمهني معتمد وزد دخلك مع مهارتي
       </h1>
@@ -61,8 +61,8 @@ export const JoinCraftsmanPage = () =>
 
 
 export const FaqTermsPage = ({ mode = "faq" }) =>
-<div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 py-12">
-    <div className="w-[92%] max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-8 shadow-xs space-y-6">
+<div dir="rtl" className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 py-8 sm:py-12">
+    <div className="w-[calc(100%_-_1.5rem)] sm:w-[92%] max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 p-4 sm:p-8 shadow-xs space-y-5 sm:space-y-6">
       <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
         {mode === "terms" ?
       "الشروط والأحكام وسياسة الضمان" :

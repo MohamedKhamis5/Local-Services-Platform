@@ -65,7 +65,7 @@ const DisputeDetails = ({ id, onClose, onChanged }) => {
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={onClose}>
       <div
         dir="rtl"
-        className="card w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 flex flex-col gap-4"
+        className="card w-full max-w-3xl max-h-[90vh] overflow-y-auto p-4 sm:p-6 flex flex-col gap-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -85,7 +85,7 @@ const DisputeDetails = ({ id, onClose, onChanged }) => {
 
         {data &&
         <>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 text-xs">
               <div className="chip p-3">
                 <div className="text-slate-600 dark:text-slate-400">مبلغ الضمان المحتجز</div>
                 <b className="text-base text-slate-900 dark:text-slate-100">{formatMoney(d.escrowAmount)}</b>
@@ -240,12 +240,12 @@ export default function AdminDisputes() {
   return (
     <div
       dir="rtl"
-      className="adminPage min-h-screen p-4 flex flex-col lg:flex-row gap-4 lg:items-start text-slate-800 dark:text-slate-200"
+      className="adminPage min-h-screen p-3 sm:p-4 flex flex-col lg:flex-row gap-4 lg:items-start text-slate-800 dark:text-slate-200"
     >
       <AdminBar active="disputes" />
 
       <main className="w-full flex-1 min-w-0 flex flex-col gap-4">
-        <div className="card p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="card p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
               إدارة النزاعات والشكاوى
@@ -255,7 +255,7 @@ export default function AdminDisputes() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center w-full sm:w-auto">
             <div className="chip px-4 py-2">
               <div className="text-[10px] text-slate-600 dark:text-slate-400">نزاعات مفتوحة</div>
               <b className="text-lg text-slate-900 dark:text-slate-100">{data.stats.open || 0}</b>
@@ -272,13 +272,13 @@ export default function AdminDisputes() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-nowrap overflow-x-auto scrollbar-hide items-center gap-2 pb-1">
             {TABS.map((t) =>
             <button
               key={t.key}
               type="button"
               onClick={() => setFilter(t.key)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${
+              className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition ${
               filter === t.key ?
               "bg-[#006699] dark:bg-[#0077a8] text-white" :
               "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"}`

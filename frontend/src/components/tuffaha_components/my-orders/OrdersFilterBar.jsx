@@ -23,7 +23,7 @@ const OrdersFilterBar = ({
   return (
     <div dir="rtl" className="space-y-4 mb-6">
       
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-2 shadow-2xs flex items-center gap-2 overflow-x-auto">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-2 shadow-2xs flex items-center gap-2 overflow-x-auto flex-nowrap scrollbar-hide">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.key;
           return (
@@ -31,7 +31,7 @@ const OrdersFilterBar = ({
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
               isActive ?
               "bg-[#025988] dark:bg-[#0077a8] text-white shadow-xs" :
               "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"}`
@@ -70,13 +70,13 @@ const OrdersFilterBar = ({
         </div>
 
         
-        <div className="flex items-center justify-end gap-2.5">
+        <div className="min-w-0 flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-2.5">
           <div className="flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs">
             <span className="text-slate-600 dark:text-slate-400 whitespace-nowrap">الترتيب:</span>
             <select aria-label="ترتيب الطلبات"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="font-bold text-slate-700 dark:text-slate-300 bg-transparent focus:outline-none cursor-pointer"
+            className="min-w-0 max-w-[170px] font-bold text-slate-700 dark:text-slate-300 bg-transparent focus:outline-none cursor-pointer"
             >
               <option value="newest">الأحدث أولاً</option>
               <option value="oldest">الأقدم أولاً</option>

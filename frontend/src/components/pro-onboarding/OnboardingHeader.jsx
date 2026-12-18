@@ -35,7 +35,7 @@ export default function OnboardingHeader({ step, percent, done, onStep, disabled
         </div>
       </div>
 
-      <ol className="grid grid-cols-4 gap-1.5 sm:gap-3 mt-6">
+      <ol className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-6">
         {STEPS.map((s) => {
           const current = s.n === step;
           const ok = done[s.key];
@@ -46,7 +46,7 @@ export default function OnboardingHeader({ step, percent, done, onStep, disabled
                 disabled={disabled}
                 aria-current={current ? "step" : undefined}
                 onClick={() => onStep(s.n)}
-                className={`w-full h-full rounded-2xl border p-2 sm:p-3 text-center sm:text-right transition cursor-pointer disabled:cursor-default flex flex-col sm:flex-row items-center gap-2 ${
+                className={`w-full min-h-14 h-full rounded-2xl border p-2 sm:p-3 text-center sm:text-right transition cursor-pointer disabled:cursor-default flex flex-row sm:flex-row items-center gap-2 ${
                 current ? "border-[#006591] dark:border-sky-500 bg-sky-50/70 dark:bg-sky-500/10" : "border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800"}`
                 }
               >
@@ -57,7 +57,7 @@ export default function OnboardingHeader({ step, percent, done, onStep, disabled
                 >
                   {ok ? <LuCheck aria-label="مكتملة" /> : s.n}
                 </span>
-                <span className={`text-[10px] sm:text-xs font-bold leading-tight ${current ? "text-[#006591] dark:text-sky-400" : "text-slate-600 dark:text-slate-300"}`}>{s.title}</span>
+                <span className={`min-w-0 text-[11px] sm:text-xs font-bold leading-tight ${current ? "text-[#006591] dark:text-sky-400" : "text-slate-600 dark:text-slate-300"}`}>{s.title}</span>
               </button>
             </li>);
 

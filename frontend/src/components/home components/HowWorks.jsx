@@ -2,7 +2,7 @@ import steps from "../../data/Steps";
 
 function HowWorks() {
   return (
-    <section className="bg-[#F0F3FF] dark:bg-slate-900/50 w-full px-4 py-16">
+    <section className="bg-[#F0F3FF] dark:bg-slate-900/50 w-full px-3 sm:px-4 py-12 sm:py-16">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
           <span className="inline-block rounded-full bg-white dark:bg-slate-900 px-4 py-1 text-sm font-medium text-blue-600 dark:text-blue-400 shadow-sm">
@@ -26,7 +26,7 @@ function HowWorks() {
             return (
               <div
                 key={step.id}
-                className="relative rounded-2xl bg-white dark:bg-slate-900 p-8 text-center shadow-sm"
+                className="relative rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-8 text-center shadow-sm"
               >
                 <span
                   className={`absolute -top-3 right-1/2 flex h-7 w-7 translate-x-10 items-center justify-center rounded-full text-sm font-bold text-white ${step.badgeColor}`}

@@ -73,7 +73,7 @@ const MessageSection = ({ form, onChange, template, maxImages = 3 }) => {
         إرفاق صور سابقة لأعمال مماثلة أو قطع مقترحة (اختياري)
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
         <label
           className={
           "h-28 bg-[#F0F3FF] dark:bg-slate-800 rounded-xl flex flex-col items-center justify-center gap-1 " + (

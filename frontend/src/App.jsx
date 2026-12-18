@@ -95,7 +95,7 @@ const App = () => {
   return (
     <>
       {!bare && <Header log={log} user={user} onLogout={handleLogout} />}
-      <Main>
+      <Main className="min-w-0">
         <ErrorBoundary path={pathname}>
           <Suspense fallback={<LoadingState className="min-h-screen" />}>
             <Routes>
