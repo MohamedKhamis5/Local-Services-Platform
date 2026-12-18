@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Step3BudgetScheduleLocation
+ * الوصف (Purpose): يعرض مرحلة من خطوات الواجهة ويربط حالة اكتمالها بالتقدم.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /create-request
+ * نقاط مهمة للشرح (Key Notes): props: Step3BudgetScheduleLocation(budget,setBudget,negotiable,setNegotiable,date,setDate,minDate,…)؛ hooks: useState؛ مكونات: AddressCard, AddressFormModal, MapView, ErrorState, SkeletonCards؛ تفاعلات: onClick, onChange, onRetry, onSelect.
+ */
 import { useState } from "react";
 import { LuWallet, LuPlus, LuMapPin, LuNavigation, LuHandshake } from "react-icons/lu";
 import AddressCard from "../../addresses/AddressCard";

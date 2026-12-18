@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CreateRequestMain
+ * الوصف (Purpose): يربط أقسام الصفحة بالحالة والبيانات ويضبط تدفق التفاعلات الرئيسية.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /create-request
+ * نقاط مهمة للشرح (Key Notes): props: CreateRequestMain(user)؛ hooks: useNavigate, useSearchParams, useState, useRef, useApi, useEffect؛ API: /api/user/addresses, /api/services/post؛ مكونات: Step1TitleCategory, Step2ProblemDetails, Step3BudgetScheduleLocation, RequestSummarySidebar؛ تفاعلات: onAddressSaved, onClick.
+ */
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { LuArrowRight, LuInfo, LuSend, LuBadgeCheck } from "react-icons/lu";

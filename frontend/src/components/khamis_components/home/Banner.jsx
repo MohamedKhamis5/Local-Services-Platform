@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Banner
+ * الوصف (Purpose): يعرض بانر الصفحة الرئيسية وحقل البحث للوصول إلى الخدمات.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): props: Banner(stats,loading)؛ مكونات: SearchBar.
+ */
 import { MdVerified, MdOutlineVerifiedUser } from "react-icons/md";
 import { FaUserFriends } from "react-icons/fa";
 import { FaStar } from "react-icons/fa6";

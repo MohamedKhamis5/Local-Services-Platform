@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): MessageSection
+ * الوصف (Purpose): يتيح للمهني كتابة الرسالة المرفقة بعرض السعر.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: MessageSection(form,onChange,template,maxImages)؛ مكونات: SectionTitle؛ تفاعلات: onClick, onChange.
+ */
 import { LuSparkles, LuImagePlus, LuX } from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 

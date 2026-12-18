@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Cards
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: Cards(icon,iconBg,badge,badgeStyle,badgeDotColor,value,unit,…).
+ */
 const Cards = ({
   icon,
   iconBg = "bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400",

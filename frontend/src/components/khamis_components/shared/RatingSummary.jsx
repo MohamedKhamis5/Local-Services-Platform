@@ -1,6 +1,13 @@
+/*
+ * المكون (Component): RatingSummary
+ * الوصف (Purpose): يلخص متوسط التقييمات وتوزيع النجوم في النطاق المحدد.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id, /reviews
+ * نقاط مهمة للشرح (Key Notes): props: RatingSummary(summary)؛ مكونات: StarRating.
+ */
 import { LuShieldCheck } from "react-icons/lu";
-import StarRating from "../common/StarRating";
-import { REVIEW_CRITERIA } from "../../config/reviews";
+import StarRating from "./StarRating";
+import { REVIEW_CRITERIA } from "../../../config/reviews";
 
 
 export default function RatingSummary({ summary }) {

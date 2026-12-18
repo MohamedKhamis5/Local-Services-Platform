@@ -12,6 +12,7 @@ const {
   requireRole
 } = require("../lib/common");
 const { CITIES, CITY_NAMES, normalizePhone, isEgyptianMobile } = require("../config/locale");
+const { phoneTaken } = require("./auth");
 
 router.use(["/api/user/profile", "/api/user/avatar", "/api/user/addresses", "/api/me/summary"], authmiddleware, requireRole());
 
@@ -47,8 +48,10 @@ router.patch("/api/user/profile", async (req, res) => {
     user.lname = str(b.lname, 40);
   }
   if (b.phone !== undefined) {
-    if (!isEgyptianMobile(b.phone)) errors.phone = "أدخل رقم موبايل مصري صحيح (010 / 011 / 012 / 015)";else
-    user.phone = normalizePhone(b.phone);
+    const phone = normalizePhone(b.phone);
+    if (!isEgyptianMobile(phone)) errors.phone = "أدخل رقم موبايل مصري صحيح (010 / 011 / 012 / 015)";else
+    if (phone !== user.phone && await phoneTaken(phone, user._id)) errors.phone = "رقم الموبايل مستخدم من قبل";else
+    user.phone = phone;
   }
   if (b.bdate !== undefined) {
     if (!b.bdate) user.bdate = undefined;else

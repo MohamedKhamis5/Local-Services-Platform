@@ -1,22 +1,29 @@
+/*
+ * المكون (Component): SubmitQuote
+ * الوصف (Purpose): يجلب بيانات الطلب ويجمع السعر والجدول والضمان والرسالة لإرسال عرض المهني.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: SubmitQuote(user,log)؛ hooks: useParams, useNavigate, useState, useEffect؛ API: /api/orders/${…}, /api/offers؛ مكونات: OrderSummary, PriceSection, ScheduleSection, WarrantySection, MessageSection, SubmitBar؛ تفاعلات: onRetry, onChange, onDraft, onSend.
+ */
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import OrderSummary from "../components/submit-quote/OrderSummary";
-import PriceSection from "../components/submit-quote/PriceSection";
-import ScheduleSection from "../components/submit-quote/ScheduleSection";
-import WarrantySection from "../components/submit-quote/WarrantySection";
-import MessageSection from "../components/submit-quote/MessageSection";
-import SubmitBar from "../components/submit-quote/SubmitBar";
-import TipsCard from "../components/submit-quote/TipsCard";
-import PaymentProtection from "../components/submit-quote/PaymentProtection";
-import ProMiniCard from "../components/submit-quote/ProMiniCard";
+import OrderSummary from "./OrderSummary";
+import PriceSection from "./PriceSection";
+import ScheduleSection from "./ScheduleSection";
+import WarrantySection from "./WarrantySection";
+import MessageSection from "./MessageSection";
+import SubmitBar from "./SubmitBar";
+import TipsCard from "./TipsCard";
+import PaymentProtection from "./PaymentProtection";
+import ProMiniCard from "./ProMiniCard";
 
-import { currency } from "../data/orders";
-import { quoteTemplate } from "../data/quoteTemplates";
-import { ErrorState } from "../components/common/States";
-import { api, errorMessage } from "../lib/api";
-import { normalizeService, orderCode } from "../lib/orders";
-import { PLATFORM_FEE_PERCENT } from "../config/locale";
+import { currency } from "../../../data/orders";
+import { quoteTemplate } from "../../../data/quoteTemplates";
+import { ErrorState } from "../../common/States";
+import { api, errorMessage } from "../../../lib/api";
+import { normalizeService, orderCode } from "../../../lib/orders";
+import { PLATFORM_FEE_PERCENT } from "../../../config/locale";
 
 const MAX_IMAGES = 3;
 

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { LuUser, LuPhone, LuMail, LuCalendar, LuMapPin, LuHouse, LuHardHat, LuCircleCheck, LuShieldCheck, LuBellRing, LuArrowLeft } from "react-icons/lu";
-import AuthLayout, { SocialLogin } from "../components/auth/AuthLayout";
-import { AuthField, AuthSelect, PasswordField, SubmitButton, FormError } from "../components/auth/AuthFields";
+import AuthLayout, { SocialLogin } from "../components/elemary_components/auth/AuthLayout";
+import { AuthField, AuthSelect, PasswordField, SubmitButton, FormError } from "../components/elemary_components/auth/AuthFields";
 import { api, errorMessage } from "../lib/api";
 import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, isEgyptianMobile, normalizePhone } from "../config/locale";
 

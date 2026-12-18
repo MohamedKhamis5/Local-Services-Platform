@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): SectionTitle
+ * الوصف (Purpose): يعرض عنوانًا موحدًا لأقسام نموذج تقديم العرض مع علامته البصرية.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: SectionTitle(num,title,subtitle,children).
+ */
 
 const SectionTitle = ({ num, title, subtitle, children }) => {
   return (

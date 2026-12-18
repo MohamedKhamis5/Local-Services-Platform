@@ -1,4 +1,11 @@
-import { fileUrl } from "../../config/locale";
+/*
+ * المكون (Component): ProviderAvatar
+ * الوصف (Purpose): يعرض صورة المهني أو حرفه الأول بقيمة احتياطية متناسقة.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /, /services, /services/:category, /providers/:id, /reviews, /profile, /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: ProviderAvatar(name,src,className).
+ */
+import { fileUrl } from "../../../config/locale";
 
 
 export default function ProviderAvatar({ name = "", src, className = "w-16 h-16 text-lg" }) {

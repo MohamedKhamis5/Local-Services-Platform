@@ -1,13 +1,20 @@
+/*
+ * المكون (Component): ServicesExplore
+ * الوصف (Purpose): يعرض استعراض الخدمات مع الفلاتر والبحث والترقيم ويحدّث نتائج API.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /services, /services/:category
+ * نقاط مهمة للشرح (Key Notes): hooks: useParams, useSearchParams, useNavigate, useState, useApi؛ API: /api/catalog?${…}؛ مكونات: ExploreFilters, ServiceOfferCard, Pagination, SkeletonCards, EmptyState, ErrorState؛ تفاعلات: onApply, onReset, onSubmit, onChange.
+ */
 import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { LuSearch, LuMapPin, LuRefreshCw, LuChevronLeft, LuSlidersHorizontal, LuX, LuSearchX, LuShieldCheck, LuArrowLeft } from "react-icons/lu";
-import ExploreFilters from "../components/services-explore/ExploreFilters";
-import ServiceOfferCard from "../components/services-explore/ServiceOfferCard";
-import Pagination from "../components/common/Pagination";
-import { SkeletonCards, EmptyState, ErrorState } from "../components/common/States";
-import { useApi } from "../lib/useApi";
-import { CATEGORY_KEYS, categoryLabel } from "../config/categories";
-import { CITY_NAMES, formatDate } from "../config/locale";
+import ExploreFilters from "./ExploreFilters";
+import ServiceOfferCard from "./ServiceOfferCard";
+import Pagination from "../shared/Pagination";
+import { SkeletonCards, EmptyState, ErrorState } from "../../common/States";
+import { useApi } from "../../../lib/useApi";
+import { CATEGORY_KEYS, categoryLabel } from "../../../config/categories";
+import { CITY_NAMES, formatDate } from "../../../config/locale";
 
 const PER_PAGE = 8;
 const TRENDING = ["صيانة تكييف", "شحن فريون", "تسريب مياه", "تسليك بالوعة", "تركيب سخان", "تنظيف شقة"];

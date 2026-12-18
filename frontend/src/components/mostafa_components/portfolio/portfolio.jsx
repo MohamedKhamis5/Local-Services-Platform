@@ -1,15 +1,22 @@
+/*
+ * المكون (Component): Portfolio
+ * الوصف (Purpose): يجلب مشاريع معرض أعمال المهني ويتيح تصفيتها واستعراض صورها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): hooks: useState, useEffect؛ API: /api/pro/portfolio, /api/pro/portfolio/${…}؛ مكونات: PortfolioHero, UploadProject, PortfolioFilters, ProjectCard, ImageViewer, ExpertTips؛ تفاعلات: onClick, onShare, onPublish, onChange.
+ */
 import { useState, useEffect } from "react";
 
-import PortfolioHero from "../components/portfolio/PortfolioHero";
-import UploadProject from "../components/portfolio/UploadProject";
-import PortfolioFilters from "../components/portfolio/PortfolioFilters";
-import ProjectCard from "../components/portfolio/ProjectCard";
-import ImageViewer from "../components/portfolio/ImageViewer";
-import ExpertTips from "../components/portfolio/ExpertTips";
+import PortfolioHero from "./PortfolioHero";
+import UploadProject from "./UploadProject";
+import PortfolioFilters from "./PortfolioFilters";
+import ProjectCard from "./ProjectCard";
+import ImageViewer from "./ImageViewer";
+import ExpertTips from "./ExpertTips";
 
-import { portfolioCategories } from "../data/portfolio";
-import { ErrorState } from "../components/common/States";
-import { api, errorMessage } from "../lib/api";
+import { portfolioCategories } from "../../../data/portfolio";
+import { ErrorState } from "../../common/States";
+import { api, errorMessage } from "../../../lib/api";
 
 
 const Portfolio = () => {

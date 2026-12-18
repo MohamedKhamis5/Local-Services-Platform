@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ControlPanalMain
+ * الوصف (Purpose): يربط أقسام الصفحة بالحالة والبيانات ويضبط تدفق التفاعلات الرئيسية.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: ControlPanalMain(user)؛ hooks: useNavigate, useApi, useState؛ API: /api/dashboard/customer؛ مكونات: Bannar, MainCards, ActiveRequests, CraftsmanOffers, QuickActions, GoldenGuarantee؛ تفاعلات: onRetry, onEdit, onAcceptOffer, onClose.
+ */
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Bannar from "./Bannar";

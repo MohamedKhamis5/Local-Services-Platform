@@ -1,12 +1,19 @@
+/*
+ * المكون (Component): ReviewsList
+ * الوصف (Purpose): يحمل قائمة التقييمات ويرتبها ويقسمها ويتعامل مع مفيد والإبلاغ والرد.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id, /reviews
+ * نقاط مهمة للشرح (Key Notes): props: ReviewsList(endpoint,mode,loggedIn,showSummary)؛ hooks: useState, useApi؛ API: /api/reviews/${…}/helpful, /api/reviews/${…}/report, /api/reviews/${…}/reply؛ مكونات: ReviewItem, RatingSummary, Pagination, LoadingState, EmptyState, ErrorState؛ تفاعلات: onClick, onChange, onRetry, onHelpful.
+ */
 import { useState } from "react";
 import { LuMessageSquareText } from "react-icons/lu";
 import ReviewItem from "./ReviewItem";
 import RatingSummary from "./RatingSummary";
-import Pagination from "../common/Pagination";
-import { LoadingState, EmptyState, ErrorState } from "../common/States";
-import { useApi } from "../../lib/useApi";
-import { api, errorMessage } from "../../lib/api";
-import { REVIEW_TABS, REVIEW_SORTS } from "../../config/reviews";
+import Pagination from "./Pagination";
+import { LoadingState, EmptyState, ErrorState } from "../../common/States";
+import { useApi } from "../../../lib/useApi";
+import { api, errorMessage } from "../../../lib/api";
+import { REVIEW_TABS, REVIEW_SORTS } from "../../../config/reviews";
 
 const PER_PAGE = 5;
 

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): PortfolioHero
+ * الوصف (Purpose): يعرض مقدمة معرض الأعمال ومعلوماته وإجراء إضافة مشروع.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): props: PortfolioHero(stats,onShare)؛ تفاعلات: onClick.
+ */
 import {
   LuSparkles,
   LuImagePlus,

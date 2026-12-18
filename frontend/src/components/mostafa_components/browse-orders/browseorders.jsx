@@ -1,22 +1,29 @@
+/*
+ * المكون (Component): BrowseOrders
+ * الوصف (Purpose): يجلب الطلبات المتاحة للمهني ويعرض مرشحاتها وعروضها وإحصاءات الحساب.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: BrowseOrders(user,onUserUpdate)؛ hooks: useApi, useMemo, useState, useNavigate؛ API: /api/services/get, /api/pro/dashboard, /api/pro/availability؛ مكونات: WelcomeBar, OrdersTabs, OrdersFilters, OrderCard, WalletCard, ProStats؛ تفاعلات: onToggle, onEditProfile, onChange, onRefresh.
+ */
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { LuCircleChevronDown } from "react-icons/lu";
 
-import WelcomeBar from "../components/browse-orders/WelcomeBar";
-import OrdersTabs from "../components/browse-orders/OrdersTabs";
-import OrdersFilters from "../components/browse-orders/OrdersFilters";
-import OrderCard from "../components/browse-orders/OrderCard";
-import WalletCard from "../components/browse-orders/WalletCard";
-import ProStats from "../components/browse-orders/ProStats";
-import SupportCard from "../components/browse-orders/SupportCard";
-import EditProfileModal from "../components/browse-orders/EditProfileModal";
+import WelcomeBar from "./WelcomeBar";
+import OrdersTabs from "./OrdersTabs";
+import OrdersFilters from "./OrdersFilters";
+import OrderCard from "./OrderCard";
+import WalletCard from "./WalletCard";
+import ProStats from "./ProStats";
+import SupportCard from "./SupportCard";
+import EditProfileModal from "./EditProfileModal";
 
-import { tabs, categories, currency } from "../data/orders";
-import { ErrorState } from "../components/common/States";
-import { api } from "../lib/api";
-import { useApi } from "../lib/useApi";
-import { normalizeService } from "../lib/orders";
-import { DAILY_OFFERS_LIMIT } from "../config/locale";
+import { tabs, categories, currency } from "../../../data/orders";
+import { ErrorState } from "../../common/States";
+import { api } from "../../../lib/api";
+import { useApi } from "../../../lib/useApi";
+import { normalizeService } from "../../../lib/orders";
+import { DAILY_OFFERS_LIMIT } from "../../../config/locale";
 
 const emptyWallet = {
   balance: 0,

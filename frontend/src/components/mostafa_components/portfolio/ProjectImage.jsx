@@ -1,5 +1,12 @@
+/*
+ * المكون (Component): ProjectImage
+ * الوصف (Purpose): يدير رفع الصور أو معاينتها ويمنح المستخدم أدوات اختيارها وإزالتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): props: ProjectImage(image,index,className).
+ */
 import { LuImage } from "react-icons/lu";
-import { fileUrl } from "../../config/locale";
+import { fileUrl } from "../../../config/locale";
 
 
 

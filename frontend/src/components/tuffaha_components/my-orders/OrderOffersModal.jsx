@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrderOffersModal
+ * الوصف (Purpose): يعرض نافذة مخصصة لمعالجة إدخال المستخدم وحفظه.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders
+ * نقاط مهمة للشرح (Key Notes): props: OrderOffersModal(order,onClose,onAcceptOffer,acceptingOfferId)؛ تفاعلات: onClick.
+ */
 import { LuX, LuMapPin, LuClock } from "react-icons/lu";
 import { FaStar, FaCheckCircle } from "react-icons/fa";
 import { CgProfile } from "react-icons/cg";

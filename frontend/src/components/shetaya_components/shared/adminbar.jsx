@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): AdminBar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin, /admin/users, /admin/disputes
+ * نقاط مهمة للشرح (Key Notes): props: AdminBar(active)؛ hooks: useState, useTheme؛ تفاعلات: onClick.
+ */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -12,8 +19,8 @@ import {
   LuMenu,
   LuX } from
 "react-icons/lu";
-import { logout } from "../../lib/api";
-import { useTheme } from "../../lib/useTheme";
+import { logout } from "../../../lib/api";
+import { useTheme } from "../../../lib/useTheme";
 
 const menu = [
 { key: "overview", name: "نظرة عامة والتحليلات", to: "/admin", icon: LuLayoutDashboard },

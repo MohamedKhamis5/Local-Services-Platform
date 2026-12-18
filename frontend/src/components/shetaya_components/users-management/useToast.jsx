@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): useToast
+ * الوصف (Purpose): يوفر Hook لإدارة إشعار مؤقت يعرض رسالة ثم يخفيها تلقائيًا.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin/users
+ * نقاط مهمة للشرح (Key Notes): hooks: useState.
+ */
 import { useState } from "react";
 
 

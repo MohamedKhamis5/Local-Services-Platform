@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrderDetailsMain
+ * الوصف (Purpose): يربط أقسام الصفحة بالحالة والبيانات ويضبط تدفق التفاعلات الرئيسية.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id
+ * نقاط مهمة للشرح (Key Notes): hooks: useParams, useApi, useState؛ API: /api/orders/${…}, /api/orders/${…}/cancel, /api/orders/${…}/confirm-completion؛ مكونات: OrderDetailsHeader, ProblemDetailsCard, IncomingOffersSection, OrderDetailsSidebar, OrderLifecyclePanel, OpenDisputeModal؛ تفاعلات: onRetry, onShare, onCancelOrder, onConfirm.
+ */
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import OrderDetailsHeader from "./OrderDetailsHeader";

@@ -1,8 +1,15 @@
+/*
+ * المكون (Component): TopRatedPros
+ * الوصف (Purpose): يعرض قائمة المهنيين الأعلى تقييمًا في الصفحة الرئيسية.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): hooks: useApi؛ API: /api/providers?sort=rating&limit=3؛ مكونات: ProviderCard, SkeletonCards, EmptyState, ErrorState؛ تفاعلات: onRetry.
+ */
 import { Link } from "react-router-dom";
 import { LuArrowLeft, LuUsers } from "react-icons/lu";
-import ProviderCard from "../providers/ProviderCard";
-import { SkeletonCards, EmptyState, ErrorState } from "../common/States";
-import { useApi } from "../../lib/useApi";
+import ProviderCard from "./ProviderCard";
+import { SkeletonCards, EmptyState, ErrorState } from "../../common/States";
+import { useApi } from "../../../lib/useApi";
 
 
 const TopRatedPros = () => {

@@ -1,8 +1,15 @@
+/*
+ * المكون (Component): BookingSidebar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id
+ * نقاط مهمة للشرح (Key Notes): props: BookingSidebar(provider,services,viewer)؛ hooks: useState؛ مكونات: ComingSoonButton؛ تفاعلات: onClick, onChange.
+ */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LuShieldCheck, LuTimer, LuLock, LuMessageCircle, LuClock, LuSearchCheck } from "react-icons/lu";
-import ComingSoonButton from "../common/ComingSoonButton";
-import { formatMoney } from "../../config/locale";
+import ComingSoonButton from "../../common/ComingSoonButton";
+import { formatMoney } from "../../../config/locale";
 
 const isoDay = (offset = 0) => new Date(Date.now() + offset * 86400000).toISOString().split("T")[0];
 

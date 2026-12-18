@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrdersGuaranteePagination
+ * الوصف (Purpose): يعرض توضيح الضمان وأدوات الانتقال بين صفحات قائمة الطلبات.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders
+ * نقاط مهمة للشرح (Key Notes): props: OrdersGuaranteePagination(currentPage,totalPages,onPageChange,showingFrom,showingTo,totalItems)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import {
   LuShieldCheck,

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): AuthField, AuthSelect, PasswordField, SubmitButton, FormError
+ * الوصف (Purpose): يوفر حقول الإدخال والأزرار وحالات الأخطاء المستخدمة في تسجيل الدخول والتسجيل.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /login, /signup
+ * نقاط مهمة للشرح (Key Notes): props: AuthField(id,label,icon,hint,error,optional,children,…); AuthSelect(id,value,onChange,error,children,...rest); PasswordField(id,label,error,labelExtra,...input); SubmitButton(busy,children,busyText); FormError(message)؛ hooks: useState؛ تفاعلات: onChange, onClick.
+ */
 import { useState } from "react";
 import { LuEye, LuEyeOff, LuLock } from "react-icons/lu";
 

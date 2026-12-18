@@ -1,9 +1,16 @@
+/*
+ * المكون (Component): Verify, Stability, Stats
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin
+ * نقاط مهمة للشرح (Key Notes): props: Verify(count,usersRoute); Stability(system); Stats(stats,currency).
+ */
 import { LuUsers, LuClipboardCheck, LuWallet, LuCircleCheck, LuStar, LuTrendingUp, LuTrendingDown, LuIdCard, LuSlidersHorizontal } from
 
 "react-icons/lu";
 
 import { Link } from "react-router-dom";
-import { num, dash } from "./format.js";
+import { num, dash } from "../../dashboard/format.js";
 
 const Card = ({
   icon: Icon, tone, title, value, unit, note, foot }) => {

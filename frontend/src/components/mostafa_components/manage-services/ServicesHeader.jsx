@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ServicesHeader
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /manage-services
+ * نقاط مهمة للشرح (Key Notes): props: ServicesHeader(onAdd)؛ تفاعلات: onClick.
+ */
 import { LuShieldCheck, LuCirclePlus } from "react-icons/lu";
 
 

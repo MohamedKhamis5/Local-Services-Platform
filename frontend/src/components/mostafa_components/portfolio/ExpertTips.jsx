@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ExpertTips
+ * الوصف (Purpose): يعرض إرشادات لتحسين معرض أعمال المهني وطريقة تقديم مشاريعه.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
 import { LuLightbulb, LuArrowLeft } from "react-icons/lu";
 
 

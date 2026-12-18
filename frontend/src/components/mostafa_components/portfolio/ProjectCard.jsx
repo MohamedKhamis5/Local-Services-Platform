@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ProjectCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): props: ProjectCard(project,categoryName,onEdit,onDelete,onView)؛ مكونات: ProjectImage؛ تفاعلات: onClick.
+ */
 import {
   LuMapPin,
   LuCalendar,
@@ -7,7 +14,7 @@ import {
   LuExternalLink } from
 "react-icons/lu";
 import ProjectImage from "./ProjectImage";
-import { badgeColors } from "../../data/portfolio";
+import { badgeColors } from "../../../data/portfolio";
 
 
 const ProjectCard = ({ project, categoryName, onEdit, onDelete, onView }) => {

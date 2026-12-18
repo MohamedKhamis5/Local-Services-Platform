@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): SupportCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
 import { LuHeadset, LuMessageSquare, LuPhone } from "react-icons/lu";
 
 

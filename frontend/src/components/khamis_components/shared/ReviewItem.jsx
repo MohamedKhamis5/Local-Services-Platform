@@ -1,9 +1,16 @@
+/*
+ * المكون (Component): ReviewItem
+ * الوصف (Purpose): يعرض تقييمًا واحدًا ويتيح مفيدًا والإبلاغ والرد وفق صلاحيات المستخدم.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id, /reviews
+ * نقاط مهمة للشرح (Key Notes): props: ReviewItem(review,mode,loggedIn,onHelpful,onReport,onReply)؛ hooks: useState؛ مكونات: StarRating, ProviderAvatar؛ تفاعلات: onSubmit, onChange, onClick.
+ */
 import { useState } from "react";
 import { MdVerified } from "react-icons/md";
 import { LuThumbsUp, LuFlag, LuReply, LuShieldCheck, LuReceipt } from "react-icons/lu";
-import StarRating from "../common/StarRating";
-import ProviderAvatar from "../providers/ProviderAvatar";
-import { fileUrl, formatDate } from "../../config/locale";
+import StarRating from "./StarRating";
+import ProviderAvatar from "./ProviderAvatar";
+import { fileUrl, formatDate } from "../../../config/locale";
 
 
 export default function ReviewItem({ review: r, mode = "public", loggedIn, onHelpful, onReport, onReply }) {

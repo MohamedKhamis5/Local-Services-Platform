@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Modal from "../common/Modal";
+import Modal from "../khamis_components/shared/Modal";
 import { LocationPicker } from "../maps/LazyMaps";
 import { api, errorMessage } from "../../lib/api";
 import { ADDRESS_LABELS } from "../../lib/addresses";

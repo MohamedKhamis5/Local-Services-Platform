@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ServicesToolbar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /manage-services
+ * نقاط مهمة للشرح (Key Notes): props: ServicesToolbar(search,onSearch,tabs,category,onCategory,status,onStatus)؛ تفاعلات: onChange, onClick.
+ */
 import { LuSearch } from "react-icons/lu";
 
 

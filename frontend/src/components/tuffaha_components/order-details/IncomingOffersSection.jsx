@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): IncomingOffersSection
+ * الوصف (Purpose): يعرض العروض الواردة على الطلب ويتيح متابعة تفاصيل العرض واختياره.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id
+ * نقاط مهمة للشرح (Key Notes): props: IncomingOffersSection(orderId,offers,orderStatus,acceptedOfferId)؛ hooks: useParams, useState, useMemo؛ تفاعلات: onClick.
+ */
 import { useState, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FaStar, FaCheckCircle } from "react-icons/fa";

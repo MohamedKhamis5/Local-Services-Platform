@@ -1,4 +1,11 @@
-import steps from "../../data/Steps";
+/*
+ * المكون (Component): HowWorks
+ * الوصف (Purpose): يشرح خطوات استخدام المنصة من خلال أقسامها الإرشادية.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
+import steps from "../../../data/Steps";
 
 function HowWorks() {
   return (

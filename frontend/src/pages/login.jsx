@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { LuAtSign, LuArrowLeft } from "react-icons/lu";
-import AuthLayout, { SocialLogin } from "../components/auth/AuthLayout";
-import { AuthField, PasswordField, SubmitButton, FormError } from "../components/auth/AuthFields";
+import AuthLayout, { SocialLogin } from "../components/elemary_components/auth/AuthLayout";
+import { AuthField, PasswordField, SubmitButton, FormError } from "../components/elemary_components/auth/AuthFields";
 import ComingSoonButton from "../components/common/ComingSoonButton";
 import { api, errorMessage, homeForRole, needsOnboarding } from "../lib/api";
 import { PHONE_PLACEHOLDER } from "../config/locale";

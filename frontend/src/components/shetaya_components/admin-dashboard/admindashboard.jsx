@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): AdminDashboard
+ * الوصف (Purpose): يجمع مؤشرات الإدارة والرسوم والطلبات، مع إمكانية تغيير الفترة الزمنية المعروضة.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin
+ * نقاط مهمة للشرح (Key Notes): props: AdminDashboard(routes,onRangeChange,onOrderView)؛ hooks: useState, useApi؛ API: /api/admin/dashboard?days=${…}؛ مكونات: Stats, Verify, Stability, RevenueChart, ServicesChart, Orders؛ تفاعلات: onRetry, onChange, onClick, onView.
+ */
 import { useState } from "react";
 import {
   LuCalendar,
@@ -9,18 +16,18 @@ import {
 import Stats, {
   Verify,
   Stability } from
-"../components/dashboard/dashcards.jsx";
+"./dashcards.jsx";
 
 import RevenueChart, {
   ServicesChart } from
-"../components/dashboard/dashcharts.jsx";
+"./dashcharts.jsx";
 
-import Orders from "../components/dashboard/dashorders.jsx";
-import AdminBar from "../components/dashboard/adminbar.jsx";
-import { ErrorState } from "../components/common/States";
-import { useApi } from "../lib/useApi";
+import Orders from "./dashorders.jsx";
+import AdminBar from "../shared/adminbar.jsx";
+import { ErrorState } from "../../common/States";
+import { useApi } from "../../../lib/useApi";
 
-import "./admindashboard.css";
+import "../shared/admindashboard.css";
 
 const AdminDashboard = ({ routes = {}, onRangeChange, onOrderView }) => {
   const [search, setSearch] = useState("");

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CheckoutSummarySidebar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /checkout/:orderId/:offerId
+ * نقاط مهمة للشرح (Key Notes): props: CheckoutSummarySidebar(order,offer,onConfirmBooking,submitting)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import { FaStar, FaCheckCircle } from "react-icons/fa";
 import {

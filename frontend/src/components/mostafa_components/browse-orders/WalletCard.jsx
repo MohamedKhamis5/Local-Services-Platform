@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): WalletCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: WalletCard(wallet,currency)؛ hooks: useState؛ تفاعلات: onClick.
+ */
 import { useState } from "react";
 import { LuWallet } from "react-icons/lu";
 

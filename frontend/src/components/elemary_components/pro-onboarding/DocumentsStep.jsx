@@ -1,9 +1,16 @@
+/*
+ * المكون (Component): DocumentsStep
+ * الوصف (Purpose): يدير رفع مستندات الهوية والخبرة ومعاينة الملفات وإزالة كل مستند.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: DocumentsStep(documents,done,onChange)؛ hooks: useState؛ API: /api/pro/documents, /api/pro/documents/${…}؛ مكونات: StepCard, FileDropzone؛ تفاعلات: onPick, onDelete.
+ */
 import { useState } from "react";
 import { LuLock } from "react-icons/lu";
 import StepCard from "./StepCard";
-import FileDropzone from "../common/FileDropzone";
-import { api, errorMessage } from "../../lib/api";
-import { fileUrl } from "../../config/locale";
+import FileDropzone from "../../common/FileDropzone";
+import { api, errorMessage } from "../../../lib/api";
+import { fileUrl } from "../../../config/locale";
 
 const ACCEPT = "image/png, image/jpeg, application/pdf";
 const HINT = "PNG أو JPG أو PDF — حتى 10 ميجا";

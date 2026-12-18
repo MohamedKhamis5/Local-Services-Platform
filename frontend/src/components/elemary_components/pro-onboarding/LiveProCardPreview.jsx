@@ -1,8 +1,15 @@
+/*
+ * المكون (Component): LiveProCardPreview
+ * الوصف (Purpose): يعرض معاينة مباشرة لبطاقة المهني بناءً على بيانات نموذج التأهيل.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: LiveProCardPreview(user,form,approved,goldBadge)؛ مكونات: ProviderAvatar.
+ */
 import { LuEye, LuMapPin, LuBriefcase, LuAward } from "react-icons/lu";
 import { MdVerified } from "react-icons/md";
-import ProviderAvatar from "../providers/ProviderAvatar";
-import { categoryLabel } from "../../config/categories";
-import { formatMoney } from "../../config/locale";
+import ProviderAvatar from "../../khamis_components/shared/ProviderAvatar";
+import { categoryLabel } from "../../../config/categories";
+import { formatMoney } from "../../../config/locale";
 
 
 export default function LiveProCardPreview({ user, form, approved, goldBadge }) {

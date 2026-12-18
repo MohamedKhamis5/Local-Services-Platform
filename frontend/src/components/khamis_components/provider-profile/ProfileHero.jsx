@@ -1,7 +1,14 @@
+/*
+ * المكون (Component): ProfileHero
+ * الوصف (Purpose): يعرض معلومات الهوية والصورة ويتيح التعديلات المرتبطة بالملف الشخصي.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id
+ * نقاط مهمة للشرح (Key Notes): props: ProfileHero(provider,metrics)؛ مكونات: ProviderAvatar.
+ */
 import { MdVerified } from "react-icons/md";
 import { FaStar } from "react-icons/fa6";
 import { LuZap, LuTimer, LuMapPin, LuBriefcase, LuAward } from "react-icons/lu";
-import ProviderAvatar from "../providers/ProviderAvatar";
+import ProviderAvatar from "../shared/ProviderAvatar";
 
 
 export default function ProfileHero({ provider: p, metrics }) {

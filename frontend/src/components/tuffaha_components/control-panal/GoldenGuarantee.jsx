@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): GoldenGuarantee
+ * الوصف (Purpose): يعرض ملخص ضمان المنصة ومعلومات الحماية للعميل.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
 import { Link } from "react-router-dom";
 import { LuShieldCheck } from "react-icons/lu";
 

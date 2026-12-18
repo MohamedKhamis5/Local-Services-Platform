@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ProStats
+ * الوصف (Purpose): يعرض ملخصًا رقميًا أو إحصائيًا لحالة البيانات الحالية.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: ProStats(stats).
+ */
 import { LuAward } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 

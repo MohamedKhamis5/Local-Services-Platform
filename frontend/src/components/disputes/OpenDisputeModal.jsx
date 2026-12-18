@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Modal from "../common/Modal";
-import ImagePicker from "../common/ImagePicker";
+import Modal from "../khamis_components/shared/Modal";
+import ImagePicker from "../khamis_components/shared/ImagePicker";
 import { api, errorMessage } from "../../lib/api";
 import { orderCode } from "../../lib/orders";
 import { DISPUTE_CATEGORIES } from "../../config/disputes";

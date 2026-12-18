@@ -1,6 +1,13 @@
+/*
+ * المكون (Component): HelpCard
+ * الوصف (Purpose): يعرض بطاقة تذكيرية بمساعدة المستخدم خلال إكمال مهام التأهيل.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): مكونات: ComingSoonButton.
+ */
 import { Link } from "react-router-dom";
 import { LuHeadset } from "react-icons/lu";
-import ComingSoonButton from "../common/ComingSoonButton";
+import ComingSoonButton from "../../common/ComingSoonButton";
 
 export default function HelpCard() {
   return (

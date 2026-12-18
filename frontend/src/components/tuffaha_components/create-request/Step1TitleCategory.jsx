@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Step1TitleCategory
+ * الوصف (Purpose): يعرض مرحلة من خطوات الواجهة ويربط حالة اكتمالها بالتقدم.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /create-request
+ * نقاط مهمة للشرح (Key Notes): props: Step1TitleCategory(title,setTitle,category,setCategory)؛ تفاعلات: onChange, onClick.
+ */
 import { LuSparkles } from "react-icons/lu";
 import { CATEGORIES } from "../../../config/categories";
 

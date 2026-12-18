@@ -1,7 +1,14 @@
+/*
+ * المكون (Component): ExploreFilters
+ * الوصف (Purpose): يعرض أدوات الفلترة أو البحث ويحول اختيارات المستخدم للمكون الأب.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /services, /services/:category
+ * نقاط مهمة للشرح (Key Notes): props: ExploreFilters(value,counts,onApply,onReset)؛ hooks: useState؛ تفاعلات: onSubmit, onChange, onClick.
+ */
 import { useState } from "react";
 import { LuSlidersHorizontal, LuRotateCcw } from "react-icons/lu";
-import { CATEGORIES } from "../../config/categories";
-import { CITY_NAMES, CURRENCY } from "../../config/locale";
+import { CATEGORIES } from "../../../config/categories";
+import { CITY_NAMES, CURRENCY } from "../../../config/locale";
 
 const PRICE_MAX = 3000;
 

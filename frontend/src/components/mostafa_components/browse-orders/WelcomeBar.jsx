@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): WelcomeBar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: WelcomeBar(onboardingStatus,name,count,city,status,acceptance,online,…)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import { LuMapPin, LuClock3, LuPencil } from "react-icons/lu";
 

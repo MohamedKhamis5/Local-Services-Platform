@@ -9,7 +9,7 @@ const { normalizePhone, isEgyptianMobile } = require("../config/locale");
 
 
 const validateAccount = ({ email, password, phone }) => {
-  if (typeof email !== "string" || !email.includes("@")) {
+  if (typeof email !== "string" || email.trim().length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     return "أدخل بريدًا إلكترونيًا صحيحًا";
   }
   if (typeof password !== "string" || password.length < 6) {
@@ -24,6 +24,12 @@ const validateAccount = ({ email, password, phone }) => {
 const emailTaken = (email) =>
 userModel.exists({ email: email.trim() }).collation({ locale: "en", strength: 2 });
 
+const phoneTaken = (phone, exceptId) =>
+userModel.exists({
+  phone: normalizePhone(phone),
+  ...(exceptId ? { _id: { $ne: exceptId } } : {})
+});
+
 router.post("/api/user/register", async (req, res) => {
   const { fname, lname, phone, city, district, address, email, bdate, password } = req.body;
 
@@ -31,6 +37,10 @@ router.post("/api/user/register", async (req, res) => {
 
   const invalid = validateAccount({ email, password, phone });
   if (invalid) return res.status(400).json({ message: invalid });
+
+  if (await phoneTaken(phone)) {
+    return res.status(409).json({ message: "رقم الموبايل مستخدم من قبل" });
+  }
 
   if (await emailTaken(email)) {
     return res.status(409).json({ message: "البريد الإلكتروني مستخدم من قبل" });
@@ -133,3 +143,4 @@ router.get("/api/user/logout", (req, res) => {
 module.exports = router;
 module.exports.validateAccount = validateAccount;
 module.exports.emailTaken = emailTaken;
+module.exports.phoneTaken = phoneTaken;

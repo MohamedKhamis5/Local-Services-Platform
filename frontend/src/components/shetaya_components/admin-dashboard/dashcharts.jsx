@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ServicesChart, RevenueChart
+ * الوصف (Purpose): يعرض تمثيلًا بصريًا لبيانات الإيراد أو المقاييس والتوزيعات.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin
+ * نقاط مهمة للشرح (Key Notes): props: ServicesChart(services); RevenueChart(chart)؛ hooks: useState؛ تفاعلات: onClick.
+ */
 import { useState } from "react";
 import { LuChartPie, LuFlame } from "react-icons/lu";
 

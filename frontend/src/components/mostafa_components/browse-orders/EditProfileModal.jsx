@@ -1,9 +1,16 @@
+/*
+ * المكون (Component): EditProfileModal
+ * الوصف (Purpose): يعرض نافذة مخصصة لمعالجة إدخال المستخدم وحفظه.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: EditProfileModal(user,onClose,onSaved)؛ hooks: useState؛ API: /api/pro/profile؛ مكونات: Modal؛ تفاعلات: onClose, onSubmit, onChange, onClick.
+ */
 import { useState } from "react";
 import { LuSave } from "react-icons/lu";
-import Modal from "../common/Modal";
-import { api, errorMessage } from "../../lib/api";
-import { CATEGORIES } from "../../config/categories";
-import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, isEgyptianMobile, normalizePhone } from "../../config/locale";
+import Modal from "../../khamis_components/shared/Modal";
+import { api, errorMessage } from "../../../lib/api";
+import { CATEGORIES } from "../../../config/categories";
+import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, isEgyptianMobile, normalizePhone } from "../../../config/locale";
 
 const createForm = (user) => ({
   fname: user?.fname || "",

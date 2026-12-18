@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Pagination
+ * الوصف (Purpose): يعرض ترقيم النتائج ويصدر تغييرات الصفحة إلى المكون الأب.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /services, /services/:category, /providers/:id, /reviews
+ * نقاط مهمة للشرح (Key Notes): props: Pagination(page,pages,total,perPage,onChange,unit)؛ تفاعلات: onClick.
+ */
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 

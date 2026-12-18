@@ -1,9 +1,16 @@
+/*
+ * المكون (Component): ProfileSideCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /profile
+ * نقاط مهمة للشرح (Key Notes): props: ProfileSideCard(user,summary,onAvatarChange)؛ hooks: useRef, useState؛ API: /api/user/avatar؛ مكونات: ProviderAvatar؛ تفاعلات: onClick, onChange.
+ */
 import { useRef, useState } from "react";
 import { MdVerified } from "react-icons/md";
 import { LuCamera, LuUser, LuMapPin, LuCreditCard, LuBellRing, LuChevronLeft } from "react-icons/lu";
-import ProviderAvatar from "../providers/ProviderAvatar";
-import { api, errorMessage } from "../../lib/api";
-import { formatDate } from "../../config/locale";
+import ProviderAvatar from "../../khamis_components/shared/ProviderAvatar";
+import { api, errorMessage } from "../../../lib/api";
+import { formatDate } from "../../../config/locale";
 
 const NAV = [
 { id: "personal", icon: LuUser, label: "البيانات الشخصية" },

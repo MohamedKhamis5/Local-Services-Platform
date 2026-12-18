@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): WarrantySection
+ * الوصف (Purpose): يتيح تحديد مدة الضمان التي يتضمنها عرض السعر.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: WarrantySection(value,onChange)؛ مكونات: SectionTitle؛ تفاعلات: onClick.
+ */
 import { LuBadgeCheck, LuCheck } from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 

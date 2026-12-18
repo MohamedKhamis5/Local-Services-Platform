@@ -1,5 +1,12 @@
+/*
+ * المكون (Component): OrdersTabs
+ * الوصف (Purpose): يعرض تبويبات تصنيف الطلبات المتاحة للتصفح ويبلغ الصفحة بالاختيار.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: OrdersTabs(tabs,active,counts,onChange)؛ تفاعلات: onClick.
+ */
 import { LuLayoutGrid, LuZap } from "react-icons/lu";
-import { CATEGORIES } from "../../config/categories";
+import { CATEGORIES } from "../../../config/categories";
 
 const icons = {
   all: <LuLayoutGrid />,

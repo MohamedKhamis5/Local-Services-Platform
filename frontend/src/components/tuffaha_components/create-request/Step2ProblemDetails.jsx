@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Step2ProblemDetails
+ * الوصف (Purpose): يعرض مرحلة من خطوات الواجهة ويربط حالة اكتمالها بالتقدم.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /create-request
+ * نقاط مهمة للشرح (Key Notes): props: Step2ProblemDetails(description,setDescription,media,setMedia)؛ hooks: useRef, useState؛ تفاعلات: onChange, onDragOver, onDrop, onClick.
+ */
 import { useRef, useState } from "react";
 import { LuImagePlus, LuX, LuInfo, LuVideo, LuFilm } from "react-icons/lu";
 

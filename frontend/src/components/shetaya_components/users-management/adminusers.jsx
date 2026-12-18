@@ -1,26 +1,32 @@
+/*
+ * المكون (Component): AdminUsers
+ * الوصف (Purpose): يدير قائمة المستخدمين ومزودي الخدمات، بما يشمل البحث والتصفية والتصدير وإجراءات الحساب.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin/users
+ * نقاط مهمة للشرح (Key Notes): props: AdminUsers(user)؛ hooks: useState, useToast, useCallback, useEffect؛ API: /api/getusers, /api/admin/users/${…}/status, /api/admin/users/${…}, /api/admin/users؛ مكونات: AdminBar, UsersHead, UsersStats, UsersFilters, Table, UserDetails؛ تفاعلات: onExport, onAdd, onChange, onCheck.
+ */
 import { useCallback, useEffect, useState } from "react";
-import AdminBar from "../components/dashboard/adminbar.jsx";
-import { api, errorMessage } from "../lib/api";
-import { CURRENCY } from "../config/locale";
+import AdminBar from "../shared/adminbar.jsx";
+import { api, errorMessage } from "../../../lib/api";
+import { CURRENCY } from "../../../config/locale";
 
 
-import { useToast } from
-"../components/dashboard/useToast.jsx";
+import { useToast } from "./useToast.jsx";
 
 import UsersHead, { UsersStats, UsersFilters } from
-"../components/users/usersheader.jsx";
-import Table from "../components/users/userstable.jsx";
+"./usersheader.jsx";
+import Table from "./userstable.jsx";
 
 import { UserDetails, AddUser, DeleteUser } from
-"../components/users/usersmodals.jsx";
+"./usersmodals.jsx";
 
 
 import {
   tabList, actText, actResult,
   kindText, buildStats, exportUsers } from
-"../components/users/usersdata.js";
+"../../users/usersdata.js";
 
-import "./admindashboard.css";
+import "../shared/admindashboard.css";
 
 const first = {
   tab: "all",

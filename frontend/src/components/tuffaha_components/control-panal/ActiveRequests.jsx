@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ActiveRequests
+ * الوصف (Purpose): يعرض طلبات العميل النشطة ويوفر إجراءات الوصول إليها وإدارتها.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: ActiveRequests(requests,loading,onEdit)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import {
   LuHash,

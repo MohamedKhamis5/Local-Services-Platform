@@ -1,11 +1,18 @@
+/*
+ * المكون (Component): ReviewFormModal
+ * الوصف (Purpose): يعرض نموذج تقييم الطلب ويحفظ النجوم والمعايير وتعليقات الصور.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /orders
+ * نقاط مهمة للشرح (Key Notes): props: ReviewFormModal(order,onClose,onDone)؛ hooks: useState, useRef, useEffect؛ API: /api/reviews؛ مكونات: Modal, StarRating, ImagePicker؛ تفاعلات: onClose, onSubmit, onChange.
+ */
 import { useEffect, useRef, useState } from "react";
 import { LuBadgeCheck } from "react-icons/lu";
-import Modal from "../common/Modal";
-import StarRating from "../common/StarRating";
-import ImagePicker from "../common/ImagePicker";
-import { api, errorMessage } from "../../lib/api";
-import { STAR_LABELS, REVIEW_CRITERIA } from "../../config/reviews";
-import { orderCode } from "../../lib/orders";
+import Modal from "./Modal";
+import StarRating from "./StarRating";
+import ImagePicker from "./ImagePicker";
+import { api, errorMessage } from "../../../lib/api";
+import { STAR_LABELS, REVIEW_CRITERIA } from "../../../config/reviews";
+import { orderCode } from "../../../lib/orders";
 
 
 export default function ReviewFormModal({ order, onClose, onDone }) {

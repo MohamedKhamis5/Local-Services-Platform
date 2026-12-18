@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CompareHeaderBanner
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id/compare
+ * نقاط مهمة للشرح (Key Notes): props: CompareHeaderBanner(order,totalOffers,showAll,setShowAll)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import {
   LuChevronLeft,

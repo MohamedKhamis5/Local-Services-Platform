@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ProMiniCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: ProMiniCard(name,rating,jobs).
+ */
 import { FaStar } from "react-icons/fa";
 
 

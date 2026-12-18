@@ -1,7 +1,14 @@
+/*
+ * المكون (Component): ServicesSection
+ * الوصف (Purpose): يعرض تصنيفات الخدمات وبطاقاتها على الصفحة الرئيسية.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): props: ServicesSection(counts,loading)؛ مكونات: ServiceCard.
+ */
 import { Link } from "react-router-dom";
 import { LuArrowLeft } from "react-icons/lu";
-import ServiceCard from "./home components/ServiceCard";
-import categories from "../data/category";
+import ServiceCard from "./ServiceCard";
+import categories from "../../../data/category";
 
 
 const ServicesSection = ({ counts, loading }) => {

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): UploadProject
+ * الوصف (Purpose): يدير رفع الصور أو معاينتها ويمنح المستخدم أدوات اختيارها وإزالتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): props: UploadProject(categories,onPublish)؛ hooks: useState؛ تفاعلات: onDragOver, onDragLeave, onDrop, onChange.
+ */
 import { useState } from "react";
 import { LuCloudUpload, LuImagePlus, LuUpload, LuX } from "react-icons/lu";
 

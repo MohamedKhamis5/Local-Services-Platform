@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Bannar
+ * الوصف (Purpose): يعرض رسالة الترحيب وإجراءات الوصول السريع في لوحة العميل.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: Bannar(user,stats,area,loading).
+ */
 import { FaHistory } from "react-icons/fa";
 import { CiCirclePlus } from "react-icons/ci";
 import { Link } from "react-router-dom";

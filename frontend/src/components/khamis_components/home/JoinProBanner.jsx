@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): JoinProBanner
+ * الوصف (Purpose): يدعو المهنيين للانضمام إلى المنصة عبر بانر الصفحة الرئيسية.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): props: JoinProBanner(user).
+ */
 import { Link } from "react-router-dom";
 import { LuArrowLeft, LuWallet, LuCalendarCheck, LuStar } from "react-icons/lu";
 

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CraftsmanOffers
+ * الوصف (Purpose): يعرض العروض الواردة من المهنيين على طلبات العميل، مع رابط الملف وإجراء قبول العرض.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: CraftsmanOffers(offers,onAcceptOffer,acceptingId,loading)؛ مكونات: ComingSoonButton؛ تفاعلات: onClick.
+ */
 import { FaStar, FaCheckCircle } from "react-icons/fa";
 import { LuMapPin, LuClock, LuMessageSquare } from "react-icons/lu";
 import { CgProfile } from "react-icons/cg";

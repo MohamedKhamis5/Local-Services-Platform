@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CheckoutMain
+ * الوصف (Purpose): يربط أقسام الصفحة بالحالة والبيانات ويضبط تدفق التفاعلات الرئيسية.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /checkout/:orderId/:offerId
+ * نقاط مهمة للشرح (Key Notes): hooks: useParams, useState, useEffect؛ API: /api/orders/${…}, /api/offers/${…}/accept؛ مكونات: CheckoutStepper, CheckoutFormColumn, CheckoutSummarySidebar, ErrorState؛ تفاعلات: onRetry, onConfirmBooking.
+ */
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { LuCircleCheck } from "react-icons/lu";

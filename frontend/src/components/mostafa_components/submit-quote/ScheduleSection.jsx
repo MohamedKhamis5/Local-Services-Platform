@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ScheduleSection
+ * الوصف (Purpose): يتيح تحديد موعد تنفيذ العمل ومدته ضمن العرض المقدم.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: ScheduleSection(form,onChange,baseTime)؛ مكونات: SectionTitle؛ تفاعلات: onClick, onChange.
+ */
 import { LuClock, LuCircleCheck, LuZap, LuCalendar, LuTimer } from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 

@@ -223,8 +223,9 @@ router.get("/api/services/get", optionalAuth, async (req, res) => {
   });
 });
 
-router.get("/api/services/getbyuser/:id", authmiddleware, async (req, res) => {
-  if (String(req.user.id) !== req.params.id && req.user.role !== "admin") {
+router.get("/api/services/getbyuser/:id", authmiddleware, requireRole(), async (req, res) => {
+  if (!isValidId(req.params.id)) throw httpError(400, "معرف المستخدم غير صالح");
+  if (String(req.currentUser._id) !== req.params.id && req.currentUser.role !== "admin") {
     return res.status(403).json({ message: "غير مصرح لك" });
   }
   const services = await serviceModel.find({ requesterId: req.params.id }).sort({ createdAt: -1 });

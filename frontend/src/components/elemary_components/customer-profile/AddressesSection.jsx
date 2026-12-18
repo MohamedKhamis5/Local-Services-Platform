@@ -1,12 +1,19 @@
+/*
+ * المكون (Component): AddressesSection
+ * الوصف (Purpose): يدير عناوين العميل المحفوظة، بتحميلها وإتاحة إضافة عنوان أو تعديله.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /profile
+ * نقاط مهمة للشرح (Key Notes): props: AddressesSection(city,onCountChange)؛ hooks: useApi, useState؛ API: /api/user/addresses, /api/user/addresses/${…}, /api/user/addresses/${…}/default؛ مكونات: AddressCard, AddressFormModal, MapView, LoadingState, EmptyState, ErrorState؛ تفاعلات: onClick, onRetry, onEdit, onDelete.
+ */
 import { useState } from "react";
 import { LuPlus, LuMapPinOff } from "react-icons/lu";
-import AddressCard from "../addresses/AddressCard";
-import AddressFormModal from "../addresses/AddressFormModal";
-import { MapView } from "../maps/LazyMaps";
-import { LoadingState, EmptyState, ErrorState } from "../common/States";
-import { useApi } from "../../lib/useApi";
-import { api, errorMessage } from "../../lib/api";
-import { hasPoint } from "../../lib/addresses";
+import AddressCard from "../../addresses/AddressCard";
+import AddressFormModal from "../../addresses/AddressFormModal";
+import { MapView } from "../../maps/LazyMaps";
+import { LoadingState, EmptyState, ErrorState } from "../../common/States";
+import { useApi } from "../../../lib/useApi";
+import { api, errorMessage } from "../../../lib/api";
+import { hasPoint } from "../../../lib/addresses";
 
 
 export default function AddressesSection({ city, onCountChange }) {

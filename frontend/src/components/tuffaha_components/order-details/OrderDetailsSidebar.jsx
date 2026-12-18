@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrderDetailsSidebar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id
+ * نقاط مهمة للشرح (Key Notes): props: OrderDetailsSidebar(order,offersCount).
+ */
 import { Link } from "react-router-dom";
 import {
   LuCheck,

@@ -1,7 +1,14 @@
+/*
+ * المكون (Component): PortfolioTab
+ * الوصف (Purpose): يعرض مشاريع وأعمال المهني في تبويب معرض الملف الشخصي.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id
+ * نقاط مهمة للشرح (Key Notes): props: PortfolioTab(projects)؛ مكونات: EmptyState.
+ */
 import { LuImage, LuMapPin, LuImageOff } from "react-icons/lu";
-import { EmptyState } from "../common/States";
-import { fileUrl, formatDate } from "../../config/locale";
-import { categoryLabel } from "../../config/categories";
+import { EmptyState } from "../../common/States";
+import { fileUrl, formatDate } from "../../../config/locale";
+import { categoryLabel } from "../../../config/categories";
 
 
 export default function PortfolioTab({ projects }) {

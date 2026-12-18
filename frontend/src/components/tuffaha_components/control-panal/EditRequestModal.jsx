@@ -1,5 +1,12 @@
+/*
+ * المكون (Component): EditRequestModal
+ * الوصف (Purpose): يعرض نافذة مخصصة لمعالجة إدخال المستخدم وحفظه.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: EditRequestModal(order,onClose,onSaved)؛ hooks: useState؛ API: /api/orders/${…}؛ مكونات: Modal؛ تفاعلات: onClose, onSubmit, onChange, onClick.
+ */
 import { useState } from "react";
-import Modal from "../../common/Modal";
+import Modal from "../../khamis_components/shared/Modal";
 import { api, errorMessage } from "../../../lib/api";
 import { BUDGET_PRESETS, TIME_SLOTS, budgetPayload, orderBudget } from "../../../config/requests";
 

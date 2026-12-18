@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ServiceFormModal
+ * الوصف (Purpose): يعرض نافذة مخصصة لمعالجة إدخال المستخدم وحفظه.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /manage-services
+ * نقاط مهمة للشرح (Key Notes): props: ServiceFormModal(service,categories,onSave,onClose)؛ hooks: useState؛ تفاعلات: onClick, onSubmit, onChange.
+ */
 import { useState } from "react";
 import { LuX } from "react-icons/lu";
 

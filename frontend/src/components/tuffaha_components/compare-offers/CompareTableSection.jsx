@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CompareTableSection
+ * الوصف (Purpose): يعرض جدولًا لمقارنة الأسعار والشروط بين عروض المهنيين.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id/compare
+ * نقاط مهمة للشرح (Key Notes): props: CompareTableSection(offers,onSelectOffer)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import {
   LuWallet,

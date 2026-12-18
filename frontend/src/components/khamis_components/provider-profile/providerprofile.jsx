@@ -1,16 +1,23 @@
+/*
+ * المكون (Component): ProviderProfile
+ * الوصف (Purpose): يعرض ملف المهني وبياناته وخدماته وأعماله وتقييماته عبر معرّف المسار.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id
+ * نقاط مهمة للشرح (Key Notes): props: ProviderProfile(user)؛ hooks: useParams, useApi, useState, useEffect؛ API: /api/providers/${…}, /api/providers/${…}/reviews؛ مكونات: ProfileHero, AboutTab, ServicesTab, PortfolioTab, BookingSidebar, ReviewsList؛ تفاعلات: onRetry, onClick.
+ */
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { LuChevronLeft, LuUserX } from "react-icons/lu";
-import ProfileHero from "../components/provider-profile/ProfileHero";
-import AboutTab from "../components/provider-profile/AboutTab";
-import ServicesTab from "../components/provider-profile/ServicesTab";
-import PortfolioTab from "../components/provider-profile/PortfolioTab";
-import BookingSidebar from "../components/provider-profile/BookingSidebar";
-import ReviewsList from "../components/reviews/ReviewsList";
-import { LoadingState, EmptyState, ErrorState } from "../components/common/States";
-import { useApi } from "../lib/useApi";
-import { isProRole } from "../lib/api";
-import { setPageTitle } from "../lib/pageMeta";
+import ProfileHero from "./ProfileHero";
+import AboutTab from "./AboutTab";
+import ServicesTab from "./ServicesTab";
+import PortfolioTab from "./PortfolioTab";
+import BookingSidebar from "./BookingSidebar";
+import ReviewsList from "../shared/ReviewsList";
+import { LoadingState, EmptyState, ErrorState } from "../../common/States";
+import { useApi } from "../../../lib/useApi";
+import { isProRole } from "../../../lib/api";
+import { setPageTitle } from "../../../lib/pageMeta";
 
 
 export default function ProviderProfile({ user }) {

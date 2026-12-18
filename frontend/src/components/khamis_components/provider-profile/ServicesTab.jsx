@@ -1,8 +1,15 @@
+/*
+ * المكون (Component): ServicesTab
+ * الوصف (Purpose): يعرض الخدمات والتخصصات التي يقدمها المهني في ملفه.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id
+ * نقاط مهمة للشرح (Key Notes): props: ServicesTab(services,canBook)؛ مكونات: EmptyState.
+ */
 import { Link } from "react-router-dom";
 import { LuShieldCheck, LuClock3, LuCheck, LuPackageOpen } from "react-icons/lu";
-import { EmptyState } from "../common/States";
-import { formatMoney } from "../../config/locale";
-import { getCategory } from "../../config/categories";
+import { EmptyState } from "../../common/States";
+import { formatMoney } from "../../../config/locale";
+import { getCategory } from "../../../config/categories";
 
 
 export default function ServicesTab({ services, canBook }) {

@@ -18,6 +18,7 @@ const {
   isValidId,
   toNumber,
   httpError,
+  transactionUnsupported,
   authmiddleware,
   requireRole,
   STORAGE_DIR,
@@ -27,7 +28,7 @@ const {
   fullName
 } = require("../lib/common");
 const { CURRENCY, CATEGORIES, PLATFORM_FEE_PERCENT, normalizePhone } = require("../config/locale");
-const { validateAccount, emailTaken } = require("./auth");
+const { validateAccount, emailTaken, phoneTaken } = require("./auth");
 const { refreshProviderRating } = require("../lib/reviews");
 const fs = require("fs");
 const path = require("path");
@@ -35,10 +36,6 @@ const path = require("path");
 const adminOnly = [authmiddleware, requireRole("admin")];
 const withSession = (query, session) => session ? query.session(session) : query;
 const sessionOptions = (session) => session ? { session } : {};
-
-const transactionUnsupported = (error) =>
-error?.code === 20 &&
-/Transaction numbers are only allowed on a replica set member or mongos/i.test(error.message || "");
 
 const removeStoredFiles = async (directory, filenames) => {
   const uniqueNames = [...new Set(filenames.filter(Boolean).map((filename) => path.basename(filename)))];
@@ -320,6 +317,7 @@ router.post("/api/admin/users", adminOnly, async (req, res) => {
   const invalid = validateAccount({ email, password: tempPassword, phone });
   if (invalid) throw httpError(400, invalid);
   if (await emailTaken(email)) throw httpError(409, "البريد الإلكتروني مستخدم من قبل");
+  if (await phoneTaken(phone)) throw httpError(409, "رقم الموبايل مستخدم من قبل");
 
   const user = await userModel.create({
     fname,
@@ -425,7 +423,7 @@ router.delete("/api/admin/users/:id", adminOnly, async (req, res) => {
     };
 
     const offers = await withSession(
-      offerModel.find(offerFilter).select("images craftsmanAvatar"),
+      offerModel.find(offerFilter).select("images craftsmanAvatar craftsmanId"),
       session
     ).lean();
     const disputes = await withSession(
@@ -433,7 +431,7 @@ router.delete("/api/admin/users/:id", adminOnly, async (req, res) => {
       session
     ).lean();
     const reviews = await withSession(
-      reviewModel.find(reviewFilter).select("providerId images"),
+      reviewModel.find(reviewFilter).select("providerId customerId images"),
       session
     ).lean();
     const projects = await withSession(
@@ -447,12 +445,17 @@ router.delete("/api/admin/users/:id", adminOnly, async (req, res) => {
     const uploadPaths = [
       target.avatar,
       ...services.flatMap((service) => [service.image, ...(service.images || []), service.video]),
-      ...offers.flatMap((offer) => [offer.craftsmanAvatar, ...(offer.images || [])]),
+      ...offers.flatMap((offer) => [
+        ...(offer.craftsmanId === id ? [offer.craftsmanAvatar] : []),
+        ...(offer.images || [])
+      ]),
       ...disputes.flatMap((dispute) => [
         ...(dispute.evidence || []),
         ...(dispute.response?.evidence || [])
       ]),
-      ...reviews.flatMap((review) => review.images || []),
+      ...reviews.
+      filter((review) => review.customerId === id).
+      flatMap((review) => review.images || []),
       ...projects.flatMap((project) =>
         (project.images || []).map((image) => image?.url)),
       ...(target.portfolioProjects || []).flatMap((project) =>
@@ -471,10 +474,8 @@ router.delete("/api/admin/users/:id", adminOnly, async (req, res) => {
     await offerModel.deleteMany(offerFilter, options);
     await disputeModel.deleteMany(disputeFilter, options);
     await reviewModel.deleteMany(reviewFilter, options);
-    if (isPro(target.role)) {
-      await fixedServiceModel.deleteMany({ providerId: id }, options);
-      await portfolioItemModel.deleteMany({ providerId: id }, options);
-    }
+    await fixedServiceModel.deleteMany({ providerId: id }, options);
+    await portfolioItemModel.deleteMany({ providerId: id }, options);
     await serviceModel.deleteMany({ _id: { $in: serviceIds } }, options);
 
     for (const providerId of providerIds) {
@@ -492,9 +493,10 @@ router.delete("/api/admin/users/:id", adminOnly, async (req, res) => {
     try {
       deletedData = await session.withTransaction(() => deleteUserData(session));
     } catch (error) {
-      if (!transactionUnsupported(error)) throw error;
-      console.warn("MongoDB transactions are unavailable; using ordered account cleanup.");
-      deletedData = await deleteUserData(null);
+      if (transactionUnsupported(error)) {
+        throw httpError(503, "تعذر تنفيذ الحذف بأمان؛ قاعدة البيانات لا تدعم المعاملات المطلوبة", { expose: true });
+      }
+      throw error;
     }
   } finally {
     await session.endSession();

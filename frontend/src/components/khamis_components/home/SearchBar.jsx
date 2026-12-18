@@ -1,7 +1,14 @@
+/*
+ * المكون (Component): SearchBar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): hooks: useNavigate, useState؛ تفاعلات: onSubmit, onChange.
+ */
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiSearch, FiMapPin, FiCalendar } from "react-icons/fi";
-import { CITY_NAMES } from "../../config/locale";
+import { CITY_NAMES } from "../../../config/locale";
 
 const today = () => new Date().toISOString().split("T")[0];
 

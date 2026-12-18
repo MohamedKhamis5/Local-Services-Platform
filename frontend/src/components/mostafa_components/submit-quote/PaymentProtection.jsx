@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): PaymentProtection
+ * الوصف (Purpose): يوضح حماية الدفع والضمان المرتبطين بعرض السعر قبل إرساله.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
 import { LuGavel, LuCircleCheck } from "react-icons/lu";
 
 const points = [

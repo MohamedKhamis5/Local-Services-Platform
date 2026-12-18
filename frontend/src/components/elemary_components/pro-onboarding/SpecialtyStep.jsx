@@ -1,9 +1,16 @@
+/*
+ * المكون (Component): SpecialtyStep
+ * الوصف (Purpose): يدير اختيار التخصصات الرئيسية وإضافة تخصص مخصص مخصص.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: SpecialtyStep(form,set,done)؛ hooks: useState؛ مكونات: StepCard؛ تفاعلات: onChange, onClick, onKeyDown.
+ */
 import { useState } from "react";
 import { LuPlus, LuX, LuCheck } from "react-icons/lu";
 import StepCard from "./StepCard";
-import { fieldClass } from "./steps";
-import { CATEGORIES } from "../../config/categories";
-import { MAX_SUB_SPECIALTIES, SUB_SPECIALTIES } from "../../config/specialties";
+import { fieldClass } from "../../pro-onboarding/steps";
+import { CATEGORIES } from "../../../config/categories";
+import { MAX_SUB_SPECIALTIES, SUB_SPECIALTIES } from "../../../config/specialties";
 
 
 export default function SpecialtyStep({ form, set, done }) {

@@ -1,5 +1,12 @@
+/*
+ * المكون (Component): OrdersFilters
+ * الوصف (Purpose): يعرض أدوات الفلترة أو البحث ويحول اختيارات المستخدم للمكون الأب.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: OrdersFilters(filters,categories,onChange,resultsCount,onRefresh)؛ تفاعلات: onChange, onClick.
+ */
 import { LuSearch, LuMapPin, LuArrowUpDown, LuRefreshCw, LuWrench } from "react-icons/lu";
-import { CITY_NAMES } from "../../config/locale";
+import { CITY_NAMES } from "../../../config/locale";
 
 
 

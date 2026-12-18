@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): QuickActions
+ * الوصف (Purpose): يعرض اختصارات لوحة العميل لطلب صيانة عاجلة وإدارة العناوين والوصول إلى الخدمات المساندة.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: QuickActions(area)؛ مكونات: ComingSoonButton.
+ */
 import { Link } from "react-router-dom";
 import { LuZap, LuSiren, LuFileText, LuHeadset, LuMapPin, LuChevronLeft } from "react-icons/lu";
 import ComingSoonButton from "../../common/ComingSoonButton";

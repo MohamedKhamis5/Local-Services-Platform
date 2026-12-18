@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrdersFilterBar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders
+ * نقاط مهمة للشرح (Key Notes): props: OrdersFilterBar(activeTab,setActiveTab,counts,searchQuery,setSearchQuery,sortBy,setSortBy,…)؛ تفاعلات: onClick, onChange.
+ */
 import { LuSearch, LuLayoutGrid, LuList } from "react-icons/lu";
 
 const OrdersFilterBar = ({

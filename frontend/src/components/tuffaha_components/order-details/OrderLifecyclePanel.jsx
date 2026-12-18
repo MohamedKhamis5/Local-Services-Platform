@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrderLifecyclePanel
+ * الوصف (Purpose): يعرض مراحل الطلب وحالته الحالية ضمن مسار زمني.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id
+ * نقاط مهمة للشرح (Key Notes): props: OrderLifecyclePanel(order,onConfirm,onReport)؛ تفاعلات: onClick.
+ */
 import { LuFlag, LuCircleCheckBig, LuTriangleAlert, LuClipboardCheck } from "react-icons/lu";
 import { PAYMENT_STATUS, timeAgo, formatMoney } from "../../../config/locale";
 import { DISPUTE_STATUS, DISPUTE_DECISIONS } from "../../../config/disputes";

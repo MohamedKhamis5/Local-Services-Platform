@@ -1,5 +1,12 @@
+/*
+ * المكون (Component): AboutTab
+ * الوصف (Purpose): يعرض نبذة المهني ومعلومات الخبرة ضمن تبويب التعريف بالملف الشخصي.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id
+ * نقاط مهمة للشرح (Key Notes): props: AboutTab(provider,services).
+ */
 import { LuShieldCheck, LuUserCheck, LuLanguages, LuCalendarDays, LuMapPin } from "react-icons/lu";
-import { formatDate } from "../../config/locale";
+import { formatDate } from "../../../config/locale";
 
 
 export default function AboutTab({ provider: p, services }) {

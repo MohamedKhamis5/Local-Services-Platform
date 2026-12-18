@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): StepCard
+ * الوصف (Purpose): يعرض بطاقة خطوة داخل رحلة التأهيل مع حالة الإكمال والمحتوى.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: StepCard(n,title,text,done,pendingText,children).
+ */
 
 export default function StepCard({ n, title, text, done, pendingText = "قيد الاستكمال", children }) {
   return (

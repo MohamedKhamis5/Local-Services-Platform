@@ -1,5 +1,12 @@
+/*
+ * المكون (Component): OnboardingHeader
+ * الوصف (Purpose): يعرض تقدم خطوات التأهيل ونسبة الإكمال وأزرار التنقل بينها.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: OnboardingHeader(step,percent,done,onStep,disabled)؛ تفاعلات: onClick.
+ */
 import { LuBadgeCheck, LuCheck } from "react-icons/lu";
-import { STEPS } from "./steps";
+import { STEPS } from "../../pro-onboarding/steps";
 
 
 export default function OnboardingHeader({ step, percent, done, onStep, disabled }) {

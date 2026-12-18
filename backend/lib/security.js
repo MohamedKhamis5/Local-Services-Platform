@@ -6,16 +6,27 @@ const { rateLimit, ipKeyGenerator } = require("express-rate-limit");
 const { normalizePhone } = require("../config/locale");
 
 const isProd = process.env.NODE_ENV === "production";
+const DEFAULT_ALLOWED_ORIGINS = [
+  "http://localhost:3000",
+  "http://localhost:4173",
+  "http://localhost:5173",
+  "http://127.0.0.1:3000",
+  "http://127.0.0.1:4173",
+  "http://127.0.0.1:5173",
+  "https://maharty-self.vercel.app"
+];
+const normalizeOrigin = (origin) => String(origin || "").trim().replace(/\/+$/, "");
+const allowedOrigins = [...new Set([
+  ...DEFAULT_ALLOWED_ORIGINS,
+  ...(process.env.CLIENT_URL || "").split(",").map(normalizeOrigin).filter(Boolean)
+])];
+const previewOrigin = /^https:\/\/maharty-[a-z0-9-]+-hasantuffaha0s-projects\.vercel\.app$/;
+const isAllowedOrigin = (origin) => {
+  const normalized = normalizeOrigin(origin);
+  return allowedOrigins.includes(normalized) || previewOrigin.test(normalized);
+};
 
-
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173").
-split(",").
-map((url) => url.trim().replace(/\/+$/, "")).
-filter(Boolean);
-
-
-
-const crossSite = process.env.CROSS_SITE_COOKIES ? process.env.CROSS_SITE_COOKIES === "true" : isProd;
+const crossSite = isProd || process.env.CROSS_SITE_COOKIES === "true";
 
 const cookieOptions = {
   httpOnly: true,
@@ -28,7 +39,7 @@ const cookieOptions = {
 const SAFE_METHODS = ["GET", "HEAD", "OPTIONS"];
 const checkOrigin = (req, res, next) => {
   const { origin } = req.headers;
-  if (SAFE_METHODS.includes(req.method) || !origin || allowedOrigins.includes(origin)) return next();
+  if (SAFE_METHODS.includes(req.method) || !origin || isAllowedOrigin(origin)) return next();
   res.status(403).json({ message: "الطلب من مصدر غير مسموح" });
 };
 
@@ -61,7 +72,7 @@ const applySecurity = (app) => {
 
   if (isProd) app.set("trust proxy", 1);
   if (isProd && !process.env.CLIENT_URL) {
-    console.warn("CLIENT_URL is missing: the deployed frontend will be blocked by CORS");
+    console.warn("CLIENT_URL is missing: only built-in frontend origins will be allowed");
   }
   app.use(
     helmet({
@@ -71,7 +82,11 @@ const applySecurity = (app) => {
       crossOriginResourcePolicy: { policy: "cross-origin" }
     })
   );
-  app.use(cors({ origin: allowedOrigins, credentials: true }));
+  app.use(cors({
+    origin: (origin, callback) =>
+    callback(null, origin && isAllowedOrigin(origin) ? normalizeOrigin(origin) : false),
+    credentials: true
+  }));
   app.use(checkOrigin);
 };
 
@@ -82,4 +97,4 @@ const applyRateLimits = (app) => {
   app.use("/api/user/register", registerLimiter);
 };
 
-module.exports = { cookieOptions, applySecurity, applyRateLimits };
+module.exports = { cookieOptions, isAllowedOrigin, applySecurity, applyRateLimits };

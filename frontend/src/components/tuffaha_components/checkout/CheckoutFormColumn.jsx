@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CheckoutFormColumn
+ * الوصف (Purpose): يجمع حقول إدخال ويتحقق من القيم ويوفر حفظها أو إرسالها.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /checkout/:orderId/:offerId
+ * نقاط مهمة للشرح (Key Notes): props: CheckoutFormColumn(visitDate,setVisitDate,visitTime,setVisitTime,notes,setNotes,location,…)؛ hooks: useState؛ تفاعلات: onClick, onChange.
+ */
 import { useState } from "react";
 import {
   LuCalendar,

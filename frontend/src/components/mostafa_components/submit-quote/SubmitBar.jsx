@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): SubmitBar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: SubmitBar(onDraft,onSend,error)؛ تفاعلات: onClick.
+ */
 import { LuShieldCheck, LuSend } from "react-icons/lu";
 
 

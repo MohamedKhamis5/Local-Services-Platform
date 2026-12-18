@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): PriceSection
+ * الوصف (Purpose): يعرض خيارات إدخال سعر العرض الذي يقدمه المهني للطلب.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: PriceSection(form,onChange,currency,fee)؛ مكونات: SectionTitle؛ تفاعلات: onChange.
+ */
 import { LuWrench, LuPackage, LuReceipt } from "react-icons/lu";
 import SectionTitle from "./SectionTitle";
 

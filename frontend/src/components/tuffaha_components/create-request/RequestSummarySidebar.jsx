@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): RequestSummarySidebar
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /create-request
+ * نقاط مهمة للشرح (Key Notes): props: RequestSummarySidebar(budgetText,dateText,slotText,category,addressText,urgent)؛ مكونات: ComingSoonButton.
+ */
 import ComingSoonButton from "../../common/ComingSoonButton";
 import {
   LuClipboardList,

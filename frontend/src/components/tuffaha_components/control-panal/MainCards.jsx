@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): MainCards
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): props: MainCards(stats,loading)؛ مكونات: Cards.
+ */
 import {
   LuClipboardList,
   LuCircleCheck,

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrderCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /browse-orders
+ * نقاط مهمة للشرح (Key Notes): props: OrderCard(order,onQuote,canQuote)؛ تفاعلات: onClick.
+ */
 import {
   LuZap,
   LuClock,

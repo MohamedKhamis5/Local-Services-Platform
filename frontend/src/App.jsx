@@ -1,6 +1,6 @@
 import { Suspense, useState, useEffect, useCallback } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
-import Home from "./pages/home";
+import Home from "./components/khamis_components/home/home";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import RequireRole from "./components/common/RequireRole";

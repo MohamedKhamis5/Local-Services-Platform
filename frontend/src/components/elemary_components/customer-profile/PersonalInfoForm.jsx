@@ -1,7 +1,14 @@
+/*
+ * المكون (Component): PersonalInfoForm
+ * الوصف (Purpose): يجمع حقول إدخال ويتحقق من القيم ويوفر حفظها أو إرسالها.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /profile
+ * نقاط مهمة للشرح (Key Notes): props: PersonalInfoForm(user,onSaved)؛ hooks: useState؛ API: /api/user/profile؛ تفاعلات: onChange, onSubmit, onClick.
+ */
 import { useState } from "react";
 import { LuShieldCheck, LuLock } from "react-icons/lu";
-import { api, errorMessage } from "../../lib/api";
-import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, formatDate, isEgyptianMobile } from "../../config/locale";
+import { api, errorMessage } from "../../../lib/api";
+import { CITIES, CITY_NAMES, PHONE_PLACEHOLDER, formatDate, isEgyptianMobile } from "../../../config/locale";
 
 const field =
 "w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-transparent focus:border-[#006591]/40 dark:focus:border-sky-500/40 focus:bg-white dark:focus:bg-slate-800 px-3.5 py-2.5 text-sm outline-none transition aria-[invalid=true]:border-rose-300 dark:aria-[invalid=true]:border-rose-500/50 aria-[invalid=true]:bg-rose-50/50 dark:aria-[invalid=true]:bg-rose-500/10 disabled:text-slate-500 dark:disabled:text-slate-400";

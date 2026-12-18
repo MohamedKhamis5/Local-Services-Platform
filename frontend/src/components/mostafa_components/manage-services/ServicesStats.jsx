@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ServicesStats
+ * الوصف (Purpose): يعرض ملخصًا رقميًا أو إحصائيًا لحالة البيانات الحالية.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /manage-services
+ * نقاط مهمة للشرح (Key Notes): props: ServicesStats(stats,acceptance,currency).
+ */
 import { LuBriefcase, LuZap, LuBanknote, LuCircleCheck } from "react-icons/lu";
 
 

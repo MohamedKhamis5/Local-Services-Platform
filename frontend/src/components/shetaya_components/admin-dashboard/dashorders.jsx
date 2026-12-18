@@ -1,7 +1,14 @@
+/*
+ * المكون (Component): Orders
+ * الوصف (Purpose): يعرض أحدث طلبات العملاء في لوحة الإدارة، مع صفوف الطلبات وإمكانية فتح تفاصيلها.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin
+ * نقاط مهمة للشرح (Key Notes): props: Orders(orders,total,currency,ordersRoute,onView)؛ hooks: useState؛ تفاعلات: onClick, onClose, onView.
+ */
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LuArrowLeft, LuWrench, LuX } from "react-icons/lu";
-import { num } from "./format.js";
+import { num } from "../../dashboard/format.js";
 
 const badge = {
   blue: "bg-sky-50 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400",

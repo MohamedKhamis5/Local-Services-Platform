@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrderCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders
+ * نقاط مهمة للشرح (Key Notes): props: OrderCard(order,onCancelOrder,onRateOrder,onConfirm,onReport)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import {
   LuZap,

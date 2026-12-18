@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CheckoutStepper
+ * الوصف (Purpose): يعرض مرحلة من خطوات الواجهة ويربط حالة اكتمالها بالتقدم.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /checkout/:orderId/:offerId
+ * نقاط مهمة للشرح (Key Notes): props: CheckoutStepper(currentStep).
+ */
 import { LuCheck } from "react-icons/lu";
 
 const CheckoutStepper = ({ currentStep = 2 }) => {

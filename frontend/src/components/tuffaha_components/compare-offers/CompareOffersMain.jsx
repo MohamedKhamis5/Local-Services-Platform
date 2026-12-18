@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CompareOffersMain
+ * الوصف (Purpose): يربط أقسام الصفحة بالحالة والبيانات ويضبط تدفق التفاعلات الرئيسية.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id/compare
+ * نقاط مهمة للشرح (Key Notes): hooks: useParams, useNavigate, useState, useApi؛ API: /api/orders/${…}؛ مكونات: CompareHeaderBanner, CompareOfferCards, CompareTableSection, ErrorState؛ تفاعلات: onRetry, onSelectOffer.
+ */
 import { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import CompareHeaderBanner from "./CompareHeaderBanner";

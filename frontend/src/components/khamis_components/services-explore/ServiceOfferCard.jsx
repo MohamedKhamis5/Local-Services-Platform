@@ -1,10 +1,17 @@
+/*
+ * المكون (Component): ServiceOfferCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /services, /services/:category
+ * نقاط مهمة للشرح (Key Notes): props: ServiceOfferCard(service,date)؛ مكونات: ProviderAvatar.
+ */
 import { Link } from "react-router-dom";
 import { MdVerified } from "react-icons/md";
 import { FaStar } from "react-icons/fa6";
 import { LuMapPin, LuShieldCheck, LuClock3, LuZap, LuArrowLeft } from "react-icons/lu";
-import ProviderAvatar from "../providers/ProviderAvatar";
-import { formatMoney } from "../../config/locale";
-import { getCategory } from "../../config/categories";
+import ProviderAvatar from "../shared/ProviderAvatar";
+import { formatMoney } from "../../../config/locale";
+import { getCategory } from "../../../config/categories";
 
 const durationText = (min) => !min ? "" : min < 60 ? `${min} دقيقة` : `${Math.round(min / 60 * 10) / 10} ساعة`;
 

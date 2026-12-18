@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): CompareOfferCards
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id/compare
+ * نقاط مهمة للشرح (Key Notes): props: CompareOfferCards(offers,onSelectOffer)؛ تفاعلات: onClick.
+ */
 import { FaStar, FaCheckCircle } from "react-icons/fa";
 import {
   LuClock,

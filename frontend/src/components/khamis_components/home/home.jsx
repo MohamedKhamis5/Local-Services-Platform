@@ -1,10 +1,17 @@
-import Banner from "../components/home components/Banner";
-import ServicesSection from "../components/ServiceSection";
-import HowWorks from "../components/home components/HowWorks";
-import TopRatedPros from "../components/home components/TopRatedPros";
-import GuaranteeSection from "../components/home components/GuaranteeSection";
-import JoinProBanner from "../components/home components/JoinProBanner";
-import { useApi } from "../lib/useApi";
+/*
+ * المكون (Component): Home
+ * الوصف (Purpose): يجمع أقسام الصفحة الرئيسية وبيانات الإحصاءات العامة عبر useApi.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): props: Home(user)؛ hooks: useApi؛ API: /api/stats/public؛ مكونات: Banner, ServicesSection, HowWorks, TopRatedPros, GuaranteeSection, JoinProBanner.
+ */
+import Banner from "./Banner";
+import ServicesSection from "./ServiceSection";
+import HowWorks from "./HowWorks";
+import TopRatedPros from "./TopRatedPros";
+import GuaranteeSection from "./GuaranteeSection";
+import JoinProBanner from "./JoinProBanner";
+import { useApi } from "../../../lib/useApi";
 
 
 function Home({ user }) {

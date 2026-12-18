@@ -1,6 +1,13 @@
+/*
+ * المكون (Component): StarRating
+ * الوصف (Purpose): يتيح اختيار وتعديل تقييم نجوم تفاعليًا مع حالة التحويم.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /providers/:id, /reviews, /orders
+ * نقاط مهمة للشرح (Key Notes): props: StarRating(value,onChange,size,className,label)؛ hooks: useState؛ تفاعلات: onMouseEnter, onMouseLeave, onFocus, onBlur.
+ */
 import { useState } from "react";
 import { FaStar, FaStarHalfStroke, FaRegStar } from "react-icons/fa6";
-import { STAR_LABELS } from "../../config/reviews";
+import { STAR_LABELS } from "../../../config/reviews";
 
 
 export default function StarRating({ value = 0, onChange, size = "text-base", className = "", label }) {

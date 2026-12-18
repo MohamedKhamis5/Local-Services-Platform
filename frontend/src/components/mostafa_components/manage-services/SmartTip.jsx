@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): SmartTip
+ * الوصف (Purpose): يعرض نصيحة موجزة لمساعدة المهني على إدارة خدماته.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /manage-services
+ * نقاط مهمة للشرح (Key Notes): props: SmartTip(onApply)؛ تفاعلات: onClick.
+ */
 import { LuLightbulb } from "react-icons/lu";
 
 

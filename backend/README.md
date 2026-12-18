@@ -15,7 +15,9 @@ npm start        # node server.js — listens on port 3000
 ```
 
 Requirements: Node.js 20.19+ and a reachable MongoDB. Copy `.env.example` to `.env` and fill in the values first.
-CORS allows only the origins in `CLIENT_URL` (default `http://localhost:5173`) with credentials.
+CORS allows the local development origins, `https://maharty-self.vercel.app`,
+matching Maharty Vercel Preview origins, and any comma-separated origins in
+`CLIENT_URL`. Credentials are enabled only for an explicitly allowed origin.
 `GET /api/health` returns `{ "ok": true }` for hosting health checks.
 
 ### Deploying the API on Railway (with a Vercel frontend)
@@ -36,8 +38,7 @@ Vercel serverless filesystems are not persistent.
    | `MONGO_URI` | MongoDB Atlas connection string; the database must support transactions |
    | `JWT_SECRET` | A new, long random secret |
    | `NODE_ENV` | `production` |
-   | `CLIENT_URL` | Exact public frontend origin; comma-separate any additional allowed origins |
-   | `CROSS_SITE_COOKIES` | `true` for default Vercel and Railway domains |
+   | `CLIENT_URL` | Public frontend origin; comma-separate any additional allowed origins |
    | `STORAGE_DIR` | `/data` |
 
    Railway supplies `PORT`; do not set it manually. Ensure the database accepts
@@ -47,15 +48,16 @@ Vercel serverless filesystems are not persistent.
    project's `VITE_API_URL` variable for Production, Preview, and Development,
    then redeploy the frontend.
 
-Vercel and Railway default domains are cross-site. Some browsers block
-third-party cookies, which can prevent sign-in from persisting. For reliable
-authentication, use custom domains under the same site, e.g. `app.example.com`
-and `api.example.com`; set `CLIENT_URL` to the app origin and
-`CROSS_SITE_COOKIES=false`. HTTPS remains required in production.
+Vercel and Railway default domains are cross-site. Production cookies use
+`SameSite=None; Secure; HttpOnly` so the frontend can send them to the API.
+Some browsers block third-party cookies, which can prevent sign-in from
+persisting. For more reliable authentication, use custom domains under the
+same site, e.g. `app.example.com` and `api.example.com`, and set `CLIENT_URL`
+to the frontend origin.
 
-Vercel Preview deployments have distinct origins. Add only the exact preview
-origin(s) that should be allowed to `CLIENT_URL`, or point Preview builds at a
-separate staging API with its own allowlist.
+Maharty Vercel Preview origins matching
+`https://maharty-<preview>-hasantuffaha0s-projects.vercel.app` are allowed
+automatically. Add any other Preview origin explicitly to `CLIENT_URL`.
 
 ## 2. How authentication works
 
@@ -81,11 +83,14 @@ separate staging API with its own allowlist.
 | 1 | POST | `/api/user/register` | No | Create a new user |
 | 2 | POST | `/api/user/login` | No | Login, sets `token` cookie |
 | 3 | GET | `/api/me` | Yes (cookie) | Get the logged-in user |
-| 4 | GET | `/api/getusers` | Yes (cookie) | List all users |
+| 4 | GET | `/api/getusers` | Admin | List users for administration |
 | 5 | GET | `/api/user/logout` | No | Logout, clears the cookie |
-| 6 | POST | `/api/services/post` | No | Create a service request (with image upload) |
+| 6 | POST | `/api/services/post` | Customer/admin | Create a service request (with media upload) |
 | 7 | GET | `/api/services/get` | No | List all services |
-| 8 | GET | `/api/services/getbyuser/:id` | No | List services of one user |
+| 8 | GET | `/api/services/getbyuser/:id` | Owner/admin | List services of one user |
+| 9 | DELETE | `/api/admin/users/:id` | Admin | Permanently delete a user and dependent records |
+| 10 | POST | `/api/disputes` | Customer/admin | Submit a dispute for an owned order |
+| 11 | GET/PATCH | `/api/admin/disputes...` | Admin | Review, update, and resolve disputes |
 
 ---
 
@@ -102,9 +107,9 @@ separate staging API with its own allowlist.
 | `phone` | String | Yes | |
 | `city` | String | Yes | |
 | `email` | String | Yes | Unique — duplicate returns 401 |
-| `bdate` | Date | Yes | e.g. `"2005-03-14"` |
+| `bdate` | Date | No | e.g. `"2005-03-14"` |
 | `password` | String | Yes | Stored as bcrypt hash |
-| `role` | String | Yes | Default `'customer'` (e.g. `customer`, `provider`, `admin`) |
+| `role` | String | No | Defaults to `customer`; registration accepts `customer` or `worker` |
 
 **Example:**
 
@@ -120,8 +125,8 @@ curl -X POST http://localhost:3000/api/user/register \
 ```
 
 **Errors:**
-- `401` — `{ "message": "email used before" }` (email already registered)
-- `500` — `{ "message": "<error>" }`
+- `400` — invalid email, password, or phone
+- `409` — email or phone already registered
 
 ### 4.2 Login — `POST /api/user/login`
 
@@ -136,13 +141,13 @@ curl -X POST http://localhost:3000/api/user/login \
 
 **Success — `200`:** sets the HttpOnly cookie `token` (valid 1 day) and returns:
 ```json
-{ "message": "Signed In Succefully cookie created" }
+{ "message": "Signed In Succefully cookie created", "role": "customer", "status": "active", "onboardingStatus": "" }
 ```
 
 **Errors:**
-- `401` — `{ "message": "Password not match please enter right password" }`
-- `404` — `{ "message": "email not found" }`
-- `500` — `{ "message": "internal server error" }`
+- `400` — missing identifier or password
+- `401` — invalid credentials
+- `403` — account suspended
 
 ### 4.3 Current user — `GET /api/me` 🔒
 
@@ -168,9 +173,8 @@ Requires the `token` cookie. Returns every user in the database.
 { "users": [ { "_id": "...", "fname": "...", "...": "..." } ] }
 ```
 
-**Errors:** `404` no users · `500` `{ "message": "problem in getting users" }`
-
-> ⚠️ Note: this route only checks that the caller is logged in — it does **not** check that the caller is an admin. See "Known issues" below.
+The endpoint is restricted to administrators. It returns an empty `users` array
+when there are no accounts.
 
 ### 4.5 Logout — `GET /api/user/logout`
 
@@ -187,26 +191,29 @@ Clears the `token` cookie.
 
 ### 5.1 Create a service — `POST /api/services/post`
 
-**Content-Type: `multipart/form-data`** (because of the image upload). Do **not** send JSON.
+Requires an authenticated customer or admin. Send
+**`multipart/form-data`**; the requester is taken from the authenticated session,
+not from a client-supplied user ID.
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `image` | File | Yes | Max **5 MB**. Saved to `./uploads` on the server |
-| `requesterId` | String | Yes | `_id` of the user who requests the service |
+| `images` | File | No | Up to 5 files total with the optional video, max **15 MB** each |
+| `video` | File | No | Optional MP4, max **15 MB**; counts toward the 5-file total |
 | `title` | String | Yes | |
-| `category` | String | Yes | One of: `plumbing`, `electricity`, `cooling`, `carpentry`, `paint`, `devices` |
+| `category` | String | Yes | One of the configured service categories |
 | `description` | String | Yes | |
 | `budget` | String | Yes | |
-| `date` | Date | Yes | e.g. `"2026-12-20"` |
-| `time` | String | Yes | e.g. `"10:00"` |
+| `date` | Date | No | e.g. `"2026-12-20"` |
+| `time` | String | No | e.g. `"10:00"` |
 | `location` | String | Yes | |
+| `addressId` | String | No | Select one of the user's saved addresses |
 | `isPublished` | Boolean | No | |
 
 **Example (curl):**
 ```bash
 curl -X POST http://localhost:3000/api/services/post \
-  -F "image=@/path/to/photo.jpg" \
-  -F "requesterId=693a1b2c3d4e5f6a7b8c9d0e" \
+  -b cookies.txt \
+  -F "images=@/path/to/photo.jpg" \
   -F "title=Fix kitchen sink" \
   -F "category=plumbing" \
   -F "description=Leaking pipe under the sink" \
@@ -231,12 +238,12 @@ await fetch('http://localhost:3000/api/services/post', {
 });
 ```
 
-**Success — `200`:**
+**Success — `201`:**
 ```json
-{ "message": "Service Created Succefully", "service": { "_id": "...", "title": "Fix kitchen sink", "image": "uploads/photo.jpg1734...", "...": "..." } }
+{ "message": "Service Created Succefully", "service": { "_id": "...", "title": "Fix kitchen sink", "...": "..." } }
 ```
 
-**Errors:** `500` — `{ "message": "Error<...>" }`
+**Errors:** `400` invalid input · `401` unauthenticated · `403` wrong role
 
 ### 5.2 List all services — `GET /api/services/get`
 
@@ -248,23 +255,23 @@ curl http://localhost:3000/api/services/get
 ```json
 { "services": [ { "_id": "...", "title": "...", "category": "plumbing", "...": "..." } ] }
 ```
+Only published open requests are returned.
 
 **Errors:** `500` — `{ "message": "error<...>" }`
 
 ### 5.3 List one user's services — `GET /api/services/getbyuser/:id`
 
-`:id` = the user's `_id` (the same value stored as `requesterId`).
+`:id` = the user's `_id`. The caller must be that user or an administrator.
 
 ```bash
-curl http://localhost:3000/api/services/getbyuser/693a1b2c3d4e5f6a7b8c9d0e
+curl http://localhost:3000/api/services/getbyuser/693a1b2c3d4e5f6a7b8c9d0e -b cookies.txt
 ```
 
-**Expected success — `200`:**
+**Success — `200` (an empty list is valid):**
 ```json
 { "message": "Success", "services": [ ... ] }
 ```
-
-> ⚠️ **This endpoint is currently broken** — see "Known issues" #3. It never returns the 200 response even when data exists.
+Invalid IDs return `400`; another user's data is restricted to administrators.
 
 ---
 
@@ -278,7 +285,7 @@ curl http://localhost:3000/api/services/getbyuser/693a1b2c3d4e5f6a7b8c9d0e
 | `phone` | String | Yes | |
 | `city` | String | Yes | |
 | `email` | String | Yes, unique | |
-| `bdate` | Date | Yes | |
+| `bdate` | Date | No | |
 | `password` | String | Yes | bcrypt hash |
 | `role` | String | Yes, default `'customer'` | |
 
@@ -288,9 +295,9 @@ curl http://localhost:3000/api/services/getbyuser/693a1b2c3d4e5f6a7b8c9d0e
 |-------|------|----------|-------|
 | `requesterId` | String | Yes | User `_id` |
 | `title` | String | Yes | |
-| `category` | String | Yes | Enum: `plumbing`, `electricity`, `cooling`, `carpentry`, `paint`, `devices` |
-| `description` | String | Yes | ⚠️ see issue #2 below |
-| `image` | String | Yes | File path on the server, e.g. `uploads/photo.jpg...` |
+| `category` | String | Yes | One of the configured service category keys |
+| `description` | String | Yes | |
+| `image` | String | No | First uploaded image path, when present |
 | `budget` | String | Yes | |
 | `date` | Date | Yes | |
 | `time` | String | Yes | |
@@ -301,29 +308,29 @@ curl http://localhost:3000/api/services/getbyuser/693a1b2c3d4e5f6a7b8c9d0e
 
 ## 7. Notes for the frontend team
 
-- **Base URL is `http://localhost:3000`** — the frontend pages already call it directly with `fetch` (`login.jsx`, `signup.jsx`, `App.jsx`, `adminusers.jsx`).
-- **`frontend/src/services/api.js` is NOT connected to this backend** — it points to `jsonplaceholder.typicode.com`. Don't use it for real data until someone rewires it to `http://localhost:3000` with `withCredentials: true`.
-- **Always send `credentials: 'include'`** on login, `/api/me`, `/api/getusers` and logout — otherwise the cookie won't be sent and you'll get 401.
-- **Service creation needs `FormData`**, not JSON (because of the image).
-- **Uploaded images are saved to `backend/uploads/`** but the folder is not served as static files yet — the frontend can't display an image by URL until `app.use('/uploads', express.static('uploads'))` is added.
-- **No endpoints exist yet for:** updating/deleting users or services, provider offers, bookings/orders, disputes, or admin actions. The admin dashboard pages currently use local/mock data.
+- Set `VITE_API_URL` to the backend origin in deployed builds. Local development
+  defaults to `http://localhost:3000`.
+- Send `credentials: "include"` for cookie-authenticated requests. The shared
+  frontend API helper already does this.
+- Service images and videos are served from `/uploads`; private verification
+  documents are served only through authenticated document endpoints.
+- The admin user and dispute routes listed above are implemented and
+  administrator-protected.
+
+## 8. Operational constraints
+
+- Account deletion is a hard delete performed in a MongoDB transaction. It
+  removes related orders, offers, disputes, reviews, provider listings, user
+  references in review reactions/reports, and associated stored files where
+  cleanup is safe. It rejects self-deletion and deletion of another admin.
+- There is no separate balance or session collection: earnings are derived
+  from service records, and JWTs become invalid after the user record is
+  deleted. Deleting a user also deletes service records involving that user,
+  so their computed balances and order history are removed.
+- MongoDB must support transactions for account deletion and dispute
+  resolution. If transactions are unavailable, those operations fail without
+  performing partial writes.
 
 ---
 
-## 8. Known issues to fix (ordered by severity)
-
-1. 🔴 **MongoDB password is hardcoded in `backend/db/db.js` and the repo is public.** Anyone on GitHub can read it and access the database. **Fix now:** change the password in MongoDB Atlas, move the connection string to a `.env` file (`MONGODB_URI=...`), load it with `dotenv`, and add `.env` to `.gitignore`. Never commit secrets.
-2. 🔴 **JWT secret is hardcoded as `'SECRET'` in `server.js`** (login + auth middleware). Move it to `.env` as well.
-3. 🔴 **`/api/services/getbyuser/:id` never returns data.** The code checks `if (services.services)` but `services` is an array, so the condition is always false and the 200 response never runs. On error it only does `console.log(err)` and never responds, so the request hangs. Fix: check `services.length` and always send a response in `catch`.
-4. 🟠 **Typo in the Service schema:** the field is spelled `desription` in `db.js`, but the route sends `description`. Mongoose (strict mode) silently drops the unknown field — so the description is **never saved**. Fix: rename the schema field to `description`.
-5. 🟠 **`/api/services/post` crashes when no image is uploaded:** `req.file.path` throws if `req.file` is undefined. Guard it (`req.file?.path`) or return 400 when the image is missing.
-6. 🟠 **Password hashes leak in responses.** Register, login's `/api/me` and `/api/getusers` return the full user document including the bcrypt hash. Strip it before sending (e.g. `.select('-password')` or `delete user.password`).
-7. 🟠 **`/api/getusers` has no admin check.** Any logged-in user (even a customer) can list all users. Add a role check: `if (req.user.role !== 'admin') return res.status(403)...` — this needs the role inside the JWT payload first (currently the token only carries `{ id }`).
-8. 🟡 **Register logs the plaintext password** (`console.log(fname, ..., password, role)`) — remove it.
-9. 🟡 **Duplicate email returns `401`** — the conventional status is `409 Conflict`.
-10. 🟡 **Service creation has no auth** — anyone can post a service without logging in. Add `authmiddleware` to the route if that's intended.
-11. 🟡 **Upload filenames** are `originalname + Date.now()` with no extension handling and no file-type filter — a user could upload any file type.
-
----
-
-*Generated from the code in `backend/server.js` and `backend/db/db.js` (commit on 11 Dec 2026). If an endpoint changes, update this file with it.*
+*Keep this API reference aligned with the route implementations in `routes/`.*

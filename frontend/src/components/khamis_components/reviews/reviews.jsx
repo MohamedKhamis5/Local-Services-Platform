@@ -1,6 +1,13 @@
+/*
+ * المكون (Component): Reviews
+ * الوصف (Purpose): يعرض صفحة التقييمات العامة ويستخدم بيانات المستخدم عند تفاعل الزوار.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /reviews
+ * نقاط مهمة للشرح (Key Notes): props: Reviews(user)؛ API: /api/reviews/mine؛ مكونات: ReviewsList.
+ */
 import { Link } from "react-router-dom";
 import { LuShieldCheck, LuSearchCheck, LuExternalLink, LuBadgeCheck } from "react-icons/lu";
-import ReviewsList from "../components/reviews/ReviewsList";
+import ReviewsList from "../shared/ReviewsList";
 
 
 export default function Reviews({ user }) {

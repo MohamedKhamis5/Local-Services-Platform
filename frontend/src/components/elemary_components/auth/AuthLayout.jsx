@@ -1,8 +1,15 @@
+/*
+ * المكون (Component): AuthLayout, SocialLogin
+ * الوصف (Purpose): ينظم تخطيط صفحات الدخول والتسجيل وأزرار التبويب والدخول الاجتماعي مع سمة الواجهة.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /login, /signup
+ * نقاط مهمة للشرح (Key Notes): props: AuthLayout(active,children,width)؛ hooks: useTheme؛ مكونات: ComingSoonButton؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import { LuWrench, LuLogIn, LuUserPlus, LuArrowRight, LuLock, LuSun, LuMoon } from "react-icons/lu";
 import { FcGoogle } from "react-icons/fc";
-import ComingSoonButton from "../common/ComingSoonButton";
-import { useTheme } from "../../lib/useTheme";
+import ComingSoonButton from "../../common/ComingSoonButton";
+import { useTheme } from "../../../lib/useTheme";
 
 
 export default function AuthLayout({ active, children, width = "max-w-xl" }) {

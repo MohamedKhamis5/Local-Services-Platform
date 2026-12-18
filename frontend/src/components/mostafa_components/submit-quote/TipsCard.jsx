@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): TipsCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: TipsCard(budget,total,currency,chance).
+ */
 import { LuLightbulb } from "react-icons/lu";
 
 

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): GuaranteeSection
+ * الوصف (Purpose): يعرض معلومات الضمان والحماية المرتبطة بخدمات المنصة في الصفحة الرئيسية.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
 import { LuShieldCheck, LuBadgePercent, LuUserCheck, LuHeadphones, LuTimer } from "react-icons/lu";
 
 const FEATURES = [

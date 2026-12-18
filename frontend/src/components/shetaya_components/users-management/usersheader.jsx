@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): UsersStats, UsersFilters, UsersHead
+ * الوصف (Purpose): يعرض عنوان صفحة إدارة المستخدمين وإحصاءاتها ومرشحاتها.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin/users
+ * نقاط مهمة للشرح (Key Notes): props: UsersStats(stats); UsersFilters(tabs,areas,filters,onChange); UsersHead(onExport,onAdd,count)؛ مكونات: StatTile؛ تفاعلات: onClick, onChange.
+ */
 import {
   LuBan, LuBuilding2, LuClipboardList,
   LuDownload, LuSearch, LuShieldCheck,
@@ -5,11 +12,11 @@ import {
 
 "react-icons/lu";
 
-import { StatTile } from "../dashboard/helpers.jsx";
-import { num } from "../dashboard/format.js";
+import { StatTile } from "./helpers.jsx";
+import { num } from "../../dashboard/format.js";
 
 import { tabList } from
-"./usersdata.js";
+"../../users/usersdata.js";
 
 const UsersHead = ({ onExport, onAdd, count }) => {
   return (

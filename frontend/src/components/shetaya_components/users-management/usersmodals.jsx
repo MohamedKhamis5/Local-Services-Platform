@@ -1,9 +1,16 @@
+/*
+ * المكون (Component): UserDetails, AddUser, DeleteUser
+ * الوصف (Purpose): يعرض نافذة مخصصة لمعالجة إدخال المستخدم وحفظه.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin/users
+ * نقاط مهمة للشرح (Key Notes): props: UserDetails(u,currency,onClose); AddUser(onClose,onSave); DeleteUser(u,onClose,onConfirm)؛ hooks: useState؛ مكونات: Modal؛ تفاعلات: onClose, onClick, onSubmit, onChange.
+ */
 import { useState } from "react";
 import { LuFileText, LuTrash2, LuX } from "react-icons/lu";
-import { Modal } from "../dashboard/helpers.jsx";
-import { num } from "../dashboard/format.js";
-import { tabList } from "./usersdata.js";
-import { CITY_NAMES, PHONE_PLACEHOLDER, fileUrl, isEgyptianMobile } from "../../config/locale";
+import { Modal } from "./helpers.jsx";
+import { num } from "../../dashboard/format.js";
+import { tabList } from "../../users/usersdata.js";
+import { CITY_NAMES, PHONE_PLACEHOLDER, fileUrl, isEgyptianMobile } from "../../../config/locale";
 
 const line = (label, v) => {
   return (

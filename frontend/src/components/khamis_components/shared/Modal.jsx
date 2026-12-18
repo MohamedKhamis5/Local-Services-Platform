@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Modal
+ * الوصف (Purpose): يعرض نافذة منبثقة قابلة لإعادة الاستخدام للمحتوى والإجراءات.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /pro/jobs, /dashboard, /create-request, /orders, /orders/:id, /browse-orders, /profile
+ * نقاط مهمة للشرح (Key Notes): props: Modal(title,subtitle,onClose,children,width)؛ تفاعلات: onClick.
+ */
 import { LuX } from "react-icons/lu";
 
 

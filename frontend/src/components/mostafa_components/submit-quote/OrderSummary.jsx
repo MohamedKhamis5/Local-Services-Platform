@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrderSummary
+ * الوصف (Purpose): يعرض ملخصًا رقميًا أو إحصائيًا لحالة البيانات الحالية.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /submit-quote/:id
+ * نقاط مهمة للشرح (Key Notes): props: OrderSummary(order,orderNumber).
+ */
 import { Link } from "react-router-dom";
 import {
   LuHouse,

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): Table
+ * الوصف (Purpose): يعرض جدول بيانات ويدعم تصفح الصفوف والتفاعل معها.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin/users
+ * نقاط مهمة للشرح (Key Notes): props: Table(users,currency,total,page,pages,perPage,setPerPage,…)؛ hooks: useState؛ تفاعلات: onChange, onClick, onCheck, onAct.
+ */
 import { useState } from "react";
 import {
   LuCheck, LuChevronLeft,
@@ -8,8 +15,8 @@ import {
 
 
 "react-icons/lu";
-import { num } from "../dashboard/format.js";
-import { statusColor } from "./usersdata.js";
+import { num } from "../../dashboard/format.js";
+import { statusColor } from "../../users/usersdata.js";
 
 const Badge = ({ type, text }) => {
   return (

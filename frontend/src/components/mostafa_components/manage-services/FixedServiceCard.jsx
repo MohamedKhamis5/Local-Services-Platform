@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): FixedServiceCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /manage-services
+ * نقاط مهمة للشرح (Key Notes): props: FixedServiceCard(service,categoryName,currency,onToggle,onEdit,onDelete)؛ تفاعلات: onClick.
+ */
 import {
   LuShieldCheck,
   LuClock,

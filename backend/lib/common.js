@@ -13,7 +13,13 @@ const isValidId = (id) => /^[0-9a-fA-F]{24}$/.test(String(id));
 const toNumber = (v) => Number(String(v ?? "").replace(/[^\d.]/g, "")) || 0;
 
 
-const httpError = (status, message) => Object.assign(new Error(message), { status });
+const httpError = (status, message, options = {}) =>
+Object.assign(new Error(message), { status, ...options });
+
+
+const transactionUnsupported = (error) =>
+error?.code === 20 &&
+/Transaction numbers are only allowed on a replica set member or mongos/i.test(error.message || "");
 
 
 const pick = (body = {}, keys) =>
@@ -142,6 +148,7 @@ module.exports = {
   isValidId,
   toNumber,
   httpError,
+  transactionUnsupported,
   pick,
   STORAGE_DIR,
   UPLOADS_DIR,

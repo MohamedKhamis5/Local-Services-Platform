@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): NextStepsTimeline
+ * الوصف (Purpose): يعرض مراحل الخطوات التالية وحالة اكتمال كل خطوة.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: NextStepsTimeline(active).
+ */
 const ITEMS = [
 { title: "مراجعة البيانات والوثائق", text: "فريق مهارتي بيراجع ملفك خلال 24–48 ساعة" },
 { title: "قرار الاعتماد", text: "لو في حاجة ناقصة، هتلاقي الملاحظات هنا وتقدر تعدّل وتبعت تاني" },

@@ -1,11 +1,18 @@
+/*
+ * المكون (Component): ProviderCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): props: ProviderCard(provider)؛ مكونات: ProviderAvatar, ComingSoonButton.
+ */
 import { Link } from "react-router-dom";
 import { MdVerified } from "react-icons/md";
 import { LuBriefcase, LuMessageCircle, LuMapPin, LuClock3 } from "react-icons/lu";
 import { FaStar } from "react-icons/fa6";
-import ProviderAvatar from "./ProviderAvatar";
-import ComingSoonButton from "../common/ComingSoonButton";
-import { formatMoney } from "../../config/locale";
-import { categoryLabel } from "../../config/categories";
+import ProviderAvatar from "../shared/ProviderAvatar";
+import ComingSoonButton from "../../common/ComingSoonButton";
+import { formatMoney } from "../../../config/locale";
+import { categoryLabel } from "../../../config/categories";
 
 
 export default function ProviderCard({ provider: p }) {

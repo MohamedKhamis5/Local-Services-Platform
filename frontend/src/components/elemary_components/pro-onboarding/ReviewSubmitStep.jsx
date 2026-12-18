@@ -1,8 +1,15 @@
+/*
+ * المكون (Component): ReviewSubmitStep
+ * الوصف (Purpose): يعرض مراجعة بيانات التأهيل ويتيح تعديل الخطوات وقبول الشروط.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: ReviewSubmitStep(onboarding,onStep,terms,setTerms)؛ مكونات: StepCard؛ تفاعلات: onClick, onEdit, onChange.
+ */
 import { Link } from "react-router-dom";
 import { LuPencil, LuCircleAlert } from "react-icons/lu";
 import StepCard from "./StepCard";
-import { categoryLabel } from "../../config/categories";
-import { formatMoney } from "../../config/locale";
+import { categoryLabel } from "../../../config/categories";
+import { formatMoney } from "../../../config/locale";
 
 const Row = ({ label, children }) =>
 <div className="flex flex-col sm:flex-row sm:gap-4 py-2 text-sm">

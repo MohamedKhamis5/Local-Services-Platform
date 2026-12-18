@@ -1,17 +1,24 @@
+/*
+ * المكون (Component): ManageServices
+ * الوصف (Purpose): يعرض خدمات المهني الثابتة ويحمّلها ويدير إضافة خدمة أو تعديلها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /manage-services
+ * نقاط مهمة للشرح (Key Notes): hooks: useApi, useState, useEffect؛ API: /api/pro/dashboard, /api/pro/fixed-services, /api/pro/fixed-services/${…}؛ مكونات: ServicesHeader, ServicesStats, SmartTip, ServicesToolbar, FixedServiceCard, ServiceFormModal؛ تفاعلات: onClick, onAdd, onApply, onSearch.
+ */
 import { useState, useEffect } from "react";
 
-import ServicesHeader from "../components/manage-services/ServicesHeader";
-import ServicesStats from "../components/manage-services/ServicesStats";
-import SmartTip from "../components/manage-services/SmartTip";
-import ServicesToolbar from "../components/manage-services/ServicesToolbar";
-import FixedServiceCard from "../components/manage-services/FixedServiceCard";
-import ServiceFormModal from "../components/manage-services/ServiceFormModal";
+import ServicesHeader from "./ServicesHeader";
+import ServicesStats from "./ServicesStats";
+import SmartTip from "./SmartTip";
+import ServicesToolbar from "./ServicesToolbar";
+import FixedServiceCard from "./FixedServiceCard";
+import ServiceFormModal from "./ServiceFormModal";
 
-import { serviceCategories } from "../data/fixedServices";
-import { CURRENCY } from "../config/locale";
-import { ErrorState } from "../components/common/States";
-import { api, errorMessage } from "../lib/api";
-import { useApi } from "../lib/useApi";
+import { serviceCategories } from "../../../data/fixedServices";
+import { CURRENCY } from "../../../config/locale";
+import { ErrorState } from "../../common/States";
+import { api, errorMessage } from "../../../lib/api";
+import { useApi } from "../../../lib/useApi";
 
 const FIELDS = ["title", "category", "description", "price", "duration", "warranty", "includes"];
 const pickFields = (form) => Object.fromEntries(FIELDS.map((k) => [k, form[k]]));

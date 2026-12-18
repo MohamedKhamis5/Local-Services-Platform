@@ -1,8 +1,15 @@
+/*
+ * المكون (Component): ExperienceAreasStep
+ * الوصف (Purpose): يسمح باختيار مناطق الخبرة ويمنع اكتمال الخطوة دون اختيار عنصر.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): props: ExperienceAreasStep(form,set,done)؛ مكونات: StepCard؛ تفاعلات: onChange, onClick.
+ */
 import { LuInfo } from "react-icons/lu";
 import StepCard from "./StepCard";
-import { fieldClass } from "./steps";
-import { CITIES, CITY_NAMES, CURRENCY } from "../../config/locale";
-import { MAX_EXPERIENCE_YEARS, MAX_INSPECTION_FEE } from "../../config/specialties";
+import { fieldClass } from "../../pro-onboarding/steps";
+import { CITIES, CITY_NAMES, CURRENCY } from "../../../config/locale";
+import { MAX_EXPERIENCE_YEARS, MAX_INSPECTION_FEE } from "../../../config/specialties";
 
 
 export default function ExperienceAreasStep({ form, set, done }) {

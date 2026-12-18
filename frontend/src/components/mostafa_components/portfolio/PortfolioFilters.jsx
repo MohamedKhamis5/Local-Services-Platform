@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): PortfolioFilters
+ * الوصف (Purpose): يعرض أدوات الفلترة أو البحث ويحول اختيارات المستخدم للمكون الأب.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): props: PortfolioFilters(tabs,active,onChange,view,onView)؛ تفاعلات: onClick.
+ */
 import { LuLayoutGrid, LuList } from "react-icons/lu";
 
 

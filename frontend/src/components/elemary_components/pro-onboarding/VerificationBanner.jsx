@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): VerificationBanner
+ * الوصف (Purpose): يعرض تنبيهًا بحالة التحقق وتوجيه المستخدم لاستكمال متطلبات الحساب.
+ * المسؤول (Owner): العمري
+ * الصفحة (Page): /pro/onboarding
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
 import { Link } from "react-router-dom";
 import { LuShieldCheck, LuAward } from "react-icons/lu";
 

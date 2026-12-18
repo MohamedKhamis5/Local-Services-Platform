@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): OrdersHeaderStats
+ * الوصف (Purpose): يعرض شريط عنوان أو أدوات تحكم فوق محتوى الصفحة.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders
+ * نقاط مهمة للشرح (Key Notes): props: OrdersHeaderStats(stats,totalOrders,onToggleFilters)؛ تفاعلات: onClick.
+ */
 import { Link } from "react-router-dom";
 import {
   LuFlame,

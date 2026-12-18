@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): AdminDisputes
+ * الوصف (Purpose): يعرض النزاعات للإدارة، ويتيح تصفية الحالات وفتح التفاصيل وتحديثها.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin/disputes
+ * نقاط مهمة للشرح (Key Notes): hooks: useApi, useState؛ API: /api/admin/disputes/${…}, /api/admin/disputes/${…}/status, /api/admin/users/${…}/status, /api/admin/disputes/${…}/resolve, /api/admin/disputes؛ مكونات: AdminBar, ErrorState؛ تفاعلات: onClick, onChange, onRetry, onClose.
+ */
 import { useState } from "react";
 import {
   LuShieldAlert,
@@ -8,13 +15,13 @@ import {
   LuX,
   LuRefreshCw } from
 "react-icons/lu";
-import AdminBar from "../components/dashboard/adminbar.jsx";
-import { ErrorState } from "../components/common/States";
-import { api, errorMessage } from "../lib/api";
-import { useApi } from "../lib/useApi";
-import { fileUrl, formatMoney, formatDate, timeAgo } from "../config/locale";
-import { DISPUTE_STATUS, DISPUTE_DECISIONS } from "../config/disputes";
-import "./admindashboard.css";
+import AdminBar from "../shared/adminbar.jsx";
+import { ErrorState } from "../../common/States";
+import { api, errorMessage } from "../../../lib/api";
+import { useApi } from "../../../lib/useApi";
+import { fileUrl, formatMoney, formatDate, timeAgo } from "../../../config/locale";
+import { DISPUTE_STATUS, DISPUTE_DECISIONS } from "../../../config/disputes";
+import "../shared/admindashboard.css";
 
 const TABS = [
 { key: "all", label: "الكل" },

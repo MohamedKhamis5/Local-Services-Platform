@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ImagePicker
+ * الوصف (Purpose): يدير اختيار الصور وإرفاقها وحذفها مع حدّ للعدد والحجم.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /pro/jobs, /orders, /orders/:id
+ * نقاط مهمة للشرح (Key Notes): props: ImagePicker(items,onChange,max,maxMB,label)؛ تفاعلات: onClick, onChange.
+ */
 import { LuImagePlus, LuX } from "react-icons/lu";
 
 

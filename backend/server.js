@@ -63,7 +63,9 @@ app.use((err, req, res, next) => {
   }
   const status = err.status || err.statusCode || 500;
   if (status >= 500) console.error(err);
-  res.status(status).json({ message: status < 500 ? err.message : "تعذر تنفيذ العملية" });
+  res.status(status).json({
+    message: status < 500 || err.expose ? err.message : "تعذر تنفيذ العملية"
+  });
 });
 
 

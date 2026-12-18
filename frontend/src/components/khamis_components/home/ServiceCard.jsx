@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ServiceCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): خميس
+ * الصفحة (Page): /
+ * نقاط مهمة للشرح (Key Notes): props: ServiceCard(slug,Icon,color,title,overview,count,loading).
+ */
 import { Link } from "react-router-dom";
 
 

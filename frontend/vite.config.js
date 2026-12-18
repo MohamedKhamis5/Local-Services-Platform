@@ -22,8 +22,8 @@ const siteUrlPlugin = (siteUrl) => ({
 
 
 const ROUTE_CHUNKS = {
-  services: 'pages/servicesexplore.jsx',
-  providers: 'pages/providerprofile.jsx',
+  services: 'components/khamis_components/services-explore/servicesexplore.jsx',
+  providers: 'components/khamis_components/provider-profile/providerprofile.jsx',
   login: 'pages/login.jsx',
   signup: 'pages/signup.jsx',
   about: 'pages/PublicPages.jsx',

@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ProblemDetailsCard
+ * الوصف (Purpose): يعرض بطاقة معلومات منظمة وتفاعلات مرتبطة ببياناتها.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders/:id
+ * نقاط مهمة للشرح (Key Notes): props: ProblemDetailsCard(order)؛ hooks: useState؛ مكونات: MapView؛ تفاعلات: onClick.
+ */
 import { useState } from "react";
 import {
   LuWrench,

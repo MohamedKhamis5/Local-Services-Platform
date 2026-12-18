@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): MaintenanceTips
+ * الوصف (Purpose): يربط أقسام الصفحة بالحالة والبيانات ويضبط تدفق التفاعلات الرئيسية.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /dashboard
+ * نقاط مهمة للشرح (Key Notes): لا يستخدم hooks أو API؛ يعرض محتوى ثابتًا..
+ */
 import { Link } from "react-router-dom";
 import { LuLightbulb, LuArrowLeft } from "react-icons/lu";
 

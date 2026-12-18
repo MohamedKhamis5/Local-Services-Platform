@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): ImageViewer
+ * الوصف (Purpose): يدير رفع الصور أو معاينتها ويمنح المستخدم أدوات اختيارها وإزالتها.
+ * المسؤول (Owner): مصطفى
+ * الصفحة (Page): /portfolio
+ * نقاط مهمة للشرح (Key Notes): props: ImageViewer(project,onClose)؛ مكونات: ProjectImage؛ تفاعلات: onClick.
+ */
 import { LuX } from "react-icons/lu";
 import ProjectImage from "./ProjectImage";
 

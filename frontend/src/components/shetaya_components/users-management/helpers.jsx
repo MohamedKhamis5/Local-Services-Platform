@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): StatTile, Modal
+ * الوصف (Purpose): يوفر مكونات مساعدة لإحصاءات المستخدمين والنوافذ التفاعلية، ومنها StatTile وModal.
+ * المسؤول (Owner): شتيه
+ * الصفحة (Page): /admin/users
+ * نقاط مهمة للشرح (Key Notes): props: StatTile(icon,color,title,value,note,noteColor); Modal(onClose,card,children,onSubmit)؛ تفاعلات: onClick, onSubmit.
+ */
 const StatTile = ({
   icon: Icon, color, title, value, note, noteColor }) => {
   const hasNote = note !== undefined;

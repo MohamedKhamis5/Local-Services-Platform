@@ -1,3 +1,10 @@
+/*
+ * المكون (Component): MyOrdersMain
+ * الوصف (Purpose): يربط أقسام الصفحة بالحالة والبيانات ويضبط تدفق التفاعلات الرئيسية.
+ * المسؤول (Owner): حسن تفاحة
+ * الصفحة (Page): /orders
+ * نقاط مهمة للشرح (Key Notes): hooks: useNavigate, useApi, useMemo, useState؛ API: /api/orders/my, /api/offers/${…}/accept, /api/orders/${…}/cancel, /api/orders/${…}/confirm-completion؛ مكونات: OrdersHeaderStats, OrdersFilterBar, OrderCard, OrderOffersModal, OrdersGuaranteePagination, ReviewFormModal؛ تفاعلات: onToggleFilters, onRetry, onOpenOffers, onCancelOrder.
+ */
 import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import OrdersHeaderStats from "./OrdersHeaderStats";
@@ -5,7 +12,7 @@ import OrdersFilterBar from "./OrdersFilterBar";
 import OrderCard from "./OrderCard";
 import OrderOffersModal from "./OrderOffersModal";
 import OrdersGuaranteePagination from "./OrdersGuaranteePagination";
-import ReviewFormModal from "../../reviews/ReviewFormModal";
+import ReviewFormModal from "../../khamis_components/shared/ReviewFormModal";
 import OpenDisputeModal from "../../disputes/OpenDisputeModal";
 import { ErrorState } from "../../common/States";
 import { api, errorMessage } from "../../../lib/api";

@@ -1,9 +1,11 @@
 
 const router = require("express").Router();
+const mongoose = require("mongoose");
 const { userModel, serviceModel, offerModel, disputeModel } = require("../db/db");
 const {
   isValidId,
   httpError,
+  transactionUnsupported,
   upload,
   filePaths,
   cleanupOnError,
@@ -318,33 +320,56 @@ router.patch("/api/admin/disputes/:id/resolve", adminOnly, async (req, res) => {
   const outcome = DECISIONS[decision];
   if (!outcome) throw httpError(400, "اختر قرارًا صالحًا");
 
-  const dispute = await disputeModel.findById(req.params.id);
-  if (!dispute) throw httpError(404, "البلاغ غير موجود");
-  if (dispute.status === "resolved") throw httpError(409, "تم الفصل في هذا البلاغ من قبل");
+  const session = await mongoose.startSession();
+  let resolvedDispute;
+  const now = new Date();
+  try {
+    await session.withTransaction(async () => {
+      const dispute = await disputeModel.findOneAndUpdate(
+        { _id: req.params.id, status: { $ne: "resolved" } },
+        {
+          $set: {
+            status: "resolved",
+            decision,
+            adminNotes: String(notes || "").trim().slice(0, 2000),
+            resolvedBy: String(req.currentUser._id),
+            resolvedAt: now
+          }
+        },
+        { returnDocument: "after", runValidators: true, session }
+      );
+      if (!dispute) {
+        const existing = await disputeModel.findById(req.params.id).select("_id").session(session).lean();
+        throw existing ?
+        httpError(409, "تم الفصل في هذا البلاغ من قبل") :
+        httpError(404, "البلاغ غير موجود");
+      }
 
-  const order = await serviceModel.findById(dispute.orderId);
-  if (order) {
-    order.paymentStatus = outcome.paymentStatus;
-    order.payoutRatio = outcome.payoutRatio;
-    order.stageText = `تم الفصل في البلاغ: ${outcome.text}`;
-    if (outcome.paymentStatus === "released") order.confirmedAt = order.confirmedAt || new Date();
+      const order = await serviceModel.findById(dispute.orderId).session(session);
+      if (!order) throw httpError(409, "الطلب المرتبط بالبلاغ غير موجود");
 
-    if (order.status === "in_progress") {
-      order.status = outcome.paymentStatus === "refunded" ? "cancelled" : "completed";
-      if (order.status === "completed") order.completedAt = new Date();
+      order.paymentStatus = outcome.paymentStatus;
+      order.payoutRatio = outcome.payoutRatio;
+      order.stageText = `تم الفصل في البلاغ: ${outcome.text}`;
+      if (outcome.paymentStatus === "released") order.confirmedAt = order.confirmedAt || now;
+
+      if (order.status === "in_progress") {
+        order.status = outcome.paymentStatus === "refunded" ? "cancelled" : "completed";
+        if (order.status === "completed") order.completedAt = now;
+      }
+      await order.save({ session });
+      resolvedDispute = dispute;
+    });
+  } catch (error) {
+    if (transactionUnsupported(error)) {
+      throw httpError(503, "تعذر اعتماد الحكم بأمان؛ قاعدة البيانات لا تدعم المعاملات المطلوبة", { expose: true });
     }
-    await order.save();
+    throw error;
+  } finally {
+    await session.endSession();
   }
 
-  Object.assign(dispute, {
-    status: "resolved",
-    decision,
-    adminNotes: String(notes || "").trim().slice(0, 2000),
-    resolvedBy: String(req.currentUser._id),
-    resolvedAt: new Date()
-  });
-  await dispute.save();
-  res.json({ message: `تم اعتماد الحكم: ${outcome.text}`, dispute });
+  res.json({ message: `تم اعتماد الحكم: ${outcome.text}`, dispute: resolvedDispute });
 });
 
 module.exports = router;
